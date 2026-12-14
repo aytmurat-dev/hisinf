@@ -677,10 +677,16 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
 ]
 
 const PRE_1924_BOUNDARIES = [
-  'M 237 128 L 252 80 L 296 98 L 352 146 L 418 164 L 465 184 L 512 184 L 568 184 L 606 168',
-  'M 176 184 L 185 210 L 198 232 L 222 246 L 248 248',
-  'M 262 260 L 296 296 L 324 282 L 355 284 L 378 278 L 414 284 L 456 282',
-  'M 394 284 L 388 354',
+  // Kazakh ASSR / Turkestan ASSR border: Aral NE coast -> above Kazalinsk -> SW Balkhash
+  'M 237 108 L 246 98 L 249 88 L 252 76 L 259 73 L 266 76 L 269 86 L 274 94 L 286 100 L 302 102 L 320 104 L 334 114 L 344 128 L 354 146 L 362 158 L 376 162 L 390 160 L 402 158 L 418 160 L 434 164 L 452 168 L 464 164 L 474 151',
+  // Kazakh ASSR / Turkestan ASSR border (east of Lake Balkhash): NE Balkhash -> USSR border
+  'M 548 92 L 556 84 L 558 74 L 564 68 L 574 62 L 582 54 L 588 56 L 594 64 L 604 74 L 614 76 L 624 72 L 628 66',
+  // Aral Sea W coast -> south of Turtkul -> across Bukhara/Samarkand -> Pamir
+  'M 176 180 L 172 188 L 174 196 L 186 196 L 198 210 L 210 224 L 222 238 L 228 242 L 246 238 L 268 236 L 292 236 L 302 238 L 310 246 L 316 254 L 324 264 L 334 270 L 338 278 L 332 284 L 322 288 L 316 294 L 320 302 L 334 306 L 352 308 L 372 310 L 392 310 L 408 305 L 422 300 L 436 298 L 448 302 L 458 310 L 468 320 L 473 332 L 474 344',
+  // Bukhara / Turkestan internal split toward Afghanistan
+  'M 362 310 L 362 326 L 359 342 L 354 354',
+  // Transcaspian (Turkestan ASSR) / Khorezm-Bukhara border across Turkmen SSR down to Amudarya
+  'M 102 242 L 116 244 L 132 246 L 148 246 L 164 244 L 174 246 L 186 249 L 200 255 L 214 261 L 228 269 L 242 279 L 252 292 L 264 307 L 276 324 L 286 338 L 294 350',
 ]
 
 export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
