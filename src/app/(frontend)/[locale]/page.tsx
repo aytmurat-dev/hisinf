@@ -1,25 +1,44 @@
 import React from 'react'
-import { setRequestLocale } from 'next-intl/server'
-import { getTranslations } from 'next-intl/server'
+import Image from 'next/image'
+import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import {
   BookOpen,
   Calendar,
   ArrowRight,
   Compass,
-  Sparkles,
-  MessageSquare,
   Clock,
   User,
   Star,
   Eye,
+  MessageSquare,
 } from 'lucide-react'
 import { PostComments } from '@/components/PostComments'
 import { SmartImage } from '@/components/SmartImage'
 import { StarRating } from '@/components/StarRating'
+import { Kicker } from '@/components/primitives/Kicker'
+import { DiamondDivider } from '@/components/primitives/DiamondDivider'
+import { Seal } from '@/components/brand/Seal'
+import { Reveal } from '@/components/fx/Reveal'
+import { Tilt } from '@/components/fx/Tilt'
+import { HistoricalMarqueeStrip } from '@/components/fx/HistoricalMarqueeStrip'
+import { PresentationDeckTrigger } from '@/components/presentation/PresentationDeck'
 import { getSafePosts, getSafePeriods, getSafePayload } from '@/lib/safe-data'
 
 export const dynamic = 'force-dynamic'
+
+const MARQUEE_FIGURES = [
+  { name: 'Fayzulla Xoʻjayev', years: '1896–1938' },
+  { name: 'Allayar Doʻstnazarov', years: '1896–1937' },
+  { name: 'Abu Qudabayev', years: '1889–1938' },
+  { name: 'Yoʻldosh Oxunboboyev', years: '1885–1943' },
+  { name: 'Qosim Avezov', years: '1897–1938' },
+  { name: 'Abdurauf Fitrat', years: '1886–1938' },
+  { name: 'Abdulla Qodiriy', years: '1894–1938' },
+  { name: 'Abdulhamid Choʻlpon', years: '1897–1938' },
+  { name: 'Munavvar Qori', years: '1878–1931' },
+  { name: 'Nazir Toʻraqulov', years: '1892–1939' },
+]
 
 export default async function HomePage({
   params,
@@ -33,13 +52,11 @@ export default async function HomePage({
 
   const isKaa = locale === 'kaa'
 
-  // Safely retrieve posts and periods
   const [allPosts, periods] = await Promise.all([
     getSafePosts(locale, '-stars'),
     getSafePeriods(locale),
   ])
 
-  // Filter and sort by stars (highest stars first)
   const posts = [...allPosts]
     .sort((a, b) => {
       const starsA = a.stars || 0
@@ -85,177 +102,323 @@ export default async function HomePage({
       }
     }
   } catch {
-    // Graceful fallback for comments when Postgres is offline
+    // Graceful fallback when DB is offline
   }
+
+  const archivalMetrics = [
+    {
+      num: '27.X.1924',
+      label: isKaa ? 'Ózbekstan SSR dúziliwi' : 'Oʻzbekiston SSR tashkil topishi',
+      note: isKaa
+        ? 'SSSR OAK II sessiyası tariyxıy qararı'
+        : 'SSSR MIQ II sessiyasi tarixiy qarori',
+    },
+    {
+      num: '11.V.1925',
+      label: isKaa ? 'Qaraqalpaqstan AW tastıyıqlanıwı' : 'Qoraqalpogʻiston MV tasdiqlanishi',
+      note: isKaa
+        ? 'Tórtkúl I siezdinen soń rásmiylestirildi'
+        : 'Toʻrtkoʻl I syezdidan soʻng rasmiylashtirildi',
+    },
+    {
+      num: '4,45 mln',
+      label: isKaa ? 'ÓzSSR xalqı (1926)' : 'OʻzSSR aholisi (1926)',
+      note: isKaa
+        ? 'Orta Aziya xalqınıń 48,7% bólimi'
+        : 'Oʻrta Osiyo aholisining 48,7% ulushi',
+    },
+    {
+      num: '304,5 ming',
+      label: isKaa ? 'Qaraqalpaqstan xalqı (1926)' : 'Qoraqalpogʻiston aholisi (1926)',
+      note: isKaa
+        ? 'Tórtkúl, Shımbay, Xojeli hám Qońırat okruglari'
+        : 'Toʻrtkoʻl, Chimboy, Xoʻjayli va Qoʻngʻirot okruglari',
+    },
+  ]
 
   return (
     <div className="space-y-16 pb-16">
-      {/* 1924 Milliy-hududiy chegaralanish Hero Section */}
-      <section className="relative overflow-hidden py-16 sm:py-24 border-b border-[var(--border)] bg-gradient-to-b from-[var(--secondary)]/40 via-amber-500/5 to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-serif font-bold mb-6 animate-fade-in shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
+      {/* ================= I. HERO EXHIBITION ================= */}
+      <section className="relative overflow-hidden py-12 sm:py-20 border-b border-line/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Narrative Column */}
+          <div className="lg:col-span-6 space-y-6 animate-hf-up">
+            <Kicker>
               {isKaa
-                ? '1924-jılǵı Milliy-aymaqlıq shegaralanıw prezentaciyası'
-                : '1924-yilgi Milliy-hududiy chegaralanish taqdimoti'}
-            </span>
-          </div>
+                ? 'I · 1924–1925 Milliy-Aymaqlıq Shegaralanıw'
+                : 'I · 1924–1925 Milliy-Hududiy Chegaralanish'}
+            </Kicker>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight text-[var(--foreground)] max-w-4xl mx-auto leading-tight sm:leading-tight">
-            {isKaa
-              ? 'Milliy-aymaqlıq shegaralanıw (1924-jıl)'
-              : 'Milliy-hududiy chegaralanish (1924-yil)'}
-          </h1>
+            <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.025em] leading-[1.02] text-fg">
+              {isKaa ? (
+                <>
+                  Milliy mámleketshilik <em className="italic text-primary">poydevorı</em> — 1924
+                </>
+              ) : (
+                <>
+                  Milliy davlatchilik <em className="italic text-primary">poydevori</em> — 1924
+                </>
+              )}
+            </h1>
 
-          <p className="mt-6 text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl mx-auto leading-relaxed">
-            {isKaa
-              ? 'Ózbekstan hám Qaraqalpaqstan milliy mámleketshiligi negizleri, tariyxıy sabaqlar, paytaxtlar Samarqand hám Tórtkúl qalaları, tariyxıy shaxslar hám interaktiv karta.'
-              : 'Oʻzbekiston va Qoraqalpogʻiston milliy davlatchiligi poydevori, tarixiy saboqlar, poytaxtlar Samarqand va Toʻrtkoʻl shaharlari, tarixiy shaxslar va interaktiv xarita.'}
-          </p>
-
-          {/* Quick Action Presentation Buttons */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/xarita"
-              prefetch={true}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 text-black font-bold text-sm hover:brightness-110 active:scale-95 transition-all shadow-md group cursor-pointer"
-            >
-              <Compass className="w-4 h-4" />
-              <span>{isKaa ? 'Interaktiv Karta' : 'Interaktiv Xarita'}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            <Link
-              href="/xronologiya"
-              prefetch={true}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--card)] border border-amber-500/40 text-[var(--foreground)] hover:border-amber-400 active:scale-95 font-semibold text-sm transition-all shadow-xs cursor-pointer"
-            >
-              <Clock className="w-4 h-4 text-amber-500" />
-              <span>{isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}</span>
-            </Link>
-
-            <Link
-              href="/shaxslar"
-              prefetch={true}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-amber-400 active:scale-95 font-medium text-sm transition-all shadow-xs cursor-pointer"
-            >
-              <User className="w-4 h-4 text-amber-500" />
-              <span>{isKaa ? 'Tariyxıy Tulǵalar' : 'Tarixiy Shaxslar'}</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3 Interactive Pillars Showcase Cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link
-            href="/xarita"
-            className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
-          >
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
-              <Compass className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-serif font-bold text-lg text-[var(--foreground)] group-hover:text-amber-500 transition-colors">
-                {isKaa ? 'Tariyxıy Karta' : 'Tarixiy Xarita'}
-              </h3>
-              <p className="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-                {isKaa
-                  ? 'Samarqand, Tórtkúl hám 1924-jılǵı shegaralardı interaktiv kóriw'
-                  : 'Samarqand, Toʻrtkoʻl va 1924-yilgi chegaralarni interaktiv koʻrish'}
-              </p>
-            </div>
-            <span className="text-xs font-semibold text-amber-500 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-              <span>{isKaa ? 'Kartanı ashıw' : 'Xaritani ochish'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
-
-          <Link
-            href="/xronologiya"
-            className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
-          >
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
-              <Clock className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-serif font-bold text-lg text-[var(--foreground)] group-hover:text-amber-500 transition-colors">
-                {isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}
-              </h3>
-              <p className="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-                {isKaa
-                  ? 'Aylarma-ay bolıp ótken tariyxıy shegaralanıw basqıshları'
-                  : 'Oylarma-oy boʻlib oʻtgan tarixiy chegaralanish bosqichlari'}
-              </p>
-            </div>
-            <span className="text-xs font-semibold text-amber-500 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-              <span>{isKaa ? 'Waqıyalar dizbegi' : 'Voqealar ketma-ketligi'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
-
-          <Link
-            href="/shaxslar"
-            className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 hover:shadow-lg transition-all group flex flex-col justify-between space-y-4"
-          >
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
-              <User className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-serif font-bold text-lg text-[var(--foreground)] group-hover:text-amber-500 transition-colors">
-                {isKaa ? 'Tariyxıy Tulǵalar' : 'Tarixiy Shaxslar'}
-              </h3>
-              <p className="text-xs text-[var(--muted-foreground)] mt-1.5 leading-relaxed">
-                {isKaa
-                  ? 'Fayzulla Xojayev, Allayar Dosnazarov, Ábiw Qudabaev hám basqalar'
-                  : 'Fayzulla Xoʻjayev, Allayar Doʻstnazarov, Abu Qudabayev va boshqalar'}
-              </p>
-            </div>
-            <span className="text-xs font-semibold text-amber-500 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-              <span>{isKaa ? 'Tulǵalardı kóriw' : 'Shaxslarni koʻrish'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* Interaktiv Tarixiy Modullar (1920-1940 Interactive History Modules) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-[var(--border)] gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
-              <Sparkles className="w-4 h-4" />
-              <span>
-                {isKaa ? '1920–1940 Interaktiv Modul' : '1920–1940 Interaktiv Modul'}
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[var(--foreground)]">
+            <p className="font-serif text-lg sm:text-xl text-muted max-w-xl leading-relaxed">
               {isKaa
-                ? 'Tariyxıy Modullar hám Ilimiy Derekler'
-                : 'Tarixiy Modullar va Ilmiy Manbalar'}
-            </h2>
-            <p className="text-xs text-[var(--muted-foreground)] mt-1 max-w-2xl">
-              {isKaa
-                ? 'Kitap maǵlıwmatları tiykarındaǵı 5 tiykarǵı tariyxıy bólim: XXSR hám BXSR, shegaralanıw, ekonomikalıq siyasat, mádeniyat hám qataǵanlıq'
-                : 'Kitob maʼlumotlari asosidagi 5 ta asosiy tarixiy boʻlim: XXSR va BXSR, chegaralanish, sovet iqtisodiy siyosati, madaniyat va qatagʻonlik'}
+                ? 'Ózbekstan SSR hám Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi, birinshi paytaxtlar Samarqand hám Tórtkúl qalaları, tariyxıy tulǵalar hám asıl arxiv kartası.'
+                : 'Oʻzbekiston SSR va Qoraqalpogʻiston Muxtor Viloyatining tashkil topishi, ilk poytaxtlar Samarqand va Toʻrtkoʻl shaharlari, tarixiy shaxslar hamda asl arxiv xaritasi.'}
             </p>
+
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <PresentationDeckTrigger
+                locale={locale}
+                label={isKaa ? 'Taqdimatdı baslaw' : 'Taqdimotni boshlash'}
+              />
+
+              <Link
+                href="/xarita"
+                prefetch={true}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-line text-fg hover:bg-fg hover:text-bg font-semibold text-sm transition-colors cursor-pointer"
+              >
+                <Compass className="w-4 h-4 text-primary" aria-hidden="true" />
+                <span>{isKaa ? 'Arxiv Kartası' : 'Arxiv Xaritasi'}</span>
+              </Link>
+
+              <Link
+                href="/xronologiya"
+                prefetch={true}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface-2/80 border border-border text-fg hover:border-line font-medium text-sm transition-colors cursor-pointer"
+              >
+                <Clock className="w-4 h-4 text-teal" aria-hidden="true" />
+                <span>{isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}</span>
+              </Link>
+            </div>
           </div>
-          <Link
-            href="/maqolalar"
-            prefetch={true}
-            className="text-xs font-semibold text-amber-500 hover:underline active:scale-95 flex items-center gap-1 transition-transform"
-          >
-            <span>{isKaa ? 'Interaktiv oraydı ashıw' : 'Interaktiv markazni ochish'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+
+          {/* Right Archival Plate + Rotating Seal + Offset Card */}
+          <div className="lg:col-span-6 relative pb-12 sm:pb-16 lg:pb-10 animate-hf-up">
+            <div className="relative lg:ml-8 p-3 bg-card border border-line shadow-offset-sm">
+              <div className="border border-line bg-hatch p-2 relative overflow-hidden">
+                <Image
+                  src="/images/delimitation-1924-original.png"
+                  alt={
+                    isKaa
+                      ? '1924–1925 Oraylıq Aziya respublikalarınıń shegaralanıw kartası'
+                      : '1924–1925 Oʻrta Osiyo respublikalarining chegaralanish xaritasi'
+                  }
+                  width={700}
+                  height={407}
+                  priority
+                  unoptimized
+                  className="w-full h-auto block border border-border"
+                />
+              </div>
+              <div className="pt-2.5 px-1 flex items-center justify-between text-[11px] font-mono text-muted">
+                <span>
+                  {isKaa ? 'Asıl arxiv kartası · 1924–1925' : 'Asl arxiv xaritasi · 1924–1925'}
+                </span>
+                <Link
+                  href="/xarita"
+                  className="text-primary font-semibold hover:text-teal inline-flex items-center gap-1"
+                >
+                  <span>{isKaa ? 'Ashıw' : 'Ochish'}</span>
+                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Rotating Archival Seal */}
+            <Seal
+              size={116}
+              top="ARXIV"
+              value="1924"
+              bottom={isKaa ? 'TARIYXIY\nMUHR' : 'TARIXIY\nMUHR'}
+              className="hidden sm:grid absolute -right-3 -top-6 z-10 shadow-md"
+            />
+
+            {/* Floating Offset Card */}
+            <div className="sm:absolute sm:left-0 sm:bottom-0 w-full sm:w-80 mt-4 sm:mt-0 bg-card border border-line shadow-offset p-5 space-y-2 z-10">
+              <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-teal font-semibold">
+                <span>{isKaa ? 'Tariyxıy sáne' : 'Bugun tarixda'}</span>
+                <span>27 · X · 1924</span>
+              </div>
+              <p className="font-serif font-medium text-lg leading-snug text-fg">
+                {isKaa
+                  ? 'Ózbekstan SSR hám Qaraqalpaqstan avtonomiyasınıń huqıqıy tiykarı qabıllandı'
+                  : 'Oʻzbekiston SSR va Qoraqalpogʻiston muxtoriyatining huquqiy asosi tasdiqlandi'}
+              </p>
+              <Link
+                href="/xarita"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:text-teal"
+              >
+                <span>{isKaa ? 'Kartada kóriw' : 'Xaritada koʻrish'}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
+      </section>
+
+      {/* ================= SCROLLING MARQUEE STRIP ================= */}
+      <HistoricalMarqueeStrip items={MARQUEE_FIGURES} locale={locale} />
+
+      {/* ================= II. ARXIV RAQAMLARI ================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line bg-card">
+            {archivalMetrics.map((m, idx) => (
+              <div
+                key={idx}
+                className="p-6 border-r border-b border-line space-y-2 hover:bg-surface-2/60 transition-colors"
+              >
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted block">
+                  0{idx + 1} · ARXIV
+                </span>
+                <span className="font-display font-bold text-3xl sm:text-4xl text-primary block">
+                  {m.num}
+                </span>
+                <h3 className="font-serif font-semibold text-base text-fg">{m.label}</h3>
+                <p className="text-xs text-muted leading-relaxed">{m.note}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ================= III. 3 ASOSIY USTUN ================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
+            <div className="flex items-baseline gap-5">
+              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+                II
+              </span>
+              <div>
+                <Kicker>{isKaa ? 'Portal bólimleri' : 'Portal boʻlimlari'}</Kicker>
+                <h2 className="font-display font-semibold text-3xl sm:text-4xl text-fg mt-1">
+                  {isKaa
+                    ? 'Tariyxıy izertlew ushın tiykarǵı qurallar'
+                    : 'Tarixiy tadqiqot uchun asosiy boʻlimlar'}
+                </h2>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Reveal delay={0}>
+            <Tilt className="h-full">
+              <Link
+                href="/xarita"
+                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+              >
+                <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-fg transition-colors">
+                  <Compass className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-2xl text-fg group-hover:text-primary transition-colors">
+                    {isKaa ? 'Asl Arxiv Kartası' : 'Asl Arxiv Xaritasi'}
+                  </h3>
+                  <p className="text-sm font-serif text-muted mt-2 leading-relaxed">
+                    {isKaa
+                      ? 'Samarqand, Tórtkúl hám 1924-jılǵı shegaralardı haqıyqıy arxiv kartası ústinde avto-fokus hám lupa menen úyreniw'
+                      : 'Samarqand, Toʻrtkoʻl va 1924-yilgi chegaralarni asl arxiv xaritasi ustida avto-fokus va lupa bilan oʻrganish'}
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-semibold text-primary inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                  <span>{isKaa ? 'Kartanı ashıw' : 'Xaritani ochish'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </Tilt>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <Tilt className="h-full">
+              <Link
+                href="/xronologiya"
+                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+              >
+                <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-teal group-hover:bg-teal group-hover:text-primary-fg transition-colors">
+                  <Clock className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-2xl text-fg group-hover:text-teal transition-colors">
+                    {isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}
+                  </h3>
+                  <p className="text-sm font-serif text-muted mt-2 leading-relaxed">
+                    {isKaa
+                      ? '1917-jıldan 1936-jılǵa shekemgi qararlar, qurultaylar hám mádeniy ózgerislerdiń anıq xronologiyası'
+                      : '1917-yildan 1936-yilgacha boʻlgan qarorlar, qurultoylar va davlatchilik bosqichlarining aniq xronologiyasi'}
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-semibold text-teal inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                  <span>{isKaa ? 'Waqıyalar dizbegi' : 'Voqealar ketma-ketligi'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </Tilt>
+          </Reveal>
+
+          <Reveal delay={180}>
+            <Tilt className="h-full">
+              <Link
+                href="/shaxslar"
+                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+              >
+                <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-primary-fg transition-colors">
+                  <User className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-2xl text-fg group-hover:text-primary transition-colors">
+                    {isKaa ? 'Tariyxıy Tulǵalar' : 'Tarixiy Shaxslar'}
+                  </h3>
+                  <p className="text-sm font-serif text-muted mt-2 leading-relaxed">
+                    {isKaa
+                      ? 'Fayzulla Xojayev, Allayar Dosnazarov, Ábiw Qudabaev, Fitrat hám Qodiriy sıyaqlı 12 tariyxıy tulǵa'
+                      : 'Fayzulla Xoʻjayev, Allayar Doʻstnazarov, Abu Qudabayev, Fitrat va Qodiriy kabi 12 ta tarixiy shaxs'}
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-semibold text-primary inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                  <span>{isKaa ? 'Tulǵalardı kóriw' : 'Shaxslarni koʻrish'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </Tilt>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= IV. INTERAKTIV TARIXIY MODULLAR ================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b border-line gap-4">
+            <div className="flex items-baseline gap-5">
+              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+                III
+              </span>
+              <div>
+                <Kicker>{isKaa ? '1920–1940 Ilimiy Derekler' : '1920–1940 Ilmiy Manbalar'}</Kicker>
+                <h2 className="font-display font-semibold text-3xl sm:text-4xl text-fg mt-1">
+                  {isKaa
+                    ? 'Tariyxıy Modullar hám Maqalalar'
+                    : 'Tarixiy Modullar va Maqolalar'}
+                </h2>
+              </div>
+            </div>
+            <Link
+              href="/maqolalar"
+              prefetch={true}
+              className="text-xs font-mono font-semibold text-primary hover:text-teal border-b border-current pb-0.5 inline-flex items-center gap-1.5 self-start sm:self-auto"
+            >
+              <span>{isKaa ? 'Interaktiv oraydı ashıw' : 'Interaktiv markazni ochish'}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
 
         {posts.length === 0 ? (
-          <div className="py-12 text-center text-sm text-[var(--muted-foreground)] bg-[var(--card)] rounded-2xl border border-[var(--border)]">
-            <BookOpen className="w-8 h-8 text-[var(--muted-foreground)] mx-auto mb-2 opacity-60" />
+          <div className="py-12 text-center text-sm text-muted bg-card border border-line">
+            <BookOpen className="w-8 h-8 text-muted mx-auto mb-2 opacity-60" />
             <p>{t('noPosts')}</p>
           </div>
         ) : (
@@ -267,54 +430,41 @@ export default async function HomePage({
               return (
                 <article
                   key={post.id}
-                  className={`flex flex-col bg-[var(--card)] rounded-2xl border transition-all hover:shadow-xl overflow-hidden group relative ${
+                  className={`scroll-reveal flex flex-col bg-card border transition-all hover:shadow-offset-sm overflow-hidden group relative curl ${
                     index === 0 && postStars > 0
-                      ? 'border-amber-500 shadow-md ring-1 ring-amber-500/20'
-                      : 'border-[var(--border)] hover:border-amber-400'
+                      ? 'border-line ring-1 ring-primary/30'
+                      : 'border-border hover:border-line'
                   }`}
                 >
-                  {/* Top Rank Badge */}
                   {postStars > 0 && (
-                    <div className="absolute top-3 right-3 z-10">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1 shadow-md ${
-                          index === 0
-                            ? 'bg-amber-500 text-black border border-amber-300'
-                            : index === 1
-                            ? 'bg-slate-300 text-slate-900 border border-slate-200'
-                            : index === 2
-                            ? 'bg-amber-700 text-amber-100 border border-amber-600'
-                            : 'bg-black/75 text-amber-300 backdrop-blur-xs border border-white/20'
-                        }`}
-                      >
-                        <Star className="w-3 h-3 fill-current" />
-                        #{index + 1}
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="px-2.5 py-1 bg-card/95 border border-line text-primary text-[11px] font-mono font-bold flex items-center gap-1 shadow-xs">
+                        <Star className="w-3 h-3 fill-gold text-gold" aria-hidden="true" />#
+                        {index + 1}
                       </span>
                     </div>
                   )}
 
-                  {/* Muqova rasmi */}
                   <Link
                     href={`/maqolalar/${post.slug}`}
                     prefetch={true}
-                    className="relative h-48 w-full overflow-hidden bg-[var(--secondary)] block cursor-pointer"
+                    className="relative h-48 w-full overflow-hidden bg-surface-2 block border-b border-border cursor-pointer"
                   >
                     <SmartImage
                       src={coverUrl}
                       alt={post.title || 'HISINF'}
                       fill
                       unoptimized
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover sepia-[.22] group-hover:scale-105 group-hover:sepia-0 transition-all duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   </Link>
 
-                  {/* Kontent */}
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
-                      <div className="flex items-center justify-between text-[11px] text-[var(--muted-foreground)] mb-2">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-amber-500" />
+                      <div className="flex items-center justify-between text-[11px] font-mono text-muted mb-2">
+                        <div className="flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                           <span>
                             {post.publishedAt
                               ? new Date(post.publishedAt).toLocaleDateString()
@@ -323,8 +473,8 @@ export default async function HomePage({
                               : 'Yangi'}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 font-mono text-[11px]">
-                          <Eye className="w-3 h-3 text-amber-500" />
+                        <div className="flex items-center gap-1">
+                          <Eye className="w-3 h-3 text-teal" aria-hidden="true" />
                           <span>{post.views || 0}</span>
                         </div>
                       </div>
@@ -334,17 +484,17 @@ export default async function HomePage({
                         prefetch={true}
                         className="block cursor-pointer"
                       >
-                        <h3 className="font-serif font-bold text-lg text-[var(--foreground)] group-hover:text-amber-500 transition-colors line-clamp-2">
+                        <h3 className="font-serif font-semibold text-xl text-fg group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                           {post.title || (isKaa ? 'Atamasız maqala' : 'Nomsiz maqola')}
                         </h3>
                       </Link>
 
-                      <p className="mt-2 text-xs text-[var(--muted-foreground)] line-clamp-3 leading-relaxed">
+                      <p className="mt-2 text-xs text-muted line-clamp-3 leading-relaxed">
                         {post.excerpt || post.content?.slice(0, 160) || ''}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-border flex items-center justify-between gap-2">
                       <StarRating
                         postId={post.id}
                         initialStars={post.stars as number}
@@ -357,10 +507,10 @@ export default async function HomePage({
                       <Link
                         href={`/maqolalar/${post.slug}`}
                         prefetch={true}
-                        className="text-xs font-semibold text-amber-500 flex items-center gap-1 group-hover:translate-x-0.5 active:scale-95 transition-all inline-flex py-1 px-1 rounded hover:underline"
+                        className="text-xs font-mono font-semibold text-primary hover:text-teal flex items-center gap-1 group-hover:translate-x-0.5 transition-all"
                       >
                         <span>{tPost('readMore')}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -371,64 +521,78 @@ export default async function HomePage({
         )}
       </section>
 
-      {/* Tarixiy davrlar bo'yicha navigatsiya */}
+      {/* ================= V. TARIXIY DAVRLAR ================= */}
       {periods.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-2">
-              <Compass className="w-5 h-5 text-amber-500" />
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[var(--foreground)]">
-                {t('periodsTitle')}
-              </h2>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <Reveal>
+            <div className="flex items-baseline gap-5 pb-4 border-b border-line">
+              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+                IV
+              </span>
+              <div>
+                <Kicker>{isKaa ? 'Dáwirler' : 'Davrlar'}</Kicker>
+                <h2 className="font-display font-semibold text-3xl sm:text-4xl text-fg mt-1">
+                  {t('periodsTitle')}
+                </h2>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {periods.map((period) => (
-              <div
-                key={period.id}
-                className="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 hover:shadow-md transition-all group relative overflow-hidden"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold tracking-wider uppercase text-amber-500 font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line">
+            {periods.map((period, idx) => {
+              const dotColors = ['var(--p-brick)', 'var(--p-teal)', 'var(--p-ochre)', 'var(--p-olive)']
+              const dotColor = dotColors[idx % dotColors.length]
+              return (
+                <Link
+                  key={period.id}
+                  href="/xronologiya"
+                  className="p-6 border-r border-b border-line bg-bg hover:bg-card transition-colors flex flex-col justify-between min-h-[190px] group"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-muted">0{idx + 1}</span>
+                    <span
+                      aria-hidden="true"
+                      className="w-3 h-3 rotate-45"
+                      style={{ backgroundColor: dotColor }}
+                    />
+                  </div>
+                  <h3 className="font-serif font-semibold text-xl text-fg group-hover:text-primary transition-colors mt-4">
+                    {period.title}
+                  </h3>
+                  {period.description && (
+                    <p className="mt-2 text-xs text-muted line-clamp-2 leading-relaxed">
+                      {period.description}
+                    </p>
+                  )}
+                  <span
+                    className="mt-4 font-mono text-xs font-semibold block"
+                    style={{ color: dotColor }}
+                  >
                     {period.yearsLabel ||
                       (period.startYear
-                        ? period.startYear === period.endYear
-                          ? `${period.startYear}${isKaa ? '-jıl' : '-yil'}`
-                          : `${period.startYear} — ${
-                              period.endYear || (isKaa ? 'házir' : 'hozir')
-                            }`
-                        : isKaa
-                        ? '1924-jıl'
-                        : '1924-yil')}
+                        ? `${period.startYear} — ${period.endYear || (isKaa ? 'házir' : 'hozir')}`
+                        : '1924')}
                   </span>
-                </div>
-                <h3 className="font-serif font-bold text-base text-[var(--foreground)] group-hover:text-amber-500 transition-colors">
-                  {period.title}
-                </h3>
-                {period.description && (
-                  <p className="mt-2 text-xs text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">
-                    {period.description}
-                  </p>
-                )}
-              </div>
-            ))}
+                </Link>
+              )
+            })}
           </div>
         </section>
       )}
 
-      {/* Comments Section on Home */}
+      {/* ================= VI. FIKR-MULOHAZALAR ================= */}
       {homePostId && (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-          <div className="text-center space-y-2 mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-serif font-medium">
-              <MessageSquare className="w-3.5 h-3.5" />
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-6">
+          <DiamondDivider className="text-border" />
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-badge text-xs font-mono font-medium">
+              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t('homeCommentsTitle')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--foreground)]">
+            <h2 className="text-2xl sm:text-4xl font-display font-semibold text-fg">
               {t('homeCommentsTitle')}
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-xl mx-auto">
+            <p className="text-sm font-serif text-muted max-w-xl mx-auto">
               {t('homeCommentsSubtitle')}
             </p>
           </div>

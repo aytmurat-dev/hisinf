@@ -15,17 +15,18 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="flex items-center gap-1 bg-[var(--secondary)]/60 border border-[var(--border)] rounded-full p-0.5 text-xs">
-      <div className="pl-1.5 text-[var(--muted-foreground)]">
-        <Globe className="w-3.5 h-3.5 text-[var(--gold)]" />
+    <div className="flex items-center gap-1 bg-surface-2/80 border border-border rounded-full p-0.5 text-xs">
+      <div className="pl-2 text-muted">
+        <Globe className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
       </div>
       <button
         type="button"
         onClick={() => switchLocale('uz')}
-        className={`px-2 py-1 rounded-full font-medium transition-all cursor-pointer ${
+        aria-pressed={locale === 'uz'}
+        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
           locale === 'uz'
-            ? 'bg-[var(--gold)] text-black font-semibold shadow-xs'
-            : 'text-[var(--foreground)] hover:text-[var(--gold)]'
+            ? 'bg-primary text-primary-fg font-semibold shadow-xs'
+            : 'text-fg hover:text-primary'
         }`}
       >
         OʻZ
@@ -33,10 +34,11 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => switchLocale('kaa')}
-        className={`px-2 py-1 rounded-full font-medium transition-all cursor-pointer ${
+        aria-pressed={locale === 'kaa'}
+        className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-medium transition-colors cursor-pointer ${
           locale === 'kaa'
-            ? 'bg-[var(--gold)] text-black font-semibold shadow-xs'
-            : 'text-[var(--foreground)] hover:text-[var(--gold)]'
+            ? 'bg-primary text-primary-fg font-semibold shadow-xs'
+            : 'text-fg hover:text-primary'
         }`}
       >
         QQ

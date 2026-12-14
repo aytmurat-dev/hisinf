@@ -19,23 +19,23 @@ export default async function MapPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-in">
       {/* Header Info */}
-      <div className="border-b border-[var(--border)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-line/30 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Compass className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full gold-badge text-[11px] font-mono font-semibold uppercase tracking-[0.14em] mb-2">
+            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
               {isKaa
                 ? '1924-jılǵı Milliy-aymaqlıq shegaralanıw'
                 : '1924-yilgi Milliy-hududiy chegaralanish'}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-serif font-black text-[var(--foreground)]">
-            {isKaa ? 'Interaktiv Tariyxıy Karta' : 'Interaktiv Tarixiy Xarita'}
+          <h1 className="text-3xl sm:text-5xl font-display font-semibold text-fg tracking-tight">
+            {isKaa ? 'Interaktiv Tariyxıy Arxiv Kartası' : 'Interaktiv Tarixiy Arxiv Xaritasi'}
           </h1>
-          <p className="mt-2 text-sm text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base font-serif text-muted max-w-2xl leading-relaxed">
             {isKaa
-              ? 'Túrkstan, Buxara hám Xorezm respublikalarınan jańa Ózbekstan SSR hám Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi, birinshi paytaxtlar Samarqand hám Tórtkúl qalaları kartada.'
-              : 'Turkiston, Buxoro va Xorazm respublikalaridan yangi Oʻzbekiston SSR va Qoraqalpogʻiston Muxtor Viloyatining tashkil topishi, dastlabki poytaxtlar Samarqand va Toʻrtkoʻl shaharlari xaritada.'}
+              ? 'Túrkstan, Buxara hám Xorezm respublikalarınan jańa Ózbekstan SSR hám Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi, birinshi paytaxtlar Samarqand hám Tórtkúl qalaları asl arxiv kartasında.'
+              : 'Turkiston, Buxoro va Xorazm respublikalaridan yangi Oʻzbekiston SSR va Qoraqalpogʻiston Muxtor Viloyatining tashkil topishi, dastlabki poytaxtlar Samarqand va Toʻrtkoʻl shaharlari asl arxiv xaritasida.'}
           </p>
         </div>
 
@@ -43,17 +43,17 @@ export default async function MapPage({
         <div className="flex items-center gap-3">
           <Link
             href="/xronologiya"
-            className="px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 text-xs font-semibold text-[var(--foreground)] transition-all flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-card border border-line hover:bg-surface-2 text-xs font-mono font-semibold text-fg transition-colors flex items-center gap-1.5"
           >
             <span>{isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
           <Link
             href="/shaxslar"
-            className="px-4 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-amber-400 text-xs font-semibold text-[var(--foreground)] transition-all flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-card border border-line hover:bg-surface-2 text-xs font-mono font-semibold text-fg transition-colors flex items-center gap-1.5"
           >
             <span>{isKaa ? 'Tariyxıy Tulǵalar' : 'Tarixiy Shaxslar'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
       </div>

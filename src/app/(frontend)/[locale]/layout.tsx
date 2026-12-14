@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Viewport } from 'next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -7,7 +8,7 @@ import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { InkCursor } from '@/components/fx/InkCursor'
 import '../globals.css'
 
-import { literata, plexSans, plexMono } from '../fonts'
+import { cormorantGaramond, ebGaramond, plexSans, plexMono } from '../fonts'
 import { cn } from '@/lib/cn'
 
 import { SiteShell } from '@/components/layout/SiteShell'
@@ -16,9 +17,13 @@ export function generateStaticParams() {
   return []
 }
 
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+}
+
 export const metadata = {
-  title: 'HISINF — Tarixiy maʼlumotlar portali',
-  description: 'Oʻzbekiston va Qoraqalpogʻiston tarixi, madaniyati va meʼmorchiligi boʻyicha portal',
+  title: 'HISINF — 1924 Milliy-Hududiy Chegaralanish va Tarixiy Meros Portali',
+  description: 'Oʻzbekiston va Qoraqalpogʻiston tarixi, 1924–1925-yillardagi milliy-davlat chegaralanishi, arxiv xaritasi va tarixiy manbalar portali',
 }
 
 export default async function LocaleLayout({
@@ -38,7 +43,19 @@ export default async function LocaleLayout({
   const messages = await getMessages()
 
   return (
-    <html lang={locale} className={cn(literata.variable, plexSans.variable, plexMono.variable)} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={cn(
+        cormorantGaramond.variable,
+        ebGaramond.variable,
+        plexSans.variable,
+        plexMono.variable,
+      )}
+      suppressHydrationWarning
+    >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <InkCursor />

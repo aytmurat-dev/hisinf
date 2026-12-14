@@ -32,13 +32,6 @@ export interface PersonDossier {
   bio: string
 }
 
-export interface QuizQuestion {
-  question: string
-  options: string[]
-  answerIndex: number
-  explanation: string
-}
-
 export interface InteractiveChapter {
   id: string
   slug: string
@@ -55,7 +48,6 @@ export interface InteractiveChapter {
   stats: StatMetric[]
   quotes: ArchivalQuote[]
   persons: PersonDossier[]
-  quiz: QuizQuestion[]
 }
 
 export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
@@ -193,31 +185,6 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
         bio: 'Mangʻitlar sulolasining soʻnggi hukmdori. 1920-yilgi bosqindan soʻng Afgʻonistonga muhojirlikka ketishga majbur boʻlgan.',
       },
     ],
-    quiz: [
-      {
-        question: '1924-yil 10-yanvarda Xiva shahrini qamal qilgan Junayidxon qoʻshini necha kishidan iborat edi?',
-        options: ['5 000 kishi', '15 000 kishi', '30 000 kishi', '50 000 kishi'],
-        answerIndex: 1,
-        explanation: 'Junayidxon 15 000 kishilik otliq va piyoda qoʻshini bilan Xiva shahrini qariyb bir oy davomida qamal qilib turgan.',
-      },
-      {
-        question: 'Buxoro bosqini vaqtida shahar necha kun davomida yongan va xalq bu fojiani nima deb atagan?',
-        options: [
-          '5 kun, "qora kun"',
-          '20 kun, "kichik qiyomat"',
-          '40 kun, "buyuk toʻfon"',
-          '10 kun, "katta qamal"',
-        ],
-        answerIndex: 1,
-        explanation: 'Muhammad Ali Baljuvoniy xabar berishicha, Buxoro shahri 20 kun davomida yongan va xalq bu fojiani "kichik qiyomat" deb atagan.',
-      },
-      {
-        question: '1920-yil 13-sentabrda XXSR bilan RSFSR oʻrtasidagi shartnomani imzolagan Xorazm delegatsiyasiga kim rahbarlik qilgan?',
-        options: ['Bobo Oxun Salimov', 'Junayidxon', 'General Mirbadalov', 'E. Berzin'],
-        answerIndex: 0,
-        explanation: 'Uch oy davomida Moskva va Petrogradda muzokaralar olib borgan Bobo Oxun Salimov boshchiligidagi delegatsiya ushbu shartnomani imzolagan edi.',
-      },
-    ],
   },
   {
     id: 'ch-2',
@@ -235,18 +202,18 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
       {
         title: 'Tarixiy uch davlatning tugatilishi va chegaralanish rejalari',
         content:
-          '1920-yildayoq Lenin Turkistonni "Oʻzbekiya, Qirgʻiziya, Turkmaniya"ga boʻlish xaritasini ilgari surgan edi. 1924-yil 31-yanvarda RKP(b) MK Tashkiliy byurosi chegaralanish masalasini koʻrib chiqdi. Fayzulla Xoʻjayev oʻz tezislarida turkiy xalqlar ildizi bir ekanligini taʼkidlagan boʻlsa-da, 1924-yil 11-oktabrda RKP(b) Siyosiy byurosi, 14-oktabrda esa RSFSR BMIQ chegaralanish toʻgʻrisida qatʼiy qaror qabul qildi. Natijada Oʻzbekiston SSR va Turkmaniston SSR tuzildi, OʻzSSR tarkibiga Tojikiston ASSR (1929-yilgacha) kiritildi.',
-        keyNote: 'Tashkil etilgan yillarda Oʻzbekiston SSR aholisi 3 963 285 kishi boʻlib, butun Oʻrta Osiyo aholisining qariyb yarmini (48,7%) tashkil etar edi (74,2% oʻzbeklar, 7,8% tojiklar, 5,6% ruslar).',
+          '1920-yildayoq Lenin Turkistonni "Oʻzbekiya, Qirgʻiziya, Turkmaniya"ga boʻlish xaritasini ilgari surgan edi. 1924-yil 31-yanvarda RKP(b) MK Tashkiliy byurosi chegaralanish masalasini koʻrib chiqdi va Y. Rudzutak boshchiligida komissiya tuzildi. 1924-yil 12-iyunda RKP(b) MK Siyosiy byurosi "Oʻrta Osiyo respublikalarini milliy chegaralash toʻgʻrisida" qaror qabul qildi. 1924-yil 16-sentabrda Turkiston ASSR MIQ, 20-sentabrda V Butunbuxoro qurultoyi va 29-oktabrda V Butunxorazm qurultoyi chegaralanishni maʼqulladi. 1924-yil 14-oktabrda RSFSR BMIQ, 27-oktabrda esa SSSR MIQ II sessiyasi tarixiy qarorni qonuniylashtirdi. Natijada Oʻzbekiston SSR va Turkmaniston SSR tuzildi, OʻzSSR tarkibiga Tojikiston ASSR (1929-yilgacha) kiritildi.',
+        keyNote: '1926-yilgi Butunittifoq aholi roʻyxatiga koʻra, Oʻzbekiston SSR hududi qariyb 312 ming kv.km (Tojikiston ASSR bilan), aholisi esa 4 445 000 kishi atrofida (Tojikiston ASSR bilan 5,27 mln) boʻlib, butun Oʻrta Osiyo aholisining qariyb yarmini (48,7%) tashkil etgan.',
       },
       {
         title: 'Oʻzbekiston SSRning rasmiylashtirilishi va Samarqand poytaxti',
         content:
-          '1925-yil 13-fevralda Buxoroda ochilgan I-Umumoʻzbek qurultoyida "Oʻzbekiston SSR tuzilgani toʻgʻrisida Deklaratsiya" qabul qilindi. OʻzSSR MIQ raisi etib Yoʻldosh Oxunboboyev, XKS (hukumat) raisi etib Fayzulla Xoʻjayev saylandi. 1925-yil 13-mayda Oʻzbekiston rasman SSSR tarkibiga qabul qilindi. 1925–1930-yillarda yangi respublikaning birinchi poytaxti Samarqand shahri boʻlib, barcha vazirliklar, birinchi oliy dargohlar va milliy matbuot shu yerda shakllandi.',
+          '1924-yil 18-noyabrda Fayzulla Xoʻjayev raisligida Oʻzbekiston SSR Inqilobiy Qoʻmitasi (Revkom) tashkil etildi va 5-dekabrda xalqqa murojaatnoma eʼlon qilindi. 1925-yil 13–17-fevralda Buxoroda oʻtgan I Umumoʻzbek Sovetlari qurultoyida "Oʻzbekiston SSR tuzilgani toʻgʻrisida Deklaratsiya" qabul qilindi. OʻzSSR MIQ raisi etib Yoʻldosh Oxunboboyev, XKS (hukumat) raisi etib Fayzulla Xoʻjayev saylandi. 1925-yil 13-mayda Oʻzbekiston rasman SSSR tarkibiga qabul qilindi. 1925–1930-yillarda respublikaning birinchi poytaxti Samarqand shahri boʻlib, barcha vazirliklar, oliy oʻquv yurtlari va milliy matbuot shu yerda shakllandi; 1930-yilda poytaxt Toshkentga koʻchirildi.',
       },
       {
         title: 'Qoraqalpogʻiston muxtor viloyatining tashkil topishi va Toʻrtkoʻl syezdi',
         content:
-          '1924-yilgi chegaralanish natijasida Qoraqalpogʻiston muxtor viloyati dastlab Qirgʻiziston (Qozogʻiston) ASSR tarkibida tashkil topdi. Unga Toʻrtkoʻl, Chimboy, Xoʻjayli va Qoʻngʻirot okruglari kirdi. 1925-yil 12–19-fevralda Toʻrtkoʻl shahrida boʻlib oʻtgan 1-qurultoy "Qoraqalpogʻiston avtonom viloyati tashkil topganligi toʻgʻrisida Deklaratsiya" qabul qildi. Ijroiya qoʻmitasi raisi etib Abu Qudabayev saylandi (aholi tarkibi: 38,5% qoraqalpoqlar, 28,7% oʻzbeklar, 28,6% qozoqlar). 1930-yilda viloyat toʻgʻridan-toʻgʻri RSFSR tarkibiga oʻtkazildi, 1932-yilda esa QQASSRga aylantirildi (MIQ raisi Koptleu Nurmuhamedov, Xalq Komissarlari raisi Qosim Avezov).',
+          '1924-yilgi chegaralanish natijasida Turkiston ASSRning Amudaryo viloyati hamda Xorazm XSRning Qoʻngʻirot va Xoʻjayli tumanlari birlashtirilib, Qoraqalpogʻiston Muxtor Viloyati tashkil etildi (maydoni qariyb 113 ming kv.km). Unga Toʻrtkoʻl, Chimboy, Xoʻjayli va Qoʻngʻirot okruglari kirdi. 1925-yil 12–19-fevralda Toʻrtkoʻl shahrida boʻlib oʻtgan I Taʼsis syezdi "Qoraqalpogʻiston avtonom viloyati tashkil topganligi toʻgʻrisida Deklaratsiya" qabul qildi. Ijroiya qoʻmitasi raisi etib Abu Qudabayev, partiya tashkilotchilaridan Allayar Doʻstnazarov saylandi. 1925-yil 11-mayda viloyat RSFSR BMIQ tomonidan rasman tasdiqlandi (1926-yilgi roʻyxatda aholisi 304,5 ming kishi: qoraqalpoqlar 38,1%, qozoqlar 28,2%, oʻzbeklar 27,6%). 1930-yilda viloyat toʻgʻridan-toʻgʻri RSFSR tarkibiga oʻtkazildi, 1932-yil 20-martda esa QQASSRga aylantirildi (MIQ raisi Koptleu Nurmuhamedov, XKS raisi Qosim Avezov).',
       },
       {
         title: '1936-yil Konstitutsiyasi va Qoraqalpogʻistonning Oʻzbekistonga qoʻshilishi',
@@ -345,26 +312,6 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
         years: '1889–1938',
         role: 'Qoraqalpogʻiston Muxtor Viloyati rahbari',
         bio: 'Qoraqalpoq milliy davlatchiligi asoschilaridan biri, Toʻrtkoʻl syezdida viloyat rahbarligiga saylangan.',
-      },
-    ],
-    quiz: [
-      {
-        question: '1925-yil 13-fevralda Oʻzbekiston SSR tuzilganligi toʻgʻrisidagi Deklaratsiya qaysi shaharda qabul qilingan?',
-        options: ['Toshkentda', 'Samarqandda', 'Buxoroda', 'Xivada'],
-        answerIndex: 2,
-        explanation: 'I-Umumoʻzbek sovetlar qurultoyi Buxoroda ochilgan va aynan shu yerda Oʻzbekiston SSR tashkil topishi toʻgʻrisida Deklaratsiya qabul qilingan.',
-      },
-      {
-        question: '1925-yil fevralida Qoraqalpogʻiston avtonom viloyati Sovetlarining birinchi qurultoyi qaysi shaharda boʻlib oʻtdi?',
-        options: ['Nukusda', 'Toʻrtkoʻlda', 'Chimboyda', 'Qoʻngʻirotda'],
-        answerIndex: 1,
-        explanation: 'Qoraqalpogʻiston avtonom viloyatining birinchi poytaxti Toʻrtkoʻl boʻlib, I Taʼsis qurultoyi ham shu shaharda oʻtkazilgan.',
-      },
-      {
-        question: 'Qoraqalpogʻiston ASSR qaysi yilda rasman Oʻzbekiston SSR tarkibiga kirdi?',
-        options: ['1924-yilda', '1930-yilda', '1936-yilda', '1940-yilda'],
-        answerIndex: 2,
-        explanation: '1936-yilgi yangi Konstitutsiyaga binoan QQASSR RSFSR tarkibidan Oʻzbekiston SSR tarkibiga oʻtkazildi.',
       },
     ],
   },
@@ -493,26 +440,6 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
         years: '1885–1943',
         role: 'Yer-suv komissiyasi raisi',
         bio: 'Fargʻona va respublika boʻylab dehqon xoʻjaliklarini tiklash va sugʻorish kanallarini qurishga bevosita boshchilik qilgan.',
-      },
-    ],
-    quiz: [
-      {
-        question: '1940-yilga kelib Oʻzbekistonning SSSR paxta taʼminotidagi salmogʻi necha foizga yetdi?',
-        options: ['25%', '45%', '63%', '89%'],
-        answerIndex: 2,
-        explanation: '1940-yilda "Sovetlar mamlakati"ga paxta yetkazib berishda respublika salmogʻi 63% ga yetdi.',
-      },
-      {
-        question: '1939-yilda 270 km uzunlikdagi Katta Fargʻona kanali necha kishi tomonidan necha kunda qazildi?',
-        options: ['50 ming kishi, 6 oyda', '160 ming kishi, 45 kunda', '80 ming kishi, 100 kunda', '200 ming kishi, 1 yilda'],
-        answerIndex: 1,
-        explanation: 'Kanal qurilishida 160 ming kishi ishtirok etdi va xalq hashar mehnati bilan atigi 45 kunda barpo etildi.',
-      },
-      {
-        question: '1930–1933-yillardagi jamoalashtirish davrida Oʻzbekistondan qancha dehqon xoʻjaligi quloq sifatida surgun qilindi?',
-        options: ['500 xoʻjalik', '1 200 xoʻjalik', '5 550 xoʻjalik', '15 000 xoʻjalik'],
-        answerIndex: 2,
-        explanation: 'Rasmiy maʼlumotlarga koʻra, 5 550 dehqon xoʻjaligi hibsga olinib, Sibir, Ukraina va Qozogʻistonga majburan koʻchirildi.',
       },
     ],
   },
@@ -656,26 +583,6 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
         bio: 'Oʻzbek milliy raqs sanʼatini shakllantirgan va 1925-yilda Parij hamda Berlin sahnasida namoyish etgan buyuk sanʼatkor.',
       },
     ],
-    quiz: [
-      {
-        question: 'Munavvar Qori tashabbusi bilan 1918-yil 12-mayda Toshkentda ochilgan Musulmon Xalq Dorilfununi qancha vaqt faoliyat koʻrsatdi?',
-        options: ['1 oy', '100 kun', '2 yil', '5 yil'],
-        answerIndex: 1,
-        explanation: 'Musulmon Xalq Dorilfununi shoʻrolar hukumati tomonidan yopib qoʻyilguncha bor-yoʻgʻi 100 kun faoliyat koʻrsatdi.',
-      },
-      {
-        question: 'Oʻzbek yozuvi qaysi yilda arab alifbosidan lotin alifbosiga, qaysi yilda esa kirillchaga oʻzgartirildi?',
-        options: ['1920 va 1930', '1924 va 1935', '1929 va 1940', '1932 va 1945'],
-        answerIndex: 2,
-        explanation: 'Oʻzbek yozuvi 1929-yilda arab alifbosidan lotinga, 1940-yilda esa shoshilinch ravishda kirill alifbosiga oʻzgartirildi.',
-      },
-      {
-        question: '1943-yilda tashkil etilgan Oʻzbekiston Fanlar Akademiyasining birinchi prezidenti kim boʻlgan?',
-        options: ['Abdurauf Fitrat', 'Habib Abdullayev', 'Toshmuhammad Qori-Niyoziy', 'Sulton Umarov'],
-        answerIndex: 2,
-        explanation: 'Oʻzbekiston Fanlar Akademiyasining birinchi prezidenti etib atoqli matematik akademik Toshmuhammad Qori-Niyoziy saylangan.',
-      },
-    ],
   },
   {
     id: 'ch-5',
@@ -811,26 +718,6 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
         bio: 'Turkiston Kompartiyasi yetakchisi, SSSRning Saudiya Arabistonidagi elchisi, 6 tilni bilgan tilshunos olim. 1939-yilda qatl etilgan.',
       },
     ],
-    quiz: [
-      {
-        question: '1925-yil 19-noyabrda Samarqanddagi plenumda oʻtkazilayotgan noxolis siyosatga qarshi isteʼfo arizasi bergan guruh qanday nom olgan?',
-        options: ['"18 lar guruhi"', '"Inogʻomovchilar"', '"Yosh buxoroliklar"', '"Jadid ittifoqi"'],
-        answerIndex: 0,
-        explanation: '18 nafar yuqori lavozimdagi rahbarlar norozilik sifatida isteʼfo bergan va bu tarixda "18 lar guruhi" deb nomlangan.',
-      },
-      {
-        question: 'Oʻzbek adabiyotida yangi davrni boshlab bergan ilk "Oʻtgan kunlar" romani muallifi kim?',
-        options: ['Choʻlpon', 'Abdurauf Fitrat', 'Abdulla Qodiriy', 'Hamza Hakimzoda'],
-        answerIndex: 2,
-        explanation: 'Abdulla Qodiriy "Oʻtgan kunlar" romani bilan oʻzbek romanchiligiga asos solgan buyuk adibdir.',
-      },
-      {
-        question: 'Turk, fors, arab, rus, nemis va fransuz tillarini bilgan, SSSRning Saudiya Arabistonidagi elchisi boʻlgan milliy rahbar kim edi?',
-        options: ['Akmal Ikromov', 'Qaygʻusiz Otaboyev', 'Nazir Toʻraqulov', 'Fayzulla Xoʻjayev'],
-        answerIndex: 2,
-        explanation: 'Nazir Toʻraqulov 6 ta tilni mukammal bilgan zabardast diplomat va tilshunos olim boʻlib, 1939-yilda nohaq qatagʻon qurboni boʻlgan.',
-      },
-    ],
   },
 ]
 
@@ -950,20 +837,6 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
         bio: 'Xorezmde mektepler ashqan, sabaqlıqlar jazǵan, 1920-jılda Moskvada teń huqıqlı shártnama dúzgen.',
       },
     ],
-    quiz: [
-      {
-        question: '1924-jıl 10-yanvarda Xiywa qalasın qamal etken Junayd xan qosını qansha adamnan ibarat edi?',
-        options: ['5 000', '15 000', '30 000', '50 000'],
-        answerIndex: 1,
-        explanation: 'Junayd xan 15 000 kisilik qosın menen Xiywa qalasın bir ay qamal qılıp turǵan.',
-      },
-      {
-        question: '1920-jıl sentyabrinde Buxara qalası qansha kún dawamında órt ishinde yandı?',
-        options: ['5 kún', '20 kún ("kishi qıyamat")', '40 kún', '10 kún'],
-        answerIndex: 1,
-        explanation: 'Tariyxshı Baljuvoniy Buxaranıń 20 kún janǵanın hám onıń "kishi qıyamat" dep atalǵanın jazǵan.',
-      },
-    ],
   },
   {
     id: 'ch-2',
@@ -981,13 +854,13 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
       {
         title: 'Shegaralanıw rejesi hám úsh mámlekettiń tarqatılıwı',
         content:
-          '1924-jıl 14-oktyabrde RSFSR BMIQ shegaralanıw haqqındaǵı qarardı tastıyıqladı. Nátiyjede Ózbekstan SSR hám Túrkmenstan SSR dúzildi. ÓzSSR quramına Tájikstan ASSR (1929-jılǵa shekem) kirdi. Respublika xalqı 3 963 285 kishi bolıp, Orta Aziya xalqınıń 48,7% in quradı.',
-        keyNote: 'Ózbekstan SSR dáslepki paytaxtı 1925–1930-jıllarda qádimgi Samarqand qalası boldı.',
+          '1924-jıl 12-iyunda RKP(b) MK Siyosiy byurosı Orta Aziyada milliy-aymaqlıq shegaralanıw ótkeriw haqqında qarar qabıl etti. 16-sentyabrde Túrkstan ASSR OAK, 20-sentyabrde Buxara qurultayı, 14-oktyabrde RSFSR BMIQ hám 27-oktyabrde SSSR OAK tariyxıy qarardı tastıyıqladı. Nátiyjede Ózbekstan SSR hám Túrkmenstan SSR dúzildi. ÓzSSR quramına Tájikstan ASSR (1929-jılǵa shekem) kirdi. 1926-jılǵı xalıq sanı boyınsha ÓzSSR maydanı 312 mıń kv.km, xalqı 4,44 mln adam (Tájikstan ASSR menen 5,27 mln) bolıp, Orta Aziya xalqınıń 48,7% in quradı.',
+        keyNote: 'Ózbekstan SSR dáslepki paytaxtı 1925–1930-jıllarda qádimgi Samarqand qalası boldı, 1930-jılda paytaxt Tashkentke kóshirildi.',
       },
       {
         title: 'Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi (Tórtkúl, 1925)',
         content:
-          '1924-jılǵı shegaralanıw menen tarqoq jasap kelgen qaraqalpaq jerleri birlestirildi: Tórtkúl, Shımbay, Xojeli hám Qońırat okruglari qosıldı. 1925-jıl 12–19-fevralda Tórtkúl qalasında bolıp ótken 1-siezdde Qaraqalpaqstan Avtonomiyalı Wálayatı daǵaza etildi. Ijroiya Komiteti baslıǵı etip Ábiw Qudabaev saylandı. 1930-jılda vilayat RSFSRge ótti, 1932-jılda QQASSR boldı (K. Nurmuxamedov, Q. Avezov). 1936-jıl SSSR Konstituciyası menen QQASSR Ózbekstan SSR quramına kirdi.',
+          '1924-jılǵı shegaralanıw menen Ámiwdárya wálayatı hám Xorezmniń Qońırat, Xojeli rayonları birlestirildi: Tórtkúl, Shımbay, Xojeli hám Qońırat okruglari (maydanı shama menen 113 mıń kv.km, xalqı 304,5 mıń adam) qosıldı. 1925-jıl 12–19-fevralda Tórtkúl qalasında bolıp ótken I Shólkemlestiriw siezdinde Qaraqalpaqstan Avtonomiyalı Wálayatı daǵaza etildi (Ábiw Qudabaev, Allayar Dosnazarov). 1925-jıl 11-mayda RSFSR OAK tárepinen tastıyıqlandı. 1930-jılda wálayat RSFSRge ótti, 1932-jıl 20-martta QQASSR boldı (K. Nurmuxamedov, Q. Avezov). 1936-jıl 5-dekabr SSSR Konstituciyası menen QQASSR Ózbekstan SSR quramına kirdi.',
       },
     ],
     timeline: [
@@ -1052,14 +925,6 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
         years: '1896–1938',
         role: 'Ózbekstan SSR Húkimet Baslıǵı',
         bio: 'Buxara jadidi, 1924-jıldan ÓzSSR XKS baslıǵı, milliy máplerdi qorǵaǵan.',
-      },
-    ],
-    quiz: [
-      {
-        question: '1925-jıl fevralında Qaraqalpaqstan avtonomiyalı wálayatı Sovetleriniń birinshi siezdi qaysı qalada ótti?',
-        options: ['Nókiste', 'Tórtkúlde', 'Shımbayda', 'Xojelide'],
-        answerIndex: 1,
-        explanation: 'Qaraqalpaqstan Avtonomiyalı Wálayatınıń birinshi paytaxtı Tórtkúl bolıp, I Siezd de onda ótken.',
       },
     ],
   },
@@ -1141,14 +1006,6 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
         years: '1885–1943',
         role: 'MIQ Baslıǵı',
         bio: 'Suwǵarıw kanalları hám awıl xojalıǵın tiklewge basshılıq etken.',
-      },
-    ],
-    quiz: [
-      {
-        question: '1940-jılǵa kelip Ózbekstannıń SSSR paxta támiynatındaǵı úlesi neshe procentke jetti?',
-        options: ['25%', '50%', '63%', '80%'],
-        answerIndex: 2,
-        explanation: '1940-jılda Ózbekstan SSSR paxtasınıń 63% in jetkerip berdi.',
       },
     ],
   },
@@ -1235,14 +1092,6 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
         bio: 'Matematika páni boyınsha dáslepki ana tilindegi sabaqlıq jazǵan alım.',
       },
     ],
-    quiz: [
-      {
-        question: '1943-jılda dúzilgen Ózbekstan Pánler Akademiyasınıń birinshi prezidenti kim boldı?',
-        options: ['Fitrat', 'T. Qori-Niyoziy', 'Hamza', 'Qodiriy'],
-        answerIndex: 1,
-        explanation: 'Akademik Toshmuhammad Qori-Niyoziy Pánler Akademiyasınıń birinshi prezidenti bolǵan.',
-      },
-    ],
   },
   {
     id: 'ch-5',
@@ -1316,14 +1165,6 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
         years: '1892–1939',
         role: 'Diplomat hám alım',
         bio: 'SSSRdıń Saudiya Arabstanındaǵı elshisi, 1939-jılda atılǵan.',
-      },
-    ],
-    quiz: [
-      {
-        question: '1925-jılda Samarqand plenumında sovet siyasatına qarsı arza bergen topar qalay ataldı?',
-        options: ['"18 ler toparı"', '"Jas buxaralılar"', '"Qońıratshılar"', '"Jadidler"'],
-        answerIndex: 0,
-        explanation: '18 nafar juwapkerli basshı arza bergen hám olar "18 ler toparı" dep atalǵan.',
       },
     ],
   },

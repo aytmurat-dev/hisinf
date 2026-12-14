@@ -32,17 +32,13 @@ export function StarRating({
   const [message, setMessage] = useState<string | null>(null)
 
   useEffect(() => {
-    // Check if already rated via cookie/storage
-    const checkRated = () => {
-      const match = document.cookie.match(new RegExp('(^| )hisinf_rated_posts=([^;]+)'))
-      if (match) {
-        const ratedIds = match[2].split(',')
-        if (ratedIds.includes(String(postId))) {
-          setHasRated(true)
-        }
+    const match = document.cookie.match(new RegExp('(^| )hisinf_rated_posts=([^;]+)'))
+    if (match) {
+      const ratedIds = match[2].split(',')
+      if (ratedIds.includes(String(postId))) {
+        setHasRated(true)
       }
     }
-    checkRated()
   }, [postId])
 
   const handleRate = async (rating: number) => {
@@ -51,7 +47,6 @@ export function StarRating({
     setLoading(true)
     setMessage(null)
 
-    // Optimistic update
     const nextCount = count + 1
     const nextStars = stars + rating
     const nextAvg = Math.round((nextStars / nextCount) * 10) / 10
@@ -112,14 +107,14 @@ export function StarRating({
               disabled={readOnly || hasRated || loading}
               onClick={() => handleRate(index)}
               onMouseEnter={() => !readOnly && !hasRated && setHoverRating(index)}
-              title={
+              aria-label={
                 hasRated
                   ? locale === 'kaa'
                     ? 'Baha berilgen'
                     : 'Baho berilgan'
                   : `${index} ${locale === 'kaa' ? 'juldızsha beriw' : 'yulduz berish'}`
               }
-              className={`transition-all duration-150 transform ${
+              className={`transition-transform duration-150 ${
                 readOnly || hasRated
                   ? 'cursor-default'
                   : 'cursor-pointer hover:scale-125 active:scale-95'
@@ -128,16 +123,17 @@ export function StarRating({
               <svg
                 className={`${starSizes[size]} ${
                   isFilled
-                    ? 'text-amber-400 fill-amber-400 filter drop-shadow-[0_1px_4px_rgba(251,191,36,0.5)]'
+                    ? 'text-gold fill-gold'
                     : isPartiallyFilled
-                    ? 'text-amber-400 fill-amber-400/50'
-                    : 'text-[var(--border)] fill-transparent hover:text-amber-300'
+                    ? 'text-gold fill-gold/50'
+                    : 'text-border fill-transparent hover:text-gold'
                 }`}
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
@@ -147,16 +143,16 @@ export function StarRating({
       </div>
 
       {showCount && (
-        <div className="flex items-center gap-1.5 font-mono text-xs text-[var(--muted-foreground)]">
-          <span className="font-semibold text-amber-500 flex items-center gap-0.5">
+        <div className="flex items-center gap-1.5 font-mono text-xs text-muted">
+          <span className="font-semibold text-gold flex items-center gap-0.5">
             ★ {stars}
           </span>
           {count > 0 ? (
-            <span className="text-[11px] opacity-75">
+            <span className="text-[11px] opacity-80">
               ({count} {locale === 'kaa' ? 'dawıs' : 'baho'})
             </span>
           ) : (
-            <span className="text-[11px] opacity-60">
+            <span className="text-[11px] opacity-70">
               ({locale === 'kaa' ? 'bahalanbaǵan' : 'baholanmagan'})
             </span>
           )}
@@ -164,7 +160,7 @@ export function StarRating({
       )}
 
       {message && (
-        <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 animate-fade-in">
+        <span className="text-xs font-medium text-teal animate-fade-in">
           ✓ {message}
         </span>
       )}

@@ -7,6 +7,7 @@ import { PostComments } from '@/components/PostComments'
 import { SmartImage } from '@/components/SmartImage'
 import { StarRating } from '@/components/StarRating'
 import { ViewTracker } from '@/components/ViewTracker'
+import { DiamondDivider } from '@/components/primitives/DiamondDivider'
 import { getSafePostBySlug, getSafePayload, getInteractiveChapterBySlug, getInteractiveChapters } from '@/lib/safe-data'
 
 export const dynamic = 'force-dynamic'
@@ -30,7 +31,10 @@ export default async function PostDetailPage({
   const chapter = getInteractiveChapterBySlug(slug, locale)
   const allChapters = getInteractiveChapters(locale)
   const currentChapterIdx = allChapters.findIndex((c) => c.slug === slug)
-  const nextChapter = currentChapterIdx >= 0 && currentChapterIdx < allChapters.length - 1 ? allChapters[currentChapterIdx + 1] : null
+  const nextChapter =
+    currentChapterIdx >= 0 && currentChapterIdx < allChapters.length - 1
+      ? allChapters[currentChapterIdx + 1]
+      : null
   const prevChapter = currentChapterIdx > 0 ? allChapters[currentChapterIdx - 1] : null
 
   let formattedComments: Array<{
@@ -67,22 +71,22 @@ export default async function PostDetailPage({
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 animate-fade-in">
       {/* Back button & Interactive Hub link */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/maqolalar"
           prefetch={true}
-          className="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] hover:text-amber-500 active:scale-95 transition-all font-medium"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-primary transition-colors font-medium"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{tNav('posts')}</span>
         </Link>
 
         {chapter && (
           <Link
             href={`/maqolalar?chapter=${chapter.slug}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold hover:bg-amber-500/20 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full gold-badge text-xs font-mono font-semibold hover:bg-gold/20 transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isKaa ? 'Interaktiv rejimde ashıw' : 'Interaktiv rejimda ochish'}</span>
           </Link>
         )}
@@ -92,43 +96,43 @@ export default async function PostDetailPage({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           {chapter && (
-            <span className="px-3 py-1 rounded-full bg-amber-500 text-black text-xs font-mono font-bold">
+            <span className="px-3 py-1 bg-primary text-primary-fg text-xs font-mono font-bold">
               {isKaa ? `${chapter.number}-Bólim` : `${chapter.number}-Mavzu`}
             </span>
           )}
           {periodTitle && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono font-medium text-[var(--foreground)]">
-              <Compass className="w-3.5 h-3.5 text-amber-500" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-2 border border-border text-xs font-mono font-medium text-fg">
+              <Compass className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
               <span>{periodTitle}</span>
             </div>
           )}
         </div>
 
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-black text-[var(--foreground)] leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-fg leading-[1.08]">
           {post.title || (isKaa ? 'Atamasız jazba' : 'Nomsiz maqola')}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-1">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-muted pt-1">
           <div className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-amber-500" />
+            <Calendar className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
             <span>
               {post.publishedAt
                 ? new Date(post.publishedAt).toLocaleDateString()
                 : isKaa
-                  ? 'Jańa'
-                  : 'Yangi'}
+                ? 'Jańa'
+                : 'Yangi'}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 font-mono">
-            <Eye className="w-3.5 h-3.5 text-amber-500" />
+          <div className="flex items-center gap-1.5">
+            <Eye className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
             <span>
               {post.views || 0} {isKaa ? 'kóriw' : 'koʻrish'}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 font-mono">
-            <span className="text-amber-500 font-bold">★ {post.stars || 0}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-gold font-bold">★ {post.stars || 0}</span>
             <span>
               ({post.ratingsCount || 0} {isKaa ? 'dawıs' : 'baho'})
             </span>
@@ -136,48 +140,47 @@ export default async function PostDetailPage({
         </div>
       </div>
 
-      {/* Real view counting trigger */}
       <ViewTracker postId={post.id} />
 
-      {/* Cover Image */}
+      {/* Cover Image inside Archival Plate Frame */}
       {coverUrl && (
-        <div className="relative h-64 sm:h-96 md:h-[460px] w-full rounded-2xl overflow-hidden border border-[var(--border)] shadow-md bg-[var(--secondary)]">
-          <SmartImage
-            src={coverUrl}
-            alt={post.title || 'HISINF'}
-            fill
-            priority
-            unoptimized
-            className="object-cover"
-          />
+        <div className="p-3 bg-card border border-line shadow-offset-sm">
+          <div className="relative h-64 sm:h-96 md:h-[440px] w-full overflow-hidden border border-line bg-surface-2">
+            <SmartImage
+              src={coverUrl}
+              alt={post.title || 'HISINF'}
+              fill
+              priority
+              unoptimized
+              className="object-cover sepia-[.18]"
+            />
+          </div>
         </div>
       )}
 
-      {/* Excerpt if present */}
+      {/* Excerpt */}
       {post.excerpt && (
-        <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-r from-amber-500/10 via-[var(--card)] to-transparent border-l-4 border-amber-500 text-sm sm:text-base text-[var(--foreground)] font-serif leading-relaxed italic">
+        <div className="p-5 bg-surface-2/60 border-l-4 border-primary text-base sm:text-lg text-fg font-serif leading-relaxed italic">
           {post.excerpt}
         </div>
       )}
 
-      {/* Chapter Stats Grid if present */}
+      {/* Chapter Stats Grid */}
       {chapter && chapter.stats.length > 0 && (
         <div className="space-y-3 pt-2">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-amber-500" />
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-500">
+            <BarChart3 className="w-4 h-4 text-primary" aria-hidden="true" />
+            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-primary">
               {isKaa ? 'Arxiv sanları hám faktler' : 'Arxiv raqamlari va dalillar'}
             </h3>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {chapter.stats.map((s, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-                <span className="font-mono font-black text-xl text-amber-600 dark:text-amber-400 block">
+              <div key={idx} className="p-4 bg-card border border-line space-y-1">
+                <span className="font-display font-bold text-2xl text-primary block">
                   {s.number}
                 </span>
-                <span className="text-[11px] font-serif font-bold text-[var(--foreground)] block">
-                  {s.label}
-                </span>
+                <span className="text-xs font-serif font-semibold text-fg block">{s.label}</span>
               </div>
             ))}
           </div>
@@ -185,45 +188,42 @@ export default async function PostDetailPage({
       )}
 
       {/* Main Historical Content */}
-      <div className="prose prose-stone dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-[var(--foreground)] space-y-4 whitespace-pre-line font-sans pt-2">
-        {post.content}
-      </div>
+      <div className="prose-hisinf max-w-none whitespace-pre-line pt-2">{post.content}</div>
 
-      {/* Archival Quotes Highlight if present */}
+      {/* Archival Quotes */}
       {chapter && chapter.quotes.length > 0 && (
-        <div className="space-y-3 pt-6 border-t border-[var(--border)]">
-          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-            <Quote className="w-4 h-4" />
+        <div className="space-y-4 pt-6">
+          <DiamondDivider className="text-border" />
+          <h3 className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-primary flex items-center gap-1.5">
+            <Quote className="w-4 h-4" aria-hidden="true" />
             <span>{isKaa ? 'Tariyxıy derekler' : 'Tarixiy manbalar'}</span>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {chapter.quotes.map((q, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-                <p className="text-xs sm:text-sm font-serif italic text-[var(--foreground)] leading-relaxed">
-                  “{q.text}”
-                </p>
-                <div className="text-[11px] text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]/60 flex items-center justify-between">
-                  <span className="font-bold text-[var(--foreground)]">{q.author}</span>
-                  <span>{q.source}</span>
-                </div>
-              </div>
+              <blockquote key={idx} className="p-5 bg-card border border-line space-y-3 curl">
+                <p className="text-sm font-serif italic text-fg leading-relaxed">“{q.text}”</p>
+                <footer className="text-xs text-muted pt-2 border-t border-border flex items-center justify-between">
+                  <span className="font-semibold text-fg">{q.author}</span>
+                  <span className="font-mono text-[11px]">{q.source}</span>
+                </footer>
+              </blockquote>
             ))}
           </div>
         </div>
       )}
 
       {/* Star Rating Section */}
-      <div className="my-8 p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="my-8 p-6 bg-card border border-line shadow-offset-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h4 className="font-serif font-bold text-base text-[var(--foreground)] flex items-center gap-2">
-            <span>⭐</span>
+          <h4 className="font-display font-semibold text-lg text-fg flex items-center gap-2">
+            <span>★</span>
             <span>
               {isKaa
                 ? 'Bul bólimge baha beriń (Juldızsha qoyıw)'
                 : 'Ushbu boʻlimga baho bering (Yulduzcha qoʻyish)'}
             </span>
           </h4>
-          <p className="text-xs text-[var(--muted-foreground)] mt-1">
+          <p className="text-xs text-muted mt-1">
             {isKaa
               ? 'Eń kóp juldız alǵan bólimler birinshi orınǵa shıǵadı'
               : 'Eng koʻp yulduz olgan mavzular birinchi oʻringa koʻtariladi'}
@@ -242,17 +242,17 @@ export default async function PostDetailPage({
       </div>
 
       {/* Previous / Next Chapter Navigator */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-border">
         {prevChapter ? (
           <Link
             href={`/maqolalar/${prevChapter.slug}`}
-            className="p-4 rounded-xl border border-[var(--border)] hover:border-amber-400 bg-[var(--card)] transition-all flex flex-col justify-between space-y-1 group"
+            className="p-4 border border-border hover:border-line bg-card transition-all flex flex-col justify-between space-y-1 group curl"
           >
-            <span className="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1">
+            <span className="text-[11px] font-mono text-muted flex items-center gap-1">
               <ArrowLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" />
               <span>{isKaa ? 'Aldıńǵı bólim' : 'Oldingi mavzu'}</span>
             </span>
-            <span className="font-serif font-bold text-sm text-[var(--foreground)] group-hover:text-amber-500 line-clamp-1">
+            <span className="font-serif font-semibold text-base text-fg group-hover:text-primary line-clamp-1">
               {prevChapter.title}
             </span>
           </Link>
@@ -263,13 +263,13 @@ export default async function PostDetailPage({
         {nextChapter ? (
           <Link
             href={`/maqolalar/${nextChapter.slug}`}
-            className="p-4 rounded-xl border border-[var(--border)] hover:border-amber-400 bg-[var(--card)] transition-all flex flex-col justify-between space-y-1 text-right group"
+            className="p-4 border border-border hover:border-line bg-card transition-all flex flex-col justify-between space-y-1 text-right group curl"
           >
-            <span className="text-[11px] text-[var(--muted-foreground)] flex items-center justify-end gap-1">
+            <span className="text-[11px] font-mono text-muted flex items-center justify-end gap-1">
               <span>{isKaa ? 'Keyingi bólim' : 'Keyingi mavzu'}</span>
               <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
             </span>
-            <span className="font-serif font-bold text-sm text-[var(--foreground)] group-hover:text-amber-500 line-clamp-1">
+            <span className="font-serif font-semibold text-base text-fg group-hover:text-primary line-clamp-1">
               {nextChapter.title}
             </span>
           </Link>
