@@ -123,7 +123,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       'Turkiston ASSRning qozoqlar yashaydigan Sirdaryo va Yettisuv viloyatlari qoʻshilib, 1925-yil aprelda rasman Qozogʻiston ASSR deb nomlandi.',
     decreeKaa:
       'Túrkstan ASSRnıń Sırdárya hám Jetisuw wálayatları qosılıp, 1925-jıl aprelde Qazaqstan ASSR dep ataldı.',
-    path: 'M 42 32 L 668 32 L 656 178 L 575 182 L 516 158 L 432 204 L 368 202 L 298 168 L 248 128 L 190 112 L 122 142 L 68 96 Z',
+    path: 'M 3 31 L 675 31 L 680 33 L 680 40 L 676 46 L 679 74 L 677 77 L 678 80 L 670 87 L 659 88 L 649 86 L 642 87 L 638 90 L 633 109 L 638 122 L 637 134 L 623 142 L 618 141 L 609 144 L 607 147 L 602 144 L 598 145 L 597 148 L 601 153 L 604 166 L 609 176 L 609 187 L 606 190 L 605 196 L 578 199 L 528 209 L 505 199 L 475 197 L 397 248 L 392 240 L 388 243 L 377 241 L 371 250 L 364 253 L 365 265 L 362 271 L 353 276 L 350 274 L 341 275 L 336 269 L 327 267 L 318 261 L 315 256 L 310 255 L 308 251 L 302 249 L 297 242 L 280 244 L 300 234 L 305 217 L 302 197 L 291 186 L 276 183 L 260 183 L 247 184 L 231 189 L 225 188 L 229 184 L 229 172 L 234 167 L 235 161 L 245 155 L 248 149 L 246 143 L 241 141 L 235 134 L 235 129 L 244 113 L 241 108 L 233 109 L 222 107 L 218 111 L 218 118 L 211 116 L 205 123 L 193 121 L 187 125 L 180 146 L 180 172 L 177 178 L 185 182 L 192 177 L 195 181 L 181 184 L 173 197 L 173 202 L 169 209 L 151 214 L 143 229 L 135 229 L 102 216 L 97 216 L 86 204 L 75 205 L 71 212 L 68 213 L 65 201 L 70 197 L 72 187 L 69 184 L 63 184 L 55 176 L 51 164 L 47 160 L 48 151 L 42 139 L 55 139 L 57 134 L 53 122 L 54 118 L 67 119 L 81 130 L 89 130 L 95 137 L 105 132 L 108 125 L 104 112 L 104 106 L 106 104 L 104 87 L 102 84 L 97 83 L 95 77 L 90 74 L 80 72 L 75 67 L 73 68 L 62 64 L 48 75 L 34 73 L 25 84 L 13 88 L 10 91 L 3 91 Z M 500 101 L 496 104 L 482 104 L 477 108 L 476 112 L 473 113 L 472 117 L 467 121 L 463 130 L 465 139 L 469 140 L 472 144 L 475 143 L 477 137 L 476 127 L 484 121 L 489 113 L 496 109 L 505 112 L 513 109 L 513 104 L 507 101 Z',
     labelX: 345,
     labelY: 56,
     focusZoom: 1.35,
@@ -150,7 +150,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       '1924-yil 27-oktabrdagi SSSR MIQ II sessiyasi qarori. Turkiston ASSRning Turkman (Kaspiyorti) viloyati hamda Buxoro va Xorazmning turkman tumanlari birlashtirildi.',
     decreeKaa:
       '1924-jıl 27-oktyabrdegi SSSR OAK qararı. Túrkstan, Buxara hám Xorezmniń túrkmen rayonları birlestirildi.',
-    path: 'M 64 202 L 174 202 L 244 256 L 314 354 L 248 400 L 146 364 L 62 296 Z',
+    path: 'M 174 202 L 180 205 L 182 204 L 196 214 L 203 215 L 206 221 L 205 239 L 208 246 L 223 248 L 234 244 L 236 248 L 240 249 L 244 263 L 247 265 L 246 269 L 249 273 L 249 281 L 253 284 L 255 283 L 257 288 L 261 289 L 260 291 L 264 294 L 264 299 L 272 300 L 287 324 L 293 327 L 294 331 L 302 334 L 307 344 L 313 346 L 303 357 L 294 359 L 289 363 L 287 376 L 284 379 L 276 383 L 260 385 L 256 390 L 255 400 L 241 402 L 232 399 L 228 394 L 216 390 L 213 385 L 215 372 L 212 364 L 204 358 L 197 357 L 190 350 L 188 344 L 182 339 L 180 333 L 161 329 L 159 325 L 145 319 L 144 315 L 137 308 L 112 308 L 105 310 L 82 326 L 77 322 L 71 323 L 69 321 L 71 318 L 69 314 L 69 304 L 71 302 L 71 289 L 73 287 L 73 281 L 69 271 L 71 271 L 75 263 L 75 258 L 72 255 L 64 256 L 58 251 L 58 246 L 64 242 L 65 234 L 70 234 L 77 238 L 83 237 L 87 240 L 98 240 L 100 234 L 92 227 L 92 215 L 131 230 L 142 232 L 148 227 L 149 219 L 152 215 L 170 211 Z',
     labelX: 148,
     labelY: 288,
     focusZoom: 1.85,
@@ -177,7 +177,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       '1924-yil 27-oktabr SSSR MIQ tarixiy qarori bilan tashkil topdi. 18-noyabrda Fayzulla Xoʻjayev raisligida OʻzSSR Revkomi tuzildi; 1925-yil 13-fevralda Buxoroda I Qurultoy Deklaratsiyasi qabul qilindi.',
     decreeKaa:
       '1924-jıl 27-oktyabr SSSR OAK qararı menen dúzildi. Fayzulla Xojayev Revkom baslıǵı boldı; 1925-jıl 13-fevralda Buxarada Deklaraciya qabıl etildi.',
-    path: 'M 205 224 L 244 246 L 310 245 L 360 230 L 422 220 L 468 248 L 424 275 L 376 292 L 360 356 L 314 354 L 244 256 Z',
+    path: 'M 209 220 L 214 220 L 215 226 L 220 228 L 222 232 L 228 234 L 231 243 L 224 246 L 210 245 L 208 243 L 207 237 L 210 234 L 208 229 Z M 391 240 L 394 241 L 395 247 L 399 250 L 411 247 L 419 250 L 428 245 L 440 243 L 444 248 L 451 251 L 453 255 L 461 257 L 464 261 L 464 266 L 455 268 L 452 272 L 446 272 L 442 274 L 440 278 L 427 279 L 426 283 L 430 287 L 424 291 L 421 290 L 421 285 L 413 283 L 410 286 L 411 290 L 397 290 L 381 305 L 368 306 L 360 310 L 355 321 L 355 331 L 356 339 L 361 349 L 362 359 L 358 359 L 350 354 L 326 352 L 324 348 L 318 348 L 316 345 L 309 343 L 304 333 L 289 324 L 277 303 L 277 298 L 268 296 L 266 292 L 258 286 L 257 282 L 252 280 L 245 256 L 247 250 L 257 247 L 264 247 L 269 244 L 279 245 L 297 242 L 302 249 L 308 251 L 310 255 L 315 256 L 318 261 L 327 265 L 336 269 L 341 275 L 350 274 L 355 276 L 362 271 L 365 265 L 364 253 L 371 250 L 377 241 L 388 243 Z',
     labelX: 306,
     labelY: 260,
     focusZoom: 1.95,
@@ -204,7 +204,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       '1924-yil 14-oktabrdagi qaror bilan Sharqiy Buxoro va Pomir hududlarida Oʻzbekiston SSR tarkibida tuzildi. 1929-yilda Xoʻjand okrugi qoʻshilib alohida ittifoqdosh respublika boʻldi.',
     decreeKaa:
       '1924-jıl 14-oktyabrdegi qarar menen Shıǵıs Buxara hám Pomir jerlerinde Ózbekstan SSR quramında dúzildi.',
-    path: 'M 360 356 L 376 292 L 424 275 L 474 282 L 500 326 L 456 372 L 404 366 Z',
+    path: 'M 399 293 L 409 293 L 413 296 L 426 295 L 433 298 L 441 296 L 447 304 L 454 302 L 456 299 L 462 299 L 465 295 L 471 296 L 476 294 L 478 296 L 476 302 L 478 311 L 483 317 L 491 318 L 493 325 L 500 326 L 505 335 L 504 345 L 500 348 L 476 344 L 470 345 L 466 347 L 464 353 L 453 362 L 440 366 L 437 361 L 437 343 L 429 338 L 429 331 L 422 325 L 418 329 L 414 326 L 409 329 L 398 329 L 398 334 L 403 336 L 400 346 L 390 349 L 385 356 L 370 354 L 365 358 L 364 346 L 360 339 L 358 329 L 361 315 L 371 309 L 383 308 Z',
     labelX: 434,
     labelY: 310,
     focusZoom: 2.25,
@@ -231,7 +231,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       '1925-yil 12–19-fevralda Toʻrtkoʻlda I Taʼsis syezdi boʻlib oʻtdi (Abu Qudabayev, Allayar Doʻstnazarov). 1925-yil 11-mayda RSFSR BMIQ tomonidan rasman tasdiqlandi.',
     decreeKaa:
       '1925-jıl 12–19-fevralda Tórtkúlde I Shólkemlestiriw siezdi ótti. 1925-jıl 11-mayda rásmiy tastıyıqlandı.',
-    path: 'M 190 176 L 244 162 L 298 188 L 310 245 L 244 246 L 205 224 L 188 194 Z',
+    path: 'M 196 184 L 209 189 L 226 192 L 263 186 L 289 189 L 300 202 L 302 215 L 298 230 L 278 241 L 247 250 L 244 253 L 239 245 L 231 243 L 228 234 L 222 232 L 220 228 L 215 226 L 214 220 L 207 222 L 204 213 L 195 212 L 185 204 L 176 201 L 183 187 Z',
     labelX: 242,
     labelY: 194,
     focusZoom: 2.3,
@@ -258,7 +258,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
       '1924-yil 14-oktabrda Turkiston ASSRning togʻli hududlari asosida tuzilib, 1925-yil mayda Qirgʻiziston Muxtor Viloyati deb qayta nomlandi.',
     decreeKaa:
       '1924-jıl 14-oktyabrde Túrkstan ASSRnıń tawlı aymaqları tiykarında dúzilgen.',
-    path: 'M 422 220 L 466 182 L 545 166 L 598 180 L 590 238 L 515 268 L 468 248 Z',
+    path: 'M 599 199 L 603 199 L 602 223 L 598 229 L 593 232 L 592 236 L 573 244 L 565 255 L 543 257 L 538 269 L 504 268 L 495 272 L 463 279 L 443 286 L 443 289 L 447 289 L 462 283 L 486 279 L 481 284 L 479 300 L 482 309 L 491 318 L 485 318 L 480 314 L 476 304 L 478 296 L 474 293 L 471 294 L 471 296 L 426 296 L 424 293 L 420 296 L 411 295 L 411 284 L 421 285 L 421 290 L 424 292 L 425 289 L 430 287 L 426 283 L 427 279 L 440 278 L 446 272 L 449 273 L 455 268 L 463 267 L 464 261 L 461 257 L 453 255 L 451 251 L 444 248 L 440 243 L 431 244 L 419 250 L 414 247 L 404 247 L 416 241 L 437 225 L 477 200 L 502 202 L 523 212 L 530 212 Z',
     labelX: 526,
     labelY: 244,
     focusZoom: 2.0,
@@ -677,9 +677,10 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
 ]
 
 const PRE_1924_BOUNDARIES = [
-  'M 255 245 Q 315 235 375 238 T 455 265 T 498 310',
-  'M 200 225 Q 230 205 245 178',
-  'M 378 262 Q 392 308 396 348',
+  'M 237 128 L 252 80 L 296 98 L 352 146 L 418 164 L 465 184 L 512 184 L 568 184 L 606 168',
+  'M 176 184 L 185 210 L 198 232 L 222 246 L 248 248',
+  'M 262 260 L 296 296 L 324 282 L 355 284 L 378 278 L 414 284 L 456 282',
+  'M 394 284 L 388 354',
 ]
 
 export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
@@ -1541,7 +1542,9 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                         (isPlaying && currentStep.territoryId === t.id) ||
                         selectedTerritory?.id === t.id ||
                         hoveredTerritoryId === t.id
-                      return isActive ? <path key={t.id} d={t.path} fill="black" /> : null
+                      return isActive ? (
+                        <path key={t.id} d={t.path} fill="black" fillRule="evenodd" />
+                      ) : null
                     })}
                   </mask>
                 </defs>
@@ -1580,6 +1583,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                       >
                         <path
                           d={t.path}
+                          fillRule="evenodd"
                           fill={isHighlighted ? t.color : 'transparent'}
                           fillOpacity={isStepActive ? 0.16 : isSelected ? 0.12 : isHovered ? 0.12 : 0}
                           stroke={isHighlighted ? '#fff7ea' : 'transparent'}
@@ -1590,6 +1594,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                         {isHighlighted && (
                           <path
                             d={t.path}
+                            fillRule="evenodd"
                             fill="none"
                             stroke={t.strokeColor}
                             strokeWidth={1.2}
