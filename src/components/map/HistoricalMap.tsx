@@ -81,22 +81,76 @@ export interface Territory {
   focusZoom: number
 }
 
+export interface MovementVector {
+  id: string
+  /** Map percentage coordinates (0..100) synced to viewBox="0 0 100 100" */
+  fromX: number
+  fromY: number
+  toX: number
+  toY: number
+  /** Perpendicular arc curve offset in SVG % units */
+  curveOffset?: number
+  fromLabelUz: string
+  fromLabelKaa: string
+  toLabelUz: string
+  toLabelKaa: string
+  isPrimary?: boolean
+}
+
 export interface DelimitationStep {
   id: string
   stepNumber: number
   titleUz: string
   titleKaa: string
+  shortNoteUz: string
+  shortNoteKaa: string
   dateLabelUz: string
   dateLabelKaa: string
   territoryId?: string
   siteId?: string
+  originFocusX: number
+  originFocusY: number
+  originZoom: number
   focusX: number
   focusY: number
   focusZoom: number
+  cardCorner?: 'top-left' | 'top-right' | 'bottom-left'
+  campaignVectors: MovementVector[]
   descriptionUz: string
   descriptionKaa: string
   decreeUz: string
   decreeKaa: string
+}
+
+const STEP_TOTAL_VIRTUAL_MS = 4800
+const ORIGIN_PHASE_END_MS = 950
+const ARROW_START_MS = 300
+const ARROW_DURATION_MS = 1200
+
+function buildArcGeometry(v: MovementVector) {
+  const dx = v.toX - v.fromX
+  const dy = v.toY - v.fromY
+  const dist = Math.hypot(dx, dy) || 1
+  const midX = (v.fromX + v.toX) / 2
+  const midY = (v.fromY + v.toY) / 2
+  const offset = v.curveOffset ?? 0
+  const cx = midX + (-dy / dist) * offset
+  const cy = midY + (dx / dist) * offset
+  return {
+    cx,
+    cy,
+    pathD: `M ${v.fromX} ${v.fromY} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${v.toX} ${v.toY}`,
+  }
+}
+
+function sampleBezierPoint(v: MovementVector, cx: number, cy: number, t: number) {
+  const mt = 1 - t
+  const x = mt * mt * v.fromX + 2 * mt * t * cx + t * t * v.toX
+  const y = mt * mt * v.fromY + 2 * mt * t * cy + t * t * v.toY
+  const dx = 2 * mt * (cx - v.fromX) + 2 * t * (v.toX - cx)
+  const dy = 2 * mt * (cy - v.fromY) + 2 * t * (v.toY - cy)
+  const angleDeg = (Math.atan2(dy * 4.07, dx * 7.0) * 180) / Math.PI
+  return { x, y, angleDeg }
 }
 
 // --- Territories mapped directly onto public/images/delimitation-1924-original.png (700x407) ---
@@ -520,39 +574,175 @@ export const HISTORICAL_SITES: HistoricalSite[] = [
   },
 ]
 
-// --- 8 Chronological Auto-Play Steps ---
+// --- 8 Chronological Auto-Play Steps with Animated Geo-Campaign Vectors ---
 const DELIMITATION_STEPS: DelimitationStep[] = [
   {
-    id: 'step-overview',
+    id: 'step-campaigns-1920',
     stepNumber: 1,
-    titleUz: '1924-yilgacha boʻlgan holat',
-    titleKaa: '1924-jılǵa shekemgi jaǵday',
-    dateLabelUz: '1924-yil yanvar — iyun',
-    dateLabelKaa: '1924-jıl yanvar — iyun',
+    titleUz: '1919–1920: Shimoldan Turkiston, Xiva va Buxoro tomon yurishlar',
+    titleKaa: '1919–1920: Arqadan Túrkstan, Xiywa hám Buxaraǵa qaray júrisler',
+    shortNoteUz:
+      '1919–1920 — Shimoldan Orenburg–Toshkent temir yoʻli orqali Toshkent, Xiva va Buxoro tomon harbiy-siyosiy yurishlar amalga oshirildi.',
+    shortNoteKaa:
+      '1919–1920 — Arqadan Orenburg–Tashkent temirjolı arqalı Tashkent, Xiywa hám Buxaraǵa áskeriy-siyasiy júrisler ámelge asırıldı.',
+    dateLabelUz: '1919 — 1920-yillar',
+    dateLabelKaa: '1919 — 1920-jıllar',
+    territoryId: undefined,
+    siteId: 'xiva',
+    originFocusX: 235,
+    originFocusY: 110,
+    originZoom: 1.55,
+    focusX: 318,
+    focusY: 248,
+    focusZoom: 1.5,
+    cardCorner: 'bottom-left',
+    campaignVectors: [
+      {
+        id: 'vec-rsf-toshkent',
+        fromX: 30.0,
+        fromY: 12.0,
+        toX: 55.6,
+        toY: 60.0,
+        curveOffset: -5.5,
+        fromLabelUz: 'Shimol / RSFSR',
+        fromLabelKaa: 'Arqa / RSFSR',
+        toLabelUz: 'Toshkent',
+        toLabelKaa: 'Tashkent',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-rsf-xiva',
+        fromX: 34.5,
+        fromY: 29.0,
+        toX: 30.9,
+        toY: 56.5,
+        curveOffset: -6.0,
+        fromLabelUz: 'Orolboʻyi / Qazali',
+        fromLabelKaa: 'Aralboyı / Qazalı',
+        toLabelUz: 'Xiva (XXSR)',
+        toLabelKaa: 'Xiywa (XXSR)',
+      },
+      {
+        id: 'vec-tosh-buxoro',
+        fromX: 55.6,
+        fromY: 60.0,
+        toX: 40.4,
+        toY: 71.0,
+        curveOffset: 5.0,
+        fromLabelUz: 'Toshkent',
+        fromLabelKaa: 'Tashkent',
+        toLabelUz: 'Buxoro (BXSR)',
+        toLabelKaa: 'Buxara (BXSR)',
+      },
+    ],
+    descriptionUz:
+      'Turkfront qoʻshinlari Orenburg–Qazali–Toshkent yoʻnalishi boʻylab kirib keldi; 1920-yil fevralda Xiva xonligi (XXSR), sentabrda Buxoro amirligi (BXSR) tugatilib Xalq Sovet Respublikalari tuzildi.',
+    descriptionKaa:
+      'Túrkfront kúshleri Orenburg–Qazalı–Tashkent baǵdarı boylap kirip keldi; 1920-jılı Xiywa hám Buxarada Xalıq Sovet Respublikaları dúzildi.',
+    decreeUz: '1920-yilda Xorazm XSR (aprel) va Buxoro XSR (sentabr) tashkil etildi.',
+    decreeKaa: '1920-jılda Xorezm XSR (aprel) hám Buxara XSR (sentyabr) dúzildi.',
+  },
+  {
+    id: 'step-commission-1924',
+    stepNumber: 2,
+    titleUz: 'Chegaralanish qarorlari: Toshkent markazida birlashuv',
+    titleKaa: 'Shegaralanıw qararları: Tashkent orayında muwapıqlasıw',
+    shortNoteUz:
+      '1924-yil iyun–sentabr — Buxoro, Xorazm va Turkiston vakillari Toshkentdagi hududiy komissiyalarda yangi respublikalar loyihasini tasdiqladi.',
+    shortNoteKaa:
+      '1924-jıl iyun–sentyabr — Buxara, Xorezm hám Túrkstan wákilleri Tashkentte jańa respublikalar shegarasın tastıyıqladı.',
+    dateLabelUz: '1924-yil iyun — sentabr',
+    dateLabelKaa: '1924-jıl iyun — sentyabr',
     territoryId: undefined,
     siteId: 'toshkent',
-    focusX: 350,
-    focusY: 204,
-    focusZoom: 1,
+    originFocusX: 268,
+    originFocusY: 266,
+    originZoom: 1.65,
+    focusX: 389,
+    focusY: 244,
+    focusZoom: 1.9,
+    cardCorner: 'top-left',
+    campaignVectors: [
+      {
+        id: 'vec-buxoro-toshkent',
+        fromX: 40.4,
+        fromY: 71.0,
+        toX: 55.6,
+        toY: 60.0,
+        curveOffset: -4.5,
+        fromLabelUz: 'Buxoro XSR',
+        fromLabelKaa: 'Buxara XSR',
+        toLabelUz: 'Toshkent markazi',
+        toLabelKaa: 'Tashkent orayı',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-xiva-toshkent',
+        fromX: 30.9,
+        fromY: 56.5,
+        toX: 55.6,
+        toY: 60.0,
+        curveOffset: -6.5,
+        fromLabelUz: 'Xorazm XSR',
+        fromLabelKaa: 'Xorezm XSR',
+        toLabelUz: 'Toshkent markazi',
+        toLabelKaa: 'Tashkent orayı',
+      },
+    ],
     descriptionUz:
-      'Oʻrta Osiyoda Turkiston ASSR, Buxoro XSR va Xorazm XSR mavjud edi. Xaritadagi qizil nuqtali chiziqlar ("Границы до размежевания") chegaralanishgacha boʻlgan eski chegaralarni koʻrsatadi.',
+      '1924-yil 16-sentabrda Toshkentda Turkiston ASSR MIQ, 20-sentabrda V Butunbuxoro va 29-oktabrda V Butunxorazm qurultoylari chegaralanishga rozilik berdi.',
     descriptionKaa:
-      'Orta Aziyada Túrkstan ASSR, Buxara XSR hám Xorezm XSR bar edi. Kartadaǵı noqatlı sızıqlar shegaralanıwǵa shekemgi eski shegaralardı kórsetedi.',
-    decreeUz: '1924-yil 12-iyunda RKP(b) MK Siyosiy byurosi chegaralanish qarorini qabul qildi.',
-    decreeKaa: '1924-jıl 12-iyunda shegaralanıw ótkeriw haqqında rásmiy qarar qabıllandı.',
+      '1924-jıl 16-sentyabrde Tashkentte Túrkstan OAK, 20-sentyabrde Buxara qurultayı shegaralanıw qararın qabıl etti.',
+    decreeUz: '1924-yil 12-iyunda chegaralanish boʻyicha oliy siyosiy qaror qabul qilingan edi.',
+    decreeKaa: '1924-jıl 12-iyunda shegaralanıw haqqında rásmiy qarar qabıllanǵan edi.',
   },
   {
     id: 'step-tajik',
-    stepNumber: 2,
-    titleUz: 'Tojikiston ASSR tashkil topishi',
-    titleKaa: 'Tájikstan ASSR dúziliwi',
+    stepNumber: 3,
+    titleUz: 'Tojikiston ASSRning Sharqiy Buxorodan ajratilishi',
+    titleKaa: 'Tájikstan ASSRnıń Shıǵıs Buxaradan ajıratılıwı',
+    shortNoteUz:
+      '1924-yil 14-oktabr — Sharqiy Buxoro va Pomir hududlari Buxoro XSRdan ajratilib, OʻzSSR tarkibida Tojikiston ASSR tuzildi.',
+    shortNoteKaa:
+      '1924-jıl 14-oktyabr — Shıǵıs Buxara hám Pomir jerleri bóliniw arqalı ÓzSSR quramında Tájikstan ASSR dúzildi.',
     dateLabelUz: '1924-yil 14-oktabr',
     dateLabelKaa: '1924-jıl 14-oktyabr',
     territoryId: 'tajik-assr',
     siteId: 'dushanbe',
-    focusX: 428,
-    focusY: 326,
+    originFocusX: 305,
+    originFocusY: 295,
+    originZoom: 1.85,
+    focusX: 416,
+    focusY: 328,
     focusZoom: 2.15,
+    cardCorner: 'top-left',
+    campaignVectors: [
+      {
+        id: 'vec-buxoro-dushanbe',
+        fromX: 40.4,
+        fromY: 71.0,
+        toX: 53.7,
+        toY: 80.6,
+        curveOffset: 5.5,
+        fromLabelUz: 'Buxoro XSR',
+        fromLabelKaa: 'Buxara XSR',
+        toLabelUz: 'Dushanbe (TojASSR)',
+        toLabelKaa: 'Dushanbe (TájASSR)',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-fargona-xorug',
+        fromX: 59.5,
+        fromY: 66.0,
+        toX: 62.6,
+        toY: 86.2,
+        curveOffset: -4.0,
+        fromLabelUz: 'Turkiston ASSR',
+        fromLabelKaa: 'Túrkstan ASSR',
+        toLabelUz: 'Xorugʻ (Pomir)',
+        toLabelKaa: 'Xorug (Pomir)',
+      },
+    ],
     descriptionUz:
       'Sharqiy Buxoro va Pomir yerlarida Oʻzbekiston SSR tarkibida Tojikiston Muxtor Sovet Sotsialistik Respublikasi tuzildi (1929-yilgacha OʻzSSR tarkibida boʻlgan).',
     descriptionKaa:
@@ -562,16 +752,39 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
   },
   {
     id: 'step-kara-kirghiz',
-    stepNumber: 3,
-    titleUz: 'Qora-Qirgʻiz Muxtor Viloyati',
-    titleKaa: 'Qara-Qırǵız Avtonomiyalı Wálayatı',
+    stepNumber: 4,
+    titleUz: 'Qora-Qirgʻiz Muxtor Viloyatining ajratilishi',
+    titleKaa: 'Qara-Qırǵız Avtonomiyalı Wálayatınıń ajıratılıwı',
+    shortNoteUz:
+      '1924-yil 14-oktabr — Turkiston ASSRning sharqiy togʻli viloyatlari ajratilib, Pishpek markazida Qora-Qirgʻiz MV tashkil topdi.',
+    shortNoteKaa:
+      '1924-jıl 14-oktyabr — Túrkstan ASSRnıń shıǵıs tawlı wálayatları bóliniw arqalı Pishpekte Qara-Qırǵız AW dúzildi.',
     dateLabelUz: '1924-yil 14-oktabr',
     dateLabelKaa: '1924-jıl 14-oktyabr',
     territoryId: 'kara-kirghiz-ao',
     siteId: 'pishpek',
+    originFocusX: 392,
+    originFocusY: 244,
+    originZoom: 1.85,
     focusX: 508,
     focusY: 220,
     focusZoom: 2.0,
+    cardCorner: 'top-left',
+    campaignVectors: [
+      {
+        id: 'vec-toshkent-pishpek',
+        fromX: 55.6,
+        fromY: 60.0,
+        toX: 69.1,
+        toY: 51.4,
+        curveOffset: -5.0,
+        fromLabelUz: 'Turkiston ASSR',
+        fromLabelKaa: 'Túrkstan ASSR',
+        toLabelUz: 'Pishpek (Qora-Qirgʻiz MV)',
+        toLabelKaa: 'Pishpek (Qara-Qırǵız AW)',
+        isPrimary: true,
+      },
+    ],
     descriptionUz:
       'Turkiston ASSR tarkibidagi qirgʻizlar yashaydigan Tyan-Shan va Issiqkoʻl viloyatlari ajratilib, RSFSR tarkibida Qora-Qirgʻiz muxtor viloyati tuzildi.',
     descriptionKaa:
@@ -581,16 +794,63 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
   },
   {
     id: 'step-uzbek',
-    stepNumber: 4,
-    titleUz: 'Oʻzbekiston SSR va poytaxt Samarqand',
-    titleKaa: 'Ózbekstan SSR hám paytaxt Samarqand',
+    stepNumber: 5,
+    titleUz: 'Oʻzbekiston SSR chegaralarining ajratilishi va Samarqand',
+    titleKaa: 'Ózbekstan SSR shegaralarınıń ajıratılıwı hám Samarqand',
+    shortNoteUz:
+      '1924-yil 27-oktabr — Turkiston ASSR, Buxoro va Xorazm hududlaridan Oʻzbekiston SSR chegaralari ajratilib, Samarqand poytaxt etildi.',
+    shortNoteKaa:
+      '1924-jıl 27-oktyabr — Túrkstan ASSR, Buxara hám Xorezm jerlerinen Ózbekstan SSR shegaraları ajıratılıp, Samarqand paytaxt boldı.',
     dateLabelUz: '1924-yil 27-oktabr',
     dateLabelKaa: '1924-jıl 27-oktyabr',
     territoryId: 'uzbekistan-ssr',
     siteId: 'samarqand',
+    originFocusX: 292,
+    originFocusY: 256,
+    originZoom: 1.68,
     focusX: 336,
     focusY: 278,
     focusZoom: 1.95,
+    cardCorner: 'top-left',
+    campaignVectors: [
+      {
+        id: 'vec-tosh-samarqand',
+        fromX: 55.6,
+        fromY: 60.0,
+        toX: 48.0,
+        toY: 73.5,
+        curveOffset: -4.0,
+        fromLabelUz: 'Turkiston ASSR',
+        fromLabelKaa: 'Túrkstan ASSR',
+        toLabelUz: 'Samarqand (OʻzSSR)',
+        toLabelKaa: 'Samarqand (ÓzSSR)',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-buxoro-samarqand',
+        fromX: 40.4,
+        fromY: 71.0,
+        toX: 48.0,
+        toY: 73.5,
+        curveOffset: 3.5,
+        fromLabelUz: 'Buxoro XSR',
+        fromLabelKaa: 'Buxara XSR',
+        toLabelUz: 'Samarqand',
+        toLabelKaa: 'Samarqand',
+      },
+      {
+        id: 'vec-xiva-samarqand',
+        fromX: 30.9,
+        fromY: 56.5,
+        toX: 48.0,
+        toY: 73.5,
+        curveOffset: -5.5,
+        fromLabelUz: 'Xorazm XSR',
+        fromLabelKaa: 'Xorezm XSR',
+        toLabelUz: 'Samarqand',
+        toLabelKaa: 'Samarqand',
+      },
+    ],
     descriptionUz:
       'SSSR MIQ II sessiyasida Oʻzbekiston SSR tashkil etildi. Samarqand yangi ittifoqdosh respublikaning birinchi poytaxti etib belgilandi (1925–1930). Aholisi ~4,45 mln kishi.',
     descriptionKaa:
@@ -600,16 +860,51 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
   },
   {
     id: 'step-turkmen',
-    stepNumber: 5,
-    titleUz: 'Turkmaniston SSR tashkil topishi',
-    titleKaa: 'Túrkmenstan SSR dúziliwi',
+    stepNumber: 6,
+    titleUz: 'Turkmaniston SSRning gʻarbiy hududlardan tuzilishi',
+    titleKaa: 'Túrkmenstan SSRnıń batıs aymaqlardan dúziliwi',
+    shortNoteUz:
+      '1924-yil 27-oktabr — Kaspiyorti viloyati hamda Xorazm va Buxoroning turkman tumanlari birlashtirilib Turkmaniston SSR ajratildi.',
+    shortNoteKaa:
+      '1924-jıl 27-oktyabr — Kaspayanı wálayatı hám Xorezm–Buxaranıń túrkmen rayonlarınan Túrkmenstan SSR ajıratıldı.',
     dateLabelUz: '1924-yil 27-oktabr',
     dateLabelKaa: '1924-jıl 27-oktyabr',
     territoryId: 'turkmen-ssr',
     siteId: 'ashxobod',
+    originFocusX: 296,
+    originFocusY: 256,
+    originZoom: 1.55,
     focusX: 168,
     focusY: 304,
     focusZoom: 1.85,
+    cardCorner: 'top-right',
+    campaignVectors: [
+      {
+        id: 'vec-turk-ashxobod',
+        fromX: 55.6,
+        fromY: 60.0,
+        toX: 23.4,
+        toY: 80.8,
+        curveOffset: -7.5,
+        fromLabelUz: 'Turkiston ASSR',
+        fromLabelKaa: 'Túrkstan ASSR',
+        toLabelUz: 'Ashxobod (TurkSSR)',
+        toLabelKaa: 'Ashxabad (TúrkSSR)',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-xorazm-ashxobod',
+        fromX: 30.9,
+        fromY: 56.5,
+        toX: 23.4,
+        toY: 80.8,
+        curveOffset: -5.0,
+        fromLabelUz: 'Xorazm / Buxoro',
+        fromLabelKaa: 'Xorezm / Buxara',
+        toLabelUz: 'Turkmaniston SSR',
+        toLabelKaa: 'Túrkmenstan SSR',
+      },
+    ],
     descriptionUz:
       'Turkistonning Kaspiyorti viloyati hamda Xorazm va Buxorodagi turkman tumanlari birlashtirilib, ittifoqdosh Turkmaniston SSR tuzildi.',
     descriptionKaa:
@@ -619,16 +914,51 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
   },
   {
     id: 'step-karakalpak',
-    stepNumber: 6,
-    titleUz: 'Qoraqalpogʻiston Muxtor Viloyati',
-    titleKaa: 'Qaraqalpaqstan Avtonomiyalı Wálayatı',
+    stepNumber: 7,
+    titleUz: 'Qoraqalpogʻiston Muxtor Viloyatining Toʻrtkoʻlda ajratilishi',
+    titleKaa: 'Qaraqalpaqstan Avtonomiyalı Wálayatınıń Tórtkúlde bóliniwi',
+    shortNoteUz:
+      '1925-yil fevral–may — Amudaryo boʻlimi va Xorazm shimoliy tumanlari ajratilib, Toʻrtkoʻl markazida Qoraqalpogʻiston MV tashkil etildi.',
+    shortNoteKaa:
+      '1925-jıl fevral–may — Ámiwdárya bólimi hám Xorezm arqasınan Tórtkúl orayında Qaraqalpaqstan AW dúzildi.',
     dateLabelUz: '1925-yil 12–19-fevral / 11-may',
     dateLabelKaa: '1925-jıl 12–19-fevral / 11-may',
     territoryId: 'karakalpak-ao',
     siteId: 'tortkol',
+    originFocusX: 318,
+    originFocusY: 222,
+    originZoom: 1.85,
     focusX: 248,
     focusY: 214,
     focusZoom: 2.25,
+    cardCorner: 'bottom-left',
+    campaignVectors: [
+      {
+        id: 'vec-amudarya-tortkol',
+        fromX: 43.0,
+        fromY: 50.0,
+        toX: 33.4,
+        toY: 58.2,
+        curveOffset: -4.0,
+        fromLabelUz: 'Amudaryo boʻlimi (TASSR)',
+        fromLabelKaa: 'Ámiwdárya bólimi',
+        toLabelUz: 'Toʻrtkoʻl (Qoraqalpoq MV)',
+        toLabelKaa: 'Tórtkúl (Qaraqalpaq AW)',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-xorazm-qqao',
+        fromX: 28.5,
+        fromY: 51.0,
+        toX: 33.4,
+        toY: 58.2,
+        curveOffset: 3.5,
+        fromLabelUz: 'Qoʻngʻirot–Xoʻjayli (XXSR)',
+        fromLabelKaa: 'Qońırat–Xojeli (XXSR)',
+        toLabelUz: 'Toʻrtkoʻl',
+        toLabelKaa: 'Tórtkúl',
+      },
+    ],
     descriptionUz:
       'Toʻrtkoʻlda I Taʼsis syezdi boʻlib oʻtdi. Allayar Doʻstnazarov va Abu Qudabayev rahbarligida Toʻrtkoʻl, Chimboy, Xoʻjayli va Qoʻngʻirot okruglari birlashtirildi.',
     descriptionKaa:
@@ -637,40 +967,56 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     decreeKaa: 'Birinshi paytaxtı Tórtkúl (1925–1932). 1925-jıl 11-mayda rásmiy tastıyıqlandı.',
   },
   {
-    id: 'step-kazakh',
-    stepNumber: 7,
-    titleUz: 'Qozogʻiston ASSR chegaralari',
-    titleKaa: 'Qazaqstan ASSR shegaraları',
-    dateLabelUz: '1925-yil aprel',
-    dateLabelKaa: '1925-jıl aprel',
-    territoryId: 'kazakh-assr',
-    siteId: 'kazalinsk',
-    focusX: 345,
-    focusY: 112,
-    focusZoom: 1.35,
-    descriptionUz:
-      'Sirdaryo va Yettisuv viloyatlarining qozoq aholisi yashaydigan hududlari birlashtirilib, Qiziloʻrda poytaxt etib belgilandi.',
-    descriptionKaa:
-      'Sırdárya hám Jetisuw wálayatlarınıń qazaq xalqı jasaytuǵın aymaqları qosılıp, Qızılorda paytaxt boldı.',
-    decreeUz: '1925-yildan respublika rasman Qozogʻiston ASSR deb nomlandi.',
-    decreeKaa: '1925-jıldan respublika rásmiy Qazaqstan ASSR dep ataldı.',
-  },
-  {
     id: 'step-final',
     stepNumber: 8,
-    titleUz: '1925-yil yakuni: Yangi siyosiy xarita',
-    titleKaa: '1925-jıl juwmaǵı: Jańa siyasiy karta',
-    dateLabelUz: '1925-yil yakuniy natijasi',
-    dateLabelKaa: '1925-jıl juwmaqlawshı nátiyjesi',
-    territoryId: undefined,
-    siteId: 'samarqand',
+    titleUz: 'Qozogʻiston ASSR kengayishi va 1925-yil yakuniy xaritasi',
+    titleKaa: 'Qazaqstan ASSR keńeyiwi hám 1925-jıl juwmaqlawshı kartası',
+    shortNoteUz:
+      '1925-yil — Turkiston ASSRning Sirdaryo va Yettisuv viloyatlari Qozogʻiston ASSRga qoʻshilib, 6 birlikdan iborat yangi xarita yakunlandi.',
+    shortNoteKaa:
+      '1925-jıl — Sırdárya hám Jetisuw wálayatları Qazaqstan ASSRǵa qosılıp, 6 birlikten ibarat jańa karta juwmaqlandı.',
+    dateLabelUz: '1925-yil aprel — yakuniy natija',
+    dateLabelKaa: '1925-jıl aprel — juwmaqlawshı nátiyje',
+    territoryId: 'kazakh-assr',
+    siteId: 'kazalinsk',
+    originFocusX: 389,
+    originFocusY: 220,
+    originZoom: 1.5,
     focusX: 350,
     focusY: 204,
-    focusZoom: 1,
+    focusZoom: 1.0,
+    cardCorner: 'bottom-left',
+    campaignVectors: [
+      {
+        id: 'vec-sirdaryo-kazakh',
+        fromX: 54.0,
+        fromY: 54.0,
+        toX: 37.5,
+        toY: 28.0,
+        curveOffset: 5.5,
+        fromLabelUz: 'Sirdaryo viloyati (TASSR)',
+        fromLabelKaa: 'Sırdárya wálayatı',
+        toLabelUz: 'Qozogʻiston ASSR',
+        toLabelKaa: 'Qazaqstan ASSR',
+        isPrimary: true,
+      },
+      {
+        id: 'vec-yettisuv-kazakh',
+        fromX: 69.0,
+        fromY: 46.0,
+        toX: 62.0,
+        toY: 22.0,
+        curveOffset: -5.0,
+        fromLabelUz: 'Yettisuv (TASSR)',
+        fromLabelKaa: 'Jetisuw (TASSR)',
+        toLabelUz: 'Qozogʻiston ASSR',
+        toLabelKaa: 'Qazaqstan ASSR',
+      },
+    ],
     descriptionUz:
-      'Milliy-davlat chegaralanishi yakunlanib, Oʻzbekiston SSR va Qoraqalpogʻiston muxtoriyati XX asr mintaqa tarixida yangi bosqichni boshlab berdi. 1936-yilda QQASSR OʻzSSR tarkibiga kirdi.',
+      'Sirdaryo va Yettisuv viloyatlari qoʻshilib Qozogʻiston ASSR kengaydi va milliy-davlat chegaralanishi yakunlandi. 1936-yilda Qoraqalpogʻiston ASSR OʻzSSR tarkibiga kirdi.',
     descriptionKaa:
-      'Milliy shegaralanıw juwmaqlanıp, Ózbekstan SSR hám Qaraqalpaqstan tariyxında jańa basqısh baslandı. 1936-jılda QQASSR ÓzSSR quramına kirdi.',
+      'Sırdárya hám Jetisuw wálayatları qosılıp Qazaqstan ASSR keńeydi hám milliy shegaralanıw juwmaqlandı.',
     decreeUz: 'Asl 1924–1925 arxiv xaritasi: 6 ta milliy davlat va muxtor birlik.',
     decreeKaa: 'Asıl 1924–1925 arxiv kartası: 6 milliy mámleket hám avtonomiyalı birlik.',
   },
@@ -701,7 +1047,8 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
   const [playbackSpeed, setPlaybackSpeed] = useState<0.5 | 1 | 2>(1)
-  const [progressPercent, setProgressPercent] = useState(0)
+  const [stepElapsed, setStepElapsed] = useState(0)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
 
   // Map interactive layers & camera state
   const [showPre1924Borders, setShowPre1924Borders] = useState(true)
@@ -728,6 +1075,9 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const frameRef = useRef<HTMLDivElement | null>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
+  const stepElapsedRef = useRef(0)
+  const playbackSpeedRef = useRef<0.5 | 1 | 2>(1)
+  const lastCameraKeyRef = useRef<string>('')
   const dragOriginRef = useRef<{
     pointerX: number
     pointerY: number
@@ -737,6 +1087,27 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
   } | null>(null)
 
   const currentStep = DELIMITATION_STEPS[currentStepIndex]
+  const progressPercent = Math.min(100, (stepElapsed / STEP_TOTAL_VIRTUAL_MS) * 100)
+  const rawDrawProgress = Math.max(
+    0,
+    Math.min(1, (stepElapsed - ARROW_START_MS) / ARROW_DURATION_MS),
+  )
+  const arrowDrawProgress =
+    prefersReducedMotion && (isPlaying || stepElapsed > 0) ? 1 : rawDrawProgress
+  const hasArrived = arrowDrawProgress >= 0.94
+
+  useEffect(() => {
+    playbackSpeedRef.current = playbackSpeed
+  }, [playbackSpeed])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setPrefersReducedMotion(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   const clampPan = useCallback((nextX: number, nextY: number, targetZoom: number) => {
     const vp = viewportRef.current
@@ -768,35 +1139,39 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
   )
 
   const resetView = useCallback(() => {
+    lastCameraKeyRef.current = ''
     setZoom(1)
     setPan({ x: 0, y: 0 })
   }, [])
 
-  // Auto-play progression
+  // Frame-accurate playback timeline synced with playbackSpeed & Pause
   useEffect(() => {
-    if (!isPlaying) {
-      setProgressPercent(0)
-      return
+    if (!isPlaying) return
+
+    let rafId = 0
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      const dt = Math.min(80, Math.max(0, now - lastTime))
+      lastTime = now
+      const next = stepElapsedRef.current + dt * playbackSpeedRef.current
+
+      if (next >= STEP_TOTAL_VIRTUAL_MS) {
+        stepElapsedRef.current = 0
+        setStepElapsed(0)
+        setCurrentStepIndex((curr) => (curr >= DELIMITATION_STEPS.length - 1 ? 0 : curr + 1))
+      } else {
+        stepElapsedRef.current = next
+        setStepElapsed(next)
+      }
+      rafId = requestAnimationFrame(tick)
     }
 
-    const stepDuration = playbackSpeed === 2 ? 2200 : playbackSpeed === 0.5 ? 6000 : 3800
-    const intervalMs = 50
-    const stepIncrement = (intervalMs / stepDuration) * 100
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [isPlaying])
 
-    const timer = setInterval(() => {
-      setProgressPercent((prev) => {
-        if (prev + stepIncrement >= 100) {
-          setCurrentStepIndex((curr) => (curr >= DELIMITATION_STEPS.length - 1 ? 0 : curr + 1))
-          return 0
-        }
-        return prev + stepIncrement
-      })
-    }, intervalMs)
-
-    return () => clearInterval(timer)
-  }, [isPlaying, playbackSpeed])
-
-  // Sync step with selected territory/site + camera auto-focus
+  // Sync step metadata + two-phase origin->target camera auto-focus
   useEffect(() => {
     const step = DELIMITATION_STEPS[currentStepIndex]
     if (!step) return
@@ -812,11 +1187,44 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
       const foundS = HISTORICAL_SITES.find((s) => s.id === step.siteId)
       if (foundS) setSelectedSite(foundS)
     }
+  }, [currentStepIndex])
 
-    if (autoFocusCamera && (isPlaying || currentStepIndex > 0)) {
-      focusMapPoint(step.focusX, step.focusY, step.focusZoom)
+  useEffect(() => {
+    const step = DELIMITATION_STEPS[currentStepIndex]
+    if (!step || !autoFocusCamera) return
+
+    if (isPlaying) {
+      const phase = stepElapsed < ORIGIN_PHASE_END_MS ? 'origin' : 'target'
+      const camKey = `${step.id}:${phase}`
+      if (lastCameraKeyRef.current !== camKey) {
+        lastCameraKeyRef.current = camKey
+        if (phase === 'origin') {
+          focusMapPoint(step.originFocusX, step.originFocusY, step.originZoom)
+        } else {
+          focusMapPoint(step.focusX, step.focusY, step.focusZoom)
+        }
+      }
+    } else if (stepElapsed >= STEP_TOTAL_VIRTUAL_MS) {
+      const camKey = `${step.id}:manual`
+      if (lastCameraKeyRef.current !== camKey) {
+        lastCameraKeyRef.current = camKey
+        focusMapPoint(step.focusX, step.focusY, step.focusZoom)
+      }
     }
-  }, [currentStepIndex, autoFocusCamera, isPlaying, focusMapPoint])
+  }, [currentStepIndex, stepElapsed, autoFocusCamera, isPlaying, focusMapPoint])
+
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((prev) => {
+      if (!prev) {
+        if (stepElapsedRef.current >= STEP_TOTAL_VIRTUAL_MS) {
+          stepElapsedRef.current = 0
+          setStepElapsed(0)
+        }
+        lastCameraKeyRef.current = ''
+      }
+      return !prev
+    })
+  }, [])
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -829,25 +1237,31 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
         if (e.key === 'ArrowRight') {
           e.preventDefault()
           setIsPlaying(false)
+          stepElapsedRef.current = STEP_TOTAL_VIRTUAL_MS
+          setStepElapsed(STEP_TOTAL_VIRTUAL_MS)
           setCurrentStepIndex((c) => Math.min(DELIMITATION_STEPS.length - 1, c + 1))
         }
         if (e.key === 'ArrowLeft') {
           e.preventDefault()
           setIsPlaying(false)
+          stepElapsedRef.current = STEP_TOTAL_VIRTUAL_MS
+          setStepElapsed(STEP_TOTAL_VIRTUAL_MS)
           setCurrentStepIndex((c) => Math.max(0, c - 1))
         }
         if (e.key === ' ') {
           e.preventDefault()
-          setIsPlaying((p) => !p)
+          handleTogglePlay()
         }
       }
     }
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [isFullscreen])
+  }, [isFullscreen, handleTogglePlay])
 
   const handleStepChange = (index: number) => {
-    setProgressPercent(0)
+    lastCameraKeyRef.current = ''
+    stepElapsedRef.current = STEP_TOTAL_VIRTUAL_MS
+    setStepElapsed(STEP_TOTAL_VIRTUAL_MS)
     setCurrentStepIndex(index)
   }
 
@@ -1072,7 +1486,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
 
                   <button
                     type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
+                    onClick={handleTogglePlay}
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border border-line cursor-pointer ${
                       isPlaying
                         ? 'bg-fg text-bg'
@@ -1482,23 +1896,46 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                 : 'cursor-default'
             }`}
           >
-            {/* Floating Active Step Event Card */}
-            <div className="hidden xl:block absolute top-3 left-3 z-20 max-w-xs p-3 bg-card/95 backdrop-blur-md border border-line shadow-offset-sm pointer-events-none">
+            {/* Floating Active Step Event Card (non-overlapping corner) */}
+            <div
+              key={currentStep.id}
+              className={`absolute z-20 max-w-[235px] sm:max-w-xs p-2.5 sm:p-3 bg-card/95 backdrop-blur-md border border-line shadow-offset-sm pointer-events-none animate-fade-in ${
+                currentStep.cardCorner === 'top-right'
+                  ? 'top-2.5 right-2.5'
+                  : currentStep.cardCorner === 'bottom-left'
+                  ? 'bottom-2.5 left-2.5'
+                  : 'top-2.5 left-2.5'
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 pb-1 border-b border-border">
-                <div className="flex items-center gap-1.5 text-primary text-[11px] font-mono font-bold">
-                  <Calendar className="w-3 h-3" aria-hidden="true" />
+                <div className="flex items-center gap-1.5 text-primary text-[10px] sm:text-[11px] font-mono font-bold">
+                  <Calendar className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{isKaa ? currentStep.dateLabelKaa : currentStep.dateLabelUz}</span>
                 </div>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 bg-surface-2 text-fg font-semibold">
+                <span className="text-[10px] font-mono px-1.5 py-0.5 bg-surface-2 text-fg font-semibold shrink-0">
                   {currentStep.stepNumber} / {DELIMITATION_STEPS.length}
                 </span>
               </div>
-              <h4 className="font-serif font-semibold text-sm text-fg mt-1.5">
+              <h4 className="font-serif font-semibold text-xs sm:text-sm text-fg mt-1.5 leading-snug">
                 {isKaa ? currentStep.titleKaa : currentStep.titleUz}
               </h4>
-              <p className="text-[11px] text-muted mt-1 leading-snug line-clamp-3">
-                {isKaa ? currentStep.descriptionKaa : currentStep.descriptionUz}
+              <p className="text-[11px] text-fg/85 mt-1 leading-snug">
+                {isKaa ? currentStep.shortNoteKaa : currentStep.shortNoteUz}
               </p>
+              {currentStep.campaignVectors.length > 0 && (
+                <div className="mt-1.5 pt-1.5 border-t border-border/70 flex flex-wrap gap-1">
+                  {currentStep.campaignVectors.slice(0, 2).map((vec) => (
+                    <span
+                      key={vec.id}
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-primary/10 border border-primary/30 text-[9px] font-mono font-semibold text-primary"
+                    >
+                      <span>{isKaa ? vec.fromLabelKaa : vec.fromLabelUz}</span>
+                      <span aria-hidden="true">→</span>
+                      <span>{isKaa ? vec.toLabelKaa : vec.toLabelUz}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Zoom & Pan indicator */}
@@ -1513,7 +1950,11 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
               className="relative w-full max-w-[920px] aspect-[700/407] border-2 border-line shadow-xl bg-card"
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-                transition: isDragging ? 'none' : 'transform 650ms cubic-bezier(.2,.7,.2,1)',
+                transition: isDragging
+                  ? 'none'
+                  : prefersReducedMotion
+                  ? 'transform 140ms linear'
+                  : `transform ${Math.round(900 / playbackSpeed)}ms cubic-bezier(0.22, 1, 0.36, 1)`,
                 transformOrigin: 'center center',
               }}
             >
@@ -1590,12 +2031,30 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                         <path
                           d={t.path}
                           fillRule="evenodd"
-                          fill={isHighlighted ? t.color : 'transparent'}
-                          fillOpacity={isStepActive ? 0.16 : isSelected ? 0.12 : isHovered ? 0.12 : 0}
+                          fill={
+                            isStepActive && hasArrived
+                              ? '#8c2f1b'
+                              : isHighlighted
+                              ? t.color
+                              : 'transparent'
+                          }
+                          fillOpacity={
+                            isStepActive && hasArrived
+                              ? 0.24
+                              : isStepActive
+                              ? 0.16
+                              : isSelected
+                              ? 0.12
+                              : isHovered
+                              ? 0.12
+                              : 0
+                          }
                           stroke={isHighlighted ? '#fff7ea' : 'transparent'}
                           strokeWidth={isStepActive ? 2.5 : 1.8}
                           strokeDasharray={isStepActive ? '5 3' : undefined}
-                          className="transition-all duration-300"
+                          className={`transition-all duration-300 ${
+                            isStepActive && hasArrived ? 'animate-hm-territory' : ''
+                          }`}
                         />
                         {isHighlighted && (
                           <path
@@ -1771,6 +2230,153 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                   </g>
                 )}
               </svg>
+
+              {/* SYNCED SVG CAMPAIGN & DELIMITATION FLOW OVERLAY (viewBox="0 0 100 100") */}
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+                aria-hidden="true"
+              >
+                <defs>
+                  <marker
+                    id="campaign-arrowhead"
+                    viewBox="0 0 10 10"
+                    refX="7.5"
+                    refY="5"
+                    markerWidth="5.5"
+                    markerHeight="5.5"
+                    markerUnits="strokeWidth"
+                    orient="auto"
+                  >
+                    <path
+                      d="M 0 1.2 L 9 5 L 0 8.8 z"
+                      fill="#8c2f1b"
+                      stroke="#fff7ea"
+                      strokeWidth="0.9"
+                      strokeLinejoin="round"
+                    />
+                  </marker>
+                </defs>
+
+                {(isPlaying || stepElapsed > 0) &&
+                  currentStep.campaignVectors.map((vec) => {
+                    const { cx, cy, pathD } = buildArcGeometry(vec)
+                    const showHeadMarker = arrowDrawProgress >= 0.94
+                    const tip =
+                      arrowDrawProgress > 0.03 && !showHeadMarker
+                        ? sampleBezierPoint(vec, cx, cy, arrowDrawProgress)
+                        : null
+
+                    return (
+                      <g key={`${currentStep.id}-${vec.id}`}>
+                        {/* Subtle dashed trajectory preview track */}
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="#8c2f1b"
+                          strokeWidth={vec.isPrimary ? 1.8 : 1.3}
+                          strokeDasharray="3 3"
+                          strokeOpacity="0.28"
+                          vectorEffect="non-scaling-stroke"
+                        />
+
+                        {/* Cream outer contrast halo along drawn stroke */}
+                        {arrowDrawProgress > 0 && (
+                          <path
+                            d={pathD}
+                            pathLength={100}
+                            fill="none"
+                            stroke="#fff7ea"
+                            strokeWidth={vec.isPrimary ? 5.2 : 3.8}
+                            strokeLinecap="round"
+                            strokeDasharray="100"
+                            strokeDashoffset={100 * (1 - arrowDrawProgress)}
+                            strokeOpacity="0.72"
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        )}
+
+                        {/* Animated Crimson Arrow Path (1.2s at 1x) */}
+                        {arrowDrawProgress > 0 && (
+                          <path
+                            d={pathD}
+                            pathLength={100}
+                            fill="none"
+                            stroke="#8c2f1b"
+                            strokeWidth={vec.isPrimary ? 3.0 : 2.1}
+                            strokeLinecap="round"
+                            strokeDasharray="100"
+                            strokeDashoffset={100 * (1 - arrowDrawProgress)}
+                            markerEnd={showHeadMarker ? 'url(#campaign-arrowhead)' : undefined}
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        )}
+
+                        {/* Origin departure anchor pulse */}
+                        <ellipse
+                          cx={vec.fromX}
+                          cy={vec.fromY}
+                          rx={vec.isPrimary ? 1.15 : 0.85}
+                          ry={(vec.isPrimary ? 1.15 : 0.85) * 1.72}
+                          fill="#fff7ea"
+                          stroke="#8c2f1b"
+                          strokeWidth="1.6"
+                          vectorEffect="non-scaling-stroke"
+                        />
+
+                        {/* Live traveling spearhead spark while drawing */}
+                        {tip && (
+                          <g transform={`translate(${tip.x}, ${tip.y})`}>
+                            <ellipse
+                              rx="1.6"
+                              ry={1.6 * 1.72}
+                              fill="#8c2f1b"
+                              fillOpacity="0.32"
+                            />
+                            <ellipse
+                              rx="0.95"
+                              ry={0.95 * 1.72}
+                              fill="#8c2f1b"
+                              stroke="#fff7ea"
+                              strokeWidth="1.2"
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </g>
+                        )}
+
+                        {/* Destination impact ping + semi-transparent territory glow ring */}
+                        {hasArrived && (
+                          <g>
+                            <ellipse
+                              cx={vec.toX}
+                              cy={vec.toY}
+                              rx={vec.isPrimary ? 3.2 : 2.4}
+                              ry={(vec.isPrimary ? 3.2 : 2.4) * 1.72}
+                              fill="#8c2f1b"
+                              fillOpacity="0.22"
+                              stroke="#8c2f1b"
+                              strokeWidth="1.6"
+                              vectorEffect="non-scaling-stroke"
+                              className="animate-hm-ring"
+                            />
+                            <ellipse
+                              cx={vec.toX}
+                              cy={vec.toY}
+                              rx={vec.isPrimary ? 2.2 : 1.7}
+                              ry={(vec.isPrimary ? 2.2 : 1.7) * 1.72}
+                              fill="#8c2f1b"
+                              fillOpacity="0.18"
+                              stroke="#fff7ea"
+                              strokeWidth="1.2"
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </g>
+                        )}
+                      </g>
+                    )
+                  })}
+              </svg>
             </div>
 
             {/* Brass-Rimmed Archive Magnifier Loupe (positioned in viewport space so zoom never drifts it) */}
@@ -1800,7 +2406,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setIsPlaying((p) => !p)}
+                  onClick={handleTogglePlay}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-line transition-colors cursor-pointer ${
                     isPlaying
                       ? 'bg-fg text-bg'
@@ -1851,7 +2457,10 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                     type="button"
                     onClick={() => {
                       setIsPlaying(false)
-                      handleStepChange(0)
+                      stepElapsedRef.current = 0
+                      setStepElapsed(0)
+                      lastCameraKeyRef.current = ''
+                      setCurrentStepIndex(0)
                       resetView()
                     }}
                     className="p-1.5 text-fg hover:bg-card cursor-pointer"
@@ -1929,31 +2538,33 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                       </span>
                       <span className="text-[10px] font-serif truncate max-w-[84px] mt-0.5 leading-tight text-center">
                         {idx === 0
-                          ? '1924 arafasi'
+                          ? '1920 yurish'
                           : idx === 1
+                          ? isKaa
+                            ? '1924 qaror'
+                            : '1924 qaror'
+                          : idx === 2
                           ? isKaa
                             ? 'Tájikstan'
                             : 'Tojikiston'
-                          : idx === 2
+                          : idx === 3
                           ? isKaa
                             ? 'Qara-Qırǵız'
                             : 'Qora-Qirgʻiz'
-                          : idx === 3
+                          : idx === 4
                           ? isKaa
                             ? 'Ózbekstan'
                             : 'Oʻzbekiston'
-                          : idx === 4
+                          : idx === 5
                           ? isKaa
                             ? 'Túrkmenstan'
                             : 'Turkmaniston'
-                          : idx === 5
+                          : idx === 6
                           ? isKaa
                             ? 'Qaraqalpaq'
                             : 'Qoraqalpoq'
-                          : idx === 6
-                          ? isKaa
-                            ? 'Qazaqstan'
-                            : 'Qozogʻiston'
+                          : isKaa
+                          ? 'Qazaqstan'
                           : 'Yakun 1925'}
                       </span>
                     </button>

@@ -304,14 +304,79 @@ export function PresentationDeckTrigger({
               {slide.showMapPreview && (
                 <div className="lg:col-span-6">
                   <div className="p-3 bg-card border border-line shadow-offset">
-                    <Image
-                      src="/images/delimitation-1924-original.png"
-                      alt="1924–1925 Arxiv xaritasi"
-                      width={700}
-                      height={407}
-                      unoptimized
-                      className="w-full h-auto border border-line"
-                    />
+                    <div className="relative overflow-hidden border border-line">
+                      <Image
+                        src="/images/delimitation-1924-original.png"
+                        alt="1924–1925 Arxiv xaritasi"
+                        width={700}
+                        height={407}
+                        unoptimized
+                        className="w-full h-auto block"
+                      />
+                      <svg
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        className="pointer-events-none absolute inset-0 w-full h-full"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <marker
+                            id="deck-arrow"
+                            viewBox="0 0 10 10"
+                            refX="7"
+                            refY="5"
+                            markerWidth="4.5"
+                            markerHeight="4.5"
+                            markerUnits="strokeWidth"
+                            orient="auto"
+                          >
+                            <path
+                              d="M 0 1 L 9 5 L 0 9 z"
+                              fill="#8c2f1b"
+                              stroke="#fff7ea"
+                              strokeWidth="0.9"
+                            />
+                          </marker>
+                        </defs>
+                        <path
+                          d="M 30 12 Q 48 34 55.6 60"
+                          fill="none"
+                          stroke="#8c2f1b"
+                          strokeWidth="2.2"
+                          strokeDasharray="3 2"
+                          markerEnd="url(#deck-arrow)"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        <path
+                          d="M 55.6 60 Q 49 69 48 73.5"
+                          fill="none"
+                          stroke="#8c2f1b"
+                          strokeWidth="2"
+                          markerEnd="url(#deck-arrow)"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        <path
+                          d="M 43 50 Q 37 51 33.4 58.2"
+                          fill="none"
+                          stroke="#8c2f1b"
+                          strokeWidth="2"
+                          markerEnd="url(#deck-arrow)"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        <ellipse
+                          cx="48"
+                          cy="73.5"
+                          rx="2.3"
+                          ry={2.3 * 1.72}
+                          fill="#8c2f1b"
+                          fillOpacity="0.22"
+                          stroke="#8c2f1b"
+                          strokeWidth="1.4"
+                          vectorEffect="non-scaling-stroke"
+                          className="animate-hm-ring"
+                        />
+                      </svg>
+                    </div>
                     <div className="pt-2.5 flex items-center justify-between text-[11px] font-mono text-muted">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="w-3 h-3 text-primary" />

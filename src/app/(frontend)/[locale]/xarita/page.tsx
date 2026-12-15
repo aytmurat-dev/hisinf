@@ -60,6 +60,54 @@ export default async function MapPage({
 
       {/* Interactive Map Component */}
       <HistoricalMap locale={locale} />
+
+      {/* Cartographic Symbols & Delimitation Key Guide */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="p-4 bg-card border border-line shadow-offset-sm space-y-2">
+          <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-primary">
+            <span className="inline-flex items-center">
+              <span className="w-7 h-0.5 bg-primary inline-block" />
+              <span
+                aria-hidden="true"
+                className="w-0 h-0 border-y-4 border-y-transparent border-l-6 border-l-primary inline-block"
+              />
+            </span>
+            <span>{isKaa ? 'Júris hám bóliniw baǵdarı' : 'Yurish va ajralish yoʻnalishi'}</span>
+          </div>
+          <p className="text-xs font-serif text-muted leading-relaxed">
+            {isKaa
+              ? '1919–1920-jıllardaǵı Orenburg–Tashkent júrisleri hám 1924–1925-jıllarda jańa respublikalardıń dúziliw baǵdarların interaktiv túrde kórsetedi.'
+              : '1919–1920-yillardagi Orenburg–Toshkent yurishlari hamda 1924–1925-yillarda hududlarning yangi respublikalarga ajratilishini koʻrsatadi.'}
+          </p>
+        </div>
+
+        <div className="p-4 bg-card border border-line shadow-offset-sm space-y-2">
+          <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-fg">
+            <span className="relative flex h-3.5 w-3.5 items-center justify-center">
+              <span className="animate-hf-ping absolute inline-flex h-full w-full rounded-full bg-primary/50" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            </span>
+            <span>{isKaa ? 'Tiykarǵı nıshan hám paytaxt' : 'Nishon nuqtasi va poytaxt'}</span>
+          </div>
+          <p className="text-xs font-serif text-muted leading-relaxed">
+            {isKaa
+              ? 'Strelka jetip barǵan oraylıq qalalar (Tashkent, Xiywa, Buxara, Samarqand, Tórtkúl, Ashxabad) hám tastıyıqlanǵan aymaq shegaraları.'
+              : 'Yoʻnalish yetib borgan siyosiy markazlar (Toshkent, Xiva, Buxoro, Samarqand, Toʻrtkoʻl, Ashxobod) va ajratilgan respublika hududi.'}
+          </p>
+        </div>
+
+        <div className="p-4 bg-card border border-line shadow-offset-sm space-y-2">
+          <div className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-teal">
+            <span className="border-b-2 border-dotted border-primary w-7 inline-block" />
+            <span>{isKaa ? '1924-jılǵa shekemgi shegara' : '1924-yilgacha eski chegara'}</span>
+          </div>
+          <p className="text-xs font-serif text-muted leading-relaxed">
+            {isKaa
+              ? 'Asıl arxiv kartasındaǵı «Границы до размежевания» noqatlı sızıǵı Túrkstan, Buxara hám Xorezm ortasındaǵı burınǵı shegaralardı bildiredi.'
+              : 'Asl arxiv xaritasidagi «Границы до размежевания» nuqtali chizigʻi chegaralanishgacha boʻlgan tarixiy hududiy boʻlinishni aks ettiradi.'}
+          </p>
+        </div>
+      </section>
     </div>
   )
 }
