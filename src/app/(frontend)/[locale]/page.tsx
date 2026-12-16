@@ -23,6 +23,7 @@ import { Reveal } from '@/components/fx/Reveal'
 import { Tilt } from '@/components/fx/Tilt'
 import { HistoricalMarqueeStrip } from '@/components/fx/HistoricalMarqueeStrip'
 import { PresentationDeckTrigger } from '@/components/presentation/PresentationDeck'
+import { ArchivalDossierSection } from '@/components/home/ArchivalDossierSection'
 import { getSafePosts, getSafePeriods, getSafePayload } from '@/lib/safe-data'
 
 export const dynamic = 'force-dynamic'
@@ -196,22 +197,40 @@ export default async function HomePage({
 
           {/* Right Archival Plate + Rotating Seal + Offset Card */}
           <div className="lg:col-span-6 relative pb-12 sm:pb-16 lg:pb-10 animate-hf-up">
-            <div className="relative lg:ml-8 p-3 bg-card border border-line shadow-offset-sm">
-              <div className="border border-line bg-hatch p-2 relative overflow-hidden">
-                <Image
-                  src="/images/delimitation-1924-original.png"
-                  alt={
-                    isKaa
-                      ? '1924–1925 Oraylıq Aziya respublikalarınıń shegaralanıw kartası'
-                      : '1924–1925 Oʻrta Osiyo respublikalarining chegaralanish xaritasi'
-                  }
-                  width={700}
-                  height={407}
-                  priority
-                  unoptimized
-                  className="w-full h-auto block border border-border"
-                />
-              </div>
+            <div className="relative lg:ml-8 p-3 bg-card border border-line shadow-offset-sm archival-corners">
+              <Link
+                href="/xarita"
+                className="border border-line bg-hatch p-2 relative overflow-hidden block group"
+              >
+                <div className="relative">
+                  <Image
+                    src="/images/delimitation-1924-original.png"
+                    alt={
+                      isKaa
+                        ? '1924–1925 Oraylıq Aziya respublikalarınıń shegaralanıw kartası'
+                        : '1924–1925 Oʻrta Osiyo respublikalarining chegaralanish xaritasi'
+                    }
+                    width={700}
+                    height={407}
+                    priority
+                    unoptimized
+                    className="w-full h-auto block border border-border group-hover:sepia-[.06] transition-all duration-300"
+                  />
+                  {/* Live Hero Pulse Beacons on Samarqand & To'rtko'l */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-primary border border-primary-fg animate-hf-pulse"
+                    style={{ left: '48%', top: '73.5%' }}
+                    title="Samarqand (1925–1930)"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-teal border border-primary-fg"
+                    style={{ left: '33.4%', top: '58.2%' }}
+                    title="Toʻrtkoʻl (1925–1932)"
+                  />
+                </div>
+              </Link>
               <div className="pt-2.5 px-1 flex items-center justify-between text-[11px] font-mono text-muted">
                 <span>
                   {isKaa ? 'Asıl arxiv kartası · 1924–1925' : 'Asl arxiv xaritasi · 1924–1925'}
@@ -284,13 +303,18 @@ export default async function HomePage({
         </Reveal>
       </section>
 
+      {/* ================= II. ARXIV HUJJATLARI VA TAQQOSLASH ================= */}
+      <Reveal>
+        <ArchivalDossierSection locale={locale} />
+      </Reveal>
+
       {/* ================= III. 3 ASOSIY USTUN ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
             <div className="flex items-baseline gap-5">
               <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
-                II
+                III
               </span>
               <div>
                 <Kicker>{isKaa ? 'Portal bólimleri' : 'Portal boʻlimlari'}</Kicker>
@@ -394,7 +418,7 @@ export default async function HomePage({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b border-line gap-4">
             <div className="flex items-baseline gap-5">
               <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
-                III
+                IV
               </span>
               <div>
                 <Kicker>{isKaa ? '1920–1940 Ilimiy Derekler' : '1920–1940 Ilmiy Manbalar'}</Kicker>
@@ -527,7 +551,7 @@ export default async function HomePage({
           <Reveal>
             <div className="flex items-baseline gap-5 pb-4 border-b border-line">
               <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
-                IV
+                V
               </span>
               <div>
                 <Kicker>{isKaa ? 'Dáwirler' : 'Davrlar'}</Kicker>

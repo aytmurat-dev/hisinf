@@ -210,11 +210,33 @@ export default async function TimelinePage({
         </Link>
       </div>
 
+      {/* Epoch Quick-Jump Anchor Strip */}
+      <nav
+        aria-label={isKaa ? 'Dáwirler boyınsha tez ótiw' : 'Davrlar boʻyicha tezkor oʻtish'}
+        className="flex flex-wrap items-center gap-2 p-2 bg-card border border-line shadow-xs"
+      >
+        {[
+          { id: '1917-1923', label: isKaa ? '1917–1923 Negiz' : '1917–1923 Zamin' },
+          { id: '1924-jan-jun', label: isKaa ? '1924 Tayarlıq' : '1924 Tayyorgarlik' },
+          { id: '1924-oct-27', label: '27·X·1924 ★' },
+          { id: '1925-feb-turtkol', label: isKaa ? '11·V·1925 · Tórtkúl' : '11·V·1925 · Toʻrtkoʻl' },
+          { id: '1929-1936', label: isKaa ? '1929–1936 Konstituciya' : '1929–1936 Konstitutsiya' },
+        ].map((anchor) => (
+          <a
+            key={anchor.id}
+            href={`#${anchor.id}`}
+            className="px-3 py-1.5 bg-surface-2/80 hover:bg-primary hover:text-primary-fg border border-border text-xs font-mono font-semibold text-fg transition-colors"
+          >
+            {anchor.label}
+          </a>
+        ))}
+      </nav>
+
       {/* Visual Timeline Spine */}
       <div className="relative pl-6 sm:pl-10 space-y-8 before:absolute before:left-[11px] sm:before:left-[19px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-primary before:via-gold before:to-teal">
         {TIMELINE_EVENTS.map((event) => {
           return (
-            <div key={event.id} className="relative group scroll-reveal">
+            <div key={event.id} id={event.id} className="relative group scroll-reveal scroll-mt-24">
               <div
                 className={`absolute -left-[23px] sm:-left-[31px] top-4 w-6 h-6 rounded-full flex items-center justify-center transition-transform group-hover:scale-125 ${
                   event.isCrucial

@@ -257,6 +257,7 @@ export function Header() {
           </div>
         </div>
       )}
+      <div aria-hidden="true" className="scroll-progress-bar" />
     </header>
   )
 }

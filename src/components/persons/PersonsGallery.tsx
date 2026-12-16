@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { Link } from '@/i18n/navigation'
-import { User, X, ArrowRight, Award, BookOpen } from 'lucide-react'
+import { User, X, ArrowRight, ArrowLeft, Award, BookOpen, MapPin } from 'lucide-react'
 
 export interface HistoricalPerson {
   id: string
@@ -309,19 +309,44 @@ export function PersonsGallery({ locale = 'uz' }: { locale: string }) {
 
   const isKaa = locale === 'kaa'
 
-  useEffect(() => {
-    if (!selectedPerson) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedPerson(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedPerson])
-
   const filteredPersons = HISTORICAL_PERSONS.filter((p) => {
     if (filter === 'all') return true
     return p.category === filter
   })
+
+  const activeModalIndex = selectedPerson
+    ? filteredPersons.findIndex((p) => p.id === selectedPerson.id)
+    : -1
+
+  const stepPersonModal = useCallback(
+    (delta: -1 | 1) => {
+      if (filteredPersons.length === 0) return
+      const currIdx = selectedPerson
+        ? filteredPersons.findIndex((p) => p.id === selectedPerson.id)
+        : 0
+      const base = currIdx === -1 ? 0 : currIdx
+      const nextIdx = (base + delta + filteredPersons.length) % filteredPersons.length
+      setSelectedPerson(filteredPersons[nextIdx])
+    },
+    [filteredPersons, selectedPerson],
+  )
+
+  useEffect(() => {
+    if (!selectedPerson) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedPerson(null)
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        stepPersonModal(1)
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        stepPersonModal(-1)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedPerson, stepPersonModal])
 
   return (
     <div className="space-y-8">
@@ -356,14 +381,24 @@ export function PersonsGallery({ locale = 'uz' }: { locale: string }) {
 
       {/* Grid of Persons */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {filteredPersons.map((person) => {
+        {filteredPersons.map((person, idx) => {
+          const dossierCode = String(idx + 1).padStart(2, '0')
           return (
             <button
               key={person.id}
               type="button"
               onClick={() => setSelectedPerson(person)}
-              className="group flex flex-col bg-card border border-line hover:shadow-offset-sm transition-all overflow-hidden cursor-pointer p-5 text-center items-center space-y-4 curl"
+              className="group relative flex flex-col bg-card border border-line hover:shadow-offset-sm transition-all overflow-hidden cursor-pointer p-5 text-center items-center space-y-4 curl"
             >
+              {/* Archival File Index Badge */}
+              <div className="w-full flex items-center justify-between text-[10px] font-mono text-muted border-b border-border/70 pb-2">
+                <span>ARXIV № {dossierCode}</span>
+                <span className="inline-flex items-center gap-1 text-teal">
+                  <MapPin className="w-2.5 h-2.5" aria-hidden="true" />
+                  <span>{isKaa ? person.birthPlaceKaa : person.birthPlaceUz}</span>
+                </span>
+              </div>
+
               {/* Arched Archival Portrait Frame */}
               <div className="relative w-32 h-40 rounded-t-[64px] rounded-b-sm overflow-hidden border border-line bg-surface-2 p-2 shadow-inner group-hover:scale-[1.03] transition-transform duration-300">
                 <div
@@ -477,11 +512,33 @@ export function PersonsGallery({ locale = 'uz' }: { locale: string }) {
               </p>
             </div>
 
-            {selectedPerson.articleSlug && (
-              <div className="pt-2 flex justify-end">
+            <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => stepPersonModal(-1)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isKaa ? 'Aldınǵı' : 'Oldingi'}</span>
+                </button>
+                <span className="text-[11px] font-mono text-muted px-1.5">
+                  {(activeModalIndex === -1 ? 0 : activeModalIndex) + 1} / {filteredPersons.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => stepPersonModal(1)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
+                >
+                  <span>{isKaa ? 'Keyingi' : 'Keyingi'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {selectedPerson.articleSlug && (
                 <Link
                   href={`/maqolalar/${selectedPerson.articleSlug}`}
-                  className="px-5 py-2.5 rounded-full bg-primary text-primary-fg border border-line text-xs font-mono font-semibold hover:bg-teal transition-colors inline-flex items-center gap-2 shadow-btn"
+                  className="px-5 py-2 rounded-full bg-primary text-primary-fg border border-line text-xs font-mono font-semibold hover:bg-teal transition-colors inline-flex items-center gap-2 shadow-btn"
                 >
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                   <span>
@@ -489,8 +546,8 @@ export function PersonsGallery({ locale = 'uz' }: { locale: string }) {
                   </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       )}
