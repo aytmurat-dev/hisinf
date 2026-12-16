@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import {
@@ -62,6 +63,7 @@ export interface Territory {
   shortUz: string
   shortKaa: string
   dateLabel: string
+  dateLabelKaa?: string
   color: string
   strokeColor: string
   capitalUz: string
@@ -163,6 +165,7 @@ const DELIMITATION_1924_TERRITORIES: Territory[] = [
     shortUz: 'Qozogʻiston ASSR',
     shortKaa: 'Qazaqstan ASSR',
     dateLabel: 'RSFSR tarkibida',
+    dateLabelKaa: 'RSFSR quramında',
     color: '#c96862',
     strokeColor: '#8c2f1b',
     capitalUz: 'Orenburg (1920–1925) → Qiziloʻrda (1925–1929)',
@@ -589,13 +592,13 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     dateLabelKaa: '1919 — 1920-jıllar',
     territoryId: undefined,
     siteId: 'xiva',
-    originFocusX: 235,
-    originFocusY: 110,
-    originZoom: 1.55,
-    focusX: 318,
-    focusY: 248,
-    focusZoom: 1.5,
-    cardCorner: 'bottom-left',
+    originFocusX: 255,
+    originFocusY: 135,
+    originZoom: 1.38,
+    focusX: 300,
+    focusY: 220,
+    focusZoom: 1.42,
+    cardCorner: 'top-right',
     campaignVectors: [
       {
         id: 'vec-rsf-toshkent',
@@ -709,12 +712,12 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     dateLabelKaa: '1924-jıl 14-oktyabr',
     territoryId: 'tajik-assr',
     siteId: 'dushanbe',
-    originFocusX: 305,
+    originFocusX: 315,
     originFocusY: 295,
-    originZoom: 1.85,
-    focusX: 416,
-    focusY: 328,
-    focusZoom: 2.15,
+    originZoom: 1.72,
+    focusX: 434,
+    focusY: 318,
+    focusZoom: 1.95,
     cardCorner: 'top-left',
     campaignVectors: [
       {
@@ -765,10 +768,10 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     siteId: 'pishpek',
     originFocusX: 392,
     originFocusY: 244,
-    originZoom: 1.85,
-    focusX: 508,
-    focusY: 220,
-    focusZoom: 2.0,
+    originZoom: 1.7,
+    focusX: 506,
+    focusY: 230,
+    focusZoom: 1.85,
     cardCorner: 'top-left',
     campaignVectors: [
       {
@@ -807,10 +810,10 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     siteId: 'samarqand',
     originFocusX: 292,
     originFocusY: 256,
-    originZoom: 1.68,
-    focusX: 336,
-    focusY: 278,
-    focusZoom: 1.95,
+    originZoom: 1.6,
+    focusX: 342,
+    focusY: 274,
+    focusZoom: 1.78,
     cardCorner: 'top-left',
     campaignVectors: [
       {
@@ -871,12 +874,12 @@ const DELIMITATION_STEPS: DelimitationStep[] = [
     dateLabelKaa: '1924-jıl 27-oktyabr',
     territoryId: 'turkmen-ssr',
     siteId: 'ashxobod',
-    originFocusX: 296,
-    originFocusY: 256,
-    originZoom: 1.55,
-    focusX: 168,
-    focusY: 304,
-    focusZoom: 1.85,
+    originFocusX: 280,
+    originFocusY: 262,
+    originZoom: 1.48,
+    focusX: 185,
+    focusY: 292,
+    focusZoom: 1.72,
     cardCorner: 'top-right',
     campaignVectors: [
       {
@@ -1111,9 +1114,12 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
 
   const clampPan = useCallback((nextX: number, nextY: number, targetZoom: number) => {
     const vp = viewportRef.current
+    const frame = frameRef.current
     if (!vp || targetZoom <= 1) return { x: 0, y: 0 }
-    const maxX = (vp.clientWidth * (targetZoom - 1)) / 2 + 40
-    const maxY = (vp.clientHeight * (targetZoom - 1)) / 2 + 40
+    const fw = frame?.clientWidth || vp.clientWidth
+    const fh = frame?.clientHeight || vp.clientHeight
+    const maxX = Math.max(24, (fw * targetZoom - vp.clientWidth) / 2 + 12)
+    const maxY = Math.max(24, (fh * targetZoom - vp.clientHeight) / 2 + 12)
     return {
       x: Math.max(-maxX, Math.min(maxX, nextX)),
       y: Math.max(-maxY, Math.min(maxY, nextY)),
@@ -1225,6 +1231,16 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
       return !prev
     })
   }, [])
+
+  // Lock body scroll in fullscreen presentation portal
+  useEffect(() => {
+    if (!isFullscreen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [isFullscreen])
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -1349,11 +1365,11 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
     selectedTerritory || (isPlaying && currentStep.territoryId) || hoveredTerritoryId,
   )
 
-  return (
+  const mapContainerNode = (
     <div
       className={
         isFullscreen
-          ? 'fixed inset-0 z-50 bg-bg p-3 sm:p-5 flex flex-col gap-4 overflow-y-auto'
+          ? 'fixed inset-0 z-[100] w-screen h-dvh bg-bg p-3 sm:p-5 flex flex-col gap-3 overflow-hidden'
           : 'flex flex-col space-y-6'
       }
     >
@@ -1402,7 +1418,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
             aria-pressed={magnifierEnabled}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
               magnifierEnabled
-                ? 'bg-teal text-primary-fg border-line font-semibold'
+                ? 'bg-primary text-primary-fg border-line font-semibold'
                 : 'bg-surface-2 text-fg border-border hover:border-line'
             }`}
           >
@@ -1431,9 +1447,17 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
       </div>
 
       {/* Main Map Box Layout */}
-      <div className="flex flex-col lg:grid lg:grid-cols-[380px_minmax(0,1fr)] flex-1 min-h-[720px] border border-line shadow-offset bg-card overflow-hidden">
+      <div
+        className={`flex flex-col lg:grid lg:grid-cols-[415px_minmax(0,1fr)] flex-1 border border-line shadow-offset bg-card overflow-hidden ${
+          isFullscreen ? 'min-h-0' : 'min-h-[680px]'
+        }`}
+      >
         {/* ================= LEFT SIDEBAR ================= */}
-        <aside className="p-5 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-line bg-card space-y-5 overflow-y-auto">
+        <aside
+          className={`p-5 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-line bg-card space-y-5 overflow-y-auto ${
+            isFullscreen ? 'max-h-full' : ''
+          }`}
+        >
           <div className="space-y-5">
             {/* Historical Header */}
             <div>
@@ -1458,135 +1482,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
               </h3>
             </div>
 
-            {/* ================= AUTO PLAY CONTROLLER ================= */}
-            <div className="p-3.5 bg-surface-2/70 border border-border space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-muted flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  <span>{isKaa ? 'Avto Ijro' : 'Avto Ijro'}</span>
-                </span>
-
-                <div className="flex items-center gap-1.5">
-                  <div className="flex items-center bg-card border border-border overflow-hidden text-[10px] font-mono font-bold">
-                    {([0.5, 1, 2] as const).map((spd) => (
-                      <button
-                        key={spd}
-                        type="button"
-                        onClick={() => setPlaybackSpeed(spd)}
-                        className={`px-2 py-1 transition-colors cursor-pointer ${
-                          playbackSpeed === spd
-                            ? 'bg-primary text-primary-fg'
-                            : 'text-muted hover:text-fg'
-                        }`}
-                      >
-                        {spd}x
-                      </button>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors border border-line cursor-pointer ${
-                      isPlaying
-                        ? 'bg-fg text-bg'
-                        : 'bg-primary text-primary-fg hover:bg-teal'
-                    }`}
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isKaa ? 'Toqtatıw' : 'Toʻxtatish'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                        <span>{isKaa ? 'Baslaw' : 'Boshlash'}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Step Title & Progress */}
-              <div className="space-y-1.5 pt-1">
-                <div className="flex items-center justify-between text-xs gap-2">
-                  <span className="font-serif font-semibold text-primary truncate">
-                    {currentStep.stepNumber}/{DELIMITATION_STEPS.length}:{' '}
-                    {isKaa ? currentStep.titleKaa : currentStep.titleUz}
-                  </span>
-                  <span className="text-[10px] font-mono text-muted shrink-0">
-                    {isKaa ? currentStep.dateLabelKaa : currentStep.dateLabelUz}
-                  </span>
-                </div>
-
-                <div className="relative w-full h-1.5 bg-border overflow-hidden">
-                  <div
-                    className="absolute top-0 left-0 h-full bg-primary transition-all duration-75 ease-linear"
-                    style={{
-                      width: isPlaying
-                        ? `${((currentStepIndex + progressPercent / 100) / DELIMITATION_STEPS.length) * 100}%`
-                        : `${((currentStepIndex + 1) / DELIMITATION_STEPS.length) * 100}%`,
-                    }}
-                  />
-                </div>
-
-                <div className="grid grid-cols-8 gap-1 pt-1">
-                  {DELIMITATION_STEPS.map((s, idx) => {
-                    const isCurrent = idx === currentStepIndex
-                    return (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => {
-                          setIsPlaying(false)
-                          handleStepChange(idx)
-                        }}
-                        className={`h-2 transition-all cursor-pointer ${
-                          isCurrent
-                            ? 'bg-primary scale-y-125'
-                            : idx < currentStepIndex
-                            ? 'bg-gold/70'
-                            : 'bg-border hover:bg-gold/40'
-                        }`}
-                        title={`${s.stepNumber}. ${isKaa ? s.titleKaa : s.titleUz}`}
-                        aria-label={`${s.stepNumber}. ${isKaa ? s.titleKaa : s.titleUz}`}
-                      />
-                    )
-                  })}
-                </div>
-
-                <div className="flex items-center justify-between pt-1 text-[11px] font-mono">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsPlaying(false)
-                      handleStepChange(Math.max(0, currentStepIndex - 1))
-                    }}
-                    disabled={currentStepIndex === 0}
-                    className="flex items-center gap-1 text-muted hover:text-fg disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <SkipBack className="w-3 h-3" aria-hidden="true" />
-                    <span>{isKaa ? 'Aldınǵı' : 'Oldingi'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsPlaying(false)
-                      handleStepChange(Math.min(DELIMITATION_STEPS.length - 1, currentStepIndex + 1))
-                    }}
-                    disabled={currentStepIndex === DELIMITATION_STEPS.length - 1}
-                    className="flex items-center gap-1 text-muted hover:text-fg disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
-                  >
-                    <span>{isKaa ? 'Keyingi' : 'Keyingi'}</span>
-                    <SkipForward className="w-3 h-3" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Republic Selector Buttons */}
+            {/* Republic Selector Buttons (full names visible without premature ellipsis) */}
             <div className="space-y-2">
               <span className="text-[11px] font-mono uppercase tracking-[0.12em] font-semibold text-muted block">
                 {isKaa ? 'Respublikalardı tańlań:' : 'Respublikalarni tanlang:'}
@@ -1601,23 +1497,23 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                       onClick={() => handleManualTerritorySelect(t)}
                       onMouseEnter={() => setHoveredTerritoryId(t.id)}
                       onMouseLeave={() => setHoveredTerritoryId(null)}
-                      className={`flex items-center justify-between p-2.5 border text-left text-xs font-medium transition-all cursor-pointer ${
+                      className={`flex items-start justify-between gap-2 p-2.5 border text-left text-xs font-medium transition-all cursor-pointer ${
                         isSelected
                           ? 'border-line bg-surface-2 text-fg shadow-xs font-semibold'
                           : 'border-border hover:border-line bg-card text-fg'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <span
-                          className="w-3.5 h-3.5 border border-line/50 shrink-0"
+                          className="w-3.5 h-3.5 border border-line/50 shrink-0 mt-0.5"
                           style={{ backgroundColor: t.color }}
                         />
-                        <span className="truncate font-serif text-sm">
+                        <span className="font-serif text-[13.5px] leading-snug">
                           {isKaa ? t.nameKaa : t.nameUz}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-muted shrink-0 ml-2">
-                        {t.dateLabel}
+                      <span className="text-[10px] font-mono text-muted shrink-0 ml-1 mt-0.5 whitespace-nowrap">
+                        {isKaa && t.dateLabelKaa ? t.dateLabelKaa : t.dateLabel}
                       </span>
                     </button>
                   )
@@ -1633,7 +1529,9 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                     className="px-2.5 py-0.5 text-[10px] font-mono font-bold text-primary-fg"
                     style={{ backgroundColor: selectedTerritory.strokeColor }}
                   >
-                    {selectedTerritory.dateLabel}
+                    {isKaa && selectedTerritory.dateLabelKaa
+                      ? selectedTerritory.dateLabelKaa
+                      : selectedTerritory.dateLabel}
                   </span>
                   <span className="text-[10px] font-mono text-muted">1924–1925 Arxiv</span>
                 </div>
@@ -1660,14 +1558,14 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                     <span>{isKaa ? selectedTerritory.areaKaa : selectedTerritory.areaUz}</span>
                   </p>
                   <p>
-                    <strong className="text-muted">{isKaa ? 'Aholisi:' : 'Aholisi:'}</strong>{' '}
+                    <strong className="text-muted">{isKaa ? 'Xalqı:' : 'Aholisi:'}</strong>{' '}
                     <span>
                       {isKaa ? selectedTerritory.populationKaa : selectedTerritory.populationUz}
                     </span>
                   </p>
                   <p>
                     <strong className="text-muted">
-                      {isKaa ? 'Huquqiy maqomi:' : 'Huquqiy maqomi:'}
+                      {isKaa ? 'Huqıqıy mártebesi:' : 'Huquqiy maqomi:'}
                     </strong>{' '}
                     <span>
                       {isKaa ? selectedTerritory.legalStatusKaa : selectedTerritory.legalStatusUz}
@@ -1765,7 +1663,11 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
         </aside>
 
         {/* ================= RIGHT REAL ARCHIVAL MAP CANVAS ================= */}
-        <div className="relative flex-1 min-h-[580px] bg-bg bg-paper overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none">
+        <div
+          className={`relative flex-1 bg-bg bg-paper overflow-hidden flex flex-col justify-between p-4 sm:p-5 select-none ${
+            isFullscreen ? 'min-h-0 h-full' : 'min-h-[540px]'
+          }`}
+        >
           {/* Top Controls Toolbar */}
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-2.5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-card/95 backdrop-blur-md border border-line shadow-xs text-xs font-serif font-semibold text-fg">
@@ -1819,10 +1721,14 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                 aria-pressed={showLabelsOverlay}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[11px] border border-border transition-colors cursor-pointer ${
                   showLabelsOverlay
-                    ? 'bg-teal text-primary-fg font-semibold'
+                    ? 'bg-primary text-primary-fg font-semibold'
                     : 'text-fg hover:bg-surface-2'
                 }`}
-                title="Oʻzbek / Qoraqalpoq yozuvlari qatlamini yoqish/oʻchirish"
+                title={
+                  isKaa
+                    ? 'Qaraqalpaqsha / Arxiv jazıwların qosıw/óshiriw'
+                    : 'Oʻzbek / Asl arxiv yozuvlarini yoqish/oʻchirish'
+                }
               >
                 <Languages className="w-3 h-3" aria-hidden="true" />
                 <span>{showLabelsOverlay ? (isKaa ? 'KAA belgi' : 'UZ belgi') : 'RU 1924'}</span>
@@ -2435,8 +2341,8 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                     }}
                     disabled={currentStepIndex === 0}
                     className="p-1.5 text-fg hover:bg-card disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                    title={isKaa ? 'Aldınǵı bosqısh' : 'Oldingi bosqich'}
-                    aria-label={isKaa ? 'Aldınǵı bosqısh' : 'Oldingi bosqich'}
+                    title={isKaa ? 'Aldınǵı basqısh' : 'Oldingi bosqich'}
+                    aria-label={isKaa ? 'Aldınǵı basqısh' : 'Oldingi bosqich'}
                   >
                     <SkipBack className="w-3.5 h-3.5" />
                   </button>
@@ -2448,8 +2354,8 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                     }}
                     disabled={currentStepIndex === DELIMITATION_STEPS.length - 1}
                     className="p-1.5 text-fg hover:bg-card disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                    title={isKaa ? 'Keyingi bosqısh' : 'Keyingi bosqich'}
-                    aria-label={isKaa ? 'Keyingi bosqısh' : 'Keyingi bosqich'}
+                    title={isKaa ? 'Keyingi basqısh' : 'Keyingi bosqich'}
+                    aria-label={isKaa ? 'Keyingi basqısh' : 'Keyingi bosqich'}
                   >
                     <SkipForward className="w-3.5 h-3.5" />
                   </button>
@@ -2494,7 +2400,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                   {isKaa ? currentStep.dateLabelKaa : currentStep.dateLabelUz}
                 </span>
                 <span className="text-sm font-serif font-semibold text-fg hidden md:inline">
-                  {currentStep.stepNumber}-bosqich:{' '}
+                  {currentStep.stepNumber}-{isKaa ? 'basqısh' : 'bosqich'}:{' '}
                   {isKaa ? currentStep.titleKaa : currentStep.titleUz}
                 </span>
               </div>
@@ -2538,10 +2444,12 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                       </span>
                       <span className="text-[10px] font-serif truncate max-w-[84px] mt-0.5 leading-tight text-center">
                         {idx === 0
-                          ? '1920 yurish'
+                          ? isKaa
+                            ? '1920 júris'
+                            : '1920 yurish'
                           : idx === 1
                           ? isKaa
-                            ? '1924 qaror'
+                            ? '1924 qarar'
                             : '1924 qaror'
                           : idx === 2
                           ? isKaa
@@ -2564,7 +2472,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                             ? 'Qaraqalpaq'
                             : 'Qoraqalpoq'
                           : isKaa
-                          ? 'Qazaqstan'
+                          ? 'Juwmaq 1925'
                           : 'Yakun 1925'}
                       </span>
                     </button>
@@ -2589,7 +2497,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                 </div>
               </div>
               <span className="text-[10px] font-mono hidden sm:inline">
-                Arxiv nusqasi · 1924–1925
+                {isKaa ? 'Arxiv nusqası · 1924–1925' : 'Arxiv nusqasi · 1924–1925'}
               </span>
             </div>
 
@@ -2597,7 +2505,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
               <span className="border-b-2 border-dotted border-primary w-8 inline-block" />
               <span>
                 {isKaa
-                  ? 'Chegaralanıwǵa shekemgi shegaralar (1924-jılǵa shekem)'
+                  ? 'Shegaralanıwǵa shekemgi shegaralar (1924-jılǵa shekem)'
                   : 'Chegaralanishgacha boʻlgan chegaralar (1924-yilgacha)'}
               </span>
             </div>
@@ -2606,4 +2514,10 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
       </div>
     </div>
   )
+
+  if (isFullscreen && typeof document !== 'undefined') {
+    return createPortal(mapContainerNode, document.body)
+  }
+
+  return mapContainerNode
 }

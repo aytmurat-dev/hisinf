@@ -8,6 +8,7 @@ import { SmartImage } from '@/components/SmartImage'
 import { StarRating } from '@/components/StarRating'
 import { ViewTracker } from '@/components/ViewTracker'
 import { DiamondDivider } from '@/components/primitives/DiamondDivider'
+import { formatNumericDate } from '@/lib/format-date'
 import { getSafePostBySlug, getSafePayload, getInteractiveChapterBySlug, getInteractiveChapters } from '@/lib/safe-data'
 
 export const dynamic = 'force-dynamic'
@@ -116,11 +117,7 @@ export default async function PostDetailPage({
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
             <span>
-              {post.publishedAt
-                ? new Date(post.publishedAt).toLocaleDateString()
-                : isKaa
-                ? 'Jańa'
-                : 'Yangi'}
+              {formatNumericDate(post.publishedAt) || (isKaa ? 'Jańa' : 'Yangi')}
             </span>
           </div>
 
@@ -132,7 +129,12 @@ export default async function PostDetailPage({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="text-gold font-bold">★ {post.stars || 0}</span>
+            <span className="text-gold font-bold">
+              ★{' '}
+              {(post.ratingsCount || 0) > 0
+                ? ((post.ratingAverage || (post.stars || 0) / (post.ratingsCount || 1))).toFixed(1)
+                : ((post.stars || 0) > 0 ? Number(post.stars).toFixed(1) : '0.0')}
+            </span>
             <span>
               ({post.ratingsCount || 0} {isKaa ? 'dawıs' : 'baho'})
             </span>

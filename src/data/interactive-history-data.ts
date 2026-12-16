@@ -58,7 +58,7 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
     title: 'Xorazm va Buxoro Xalq Respublikalari tarixi, ozodlik kurashlari va sovet istilosi (1920–1924)',
     period: '1920 — 1924-yillar',
     excerpt: 'Xiva xonligi va Buxoro amirligining agʻdarilishi, XXSR va BXSRning tashkil topishi, Junayidxon harakati, Buxoroning 20 kunlik fojiali yonishi va qizil armiya bosqini.',
-    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-khiva-bukhara.jpg',
     readTime: '8 daqiqa',
     badges: ['XXSR va BXSR', 'Xiva qamali', 'Kichik qiyomat', 'Junayidxon'],
     summary:
@@ -193,7 +193,7 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
     title: '1924-yilgi Milliy-hududiy chegaralanish va Qoraqalpogʻiston milliy davlatchiligi poydevori',
     period: '1924 — 1936-yillar',
     excerpt: 'Tarixiy uch davlatning tugatilishi, Oʻzbekiston SSR va Turkmaniston SSRning tashkil topishi, Qoraqalpogʻiston muxtoriyati (Toʻrtkoʻl davri) va milliy chegaralanish saboqlari.',
-    coverImage: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/delimitation-1924-original.png',
     readTime: '9 daqiqa',
     badges: ['1924 chegaralanish', 'OʻzSSR va Tojikiston', 'Qoraqalpogʻiston MV', 'Samarqand & Toʻrtkoʻl'],
     summary:
@@ -322,7 +322,7 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
     title: '20–30-yillarda sovet iqtisodiy siyosati, paxta monopoliyasi va fojiali jamoalashtirish',
     period: '1921 — 1939-yillar',
     excerpt: 'Yangi iqtisodiy siyosat (NEP), yer-suv islohotlari, paxta yakkahokimligi oqibatlari, fojiali "Buyuk burilish" (1929), quloqlashtirish va Katta Fargʻona kanali hashar mehnati.',
-    coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-turtkol-karakalpak.jpg',
     readTime: '10 daqiqa',
     badges: ['NEP & Chervonets', 'Paxta monopoliyasi', 'Quloqlashtirish', 'Katta Fargʻona kanali'],
     summary:
@@ -450,7 +450,7 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
     title: 'Madaniy inqilob, maorif kurashi, yozuv islohoti fojiasi va "Hujum" harakati',
     period: '1918 — 1943-yillar',
     excerpt: 'Musulmon Xalq Dorilfununi, vaqf maktablarining yopilishi, arab alifbosidan lotin va kirillga majburiy oʻtkazilishi, "Hujum" kampaniyasi va Fanlar Akademiyasining ochilishi.',
-    coverImage: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-delimitation-congress.jpg',
     readTime: '9 daqiqa',
     badges: ['Musulmon Dorilfununi', 'Yozuv islohoti (1929/1940)', 'Hujum (1927)', 'Fanlar Akademiyasi (1943)'],
     summary:
@@ -591,7 +591,7 @@ export const INTERACTIVE_CHAPTERS_UZ: InteractiveChapter[] = [
     title: 'Jadid adabiyoti choʻqqilari, milliy muxolifat va 1937–1938-yillar siyosiy qatagʻonligi',
     period: '1920 — 1939-yillar',
     excerpt: 'Fitrat, Qodiriy, Choʻlpon ijodi, milliy rahbarlar muxolifati (Nazir Toʻraqulov, Qaygʻusiz Otaboyev, Inomjon Xidiraliyev), "18 lar guruhi" va 1937–1938-yillardagi "Katta qatagʻon".',
-    coverImage: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-jadid-printing.jpg',
     readTime: '10 daqiqa',
     badges: ['Fitrat & Qodiriy & Choʻlpon', '18 lar guruhi (1925)', 'Nazir Toʻraqulov', '1937–1938 Qatagʻoni'],
     summary:
@@ -729,7 +729,7 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
     title: 'Xorezm hám Buxara Xalıq Respublikaları tariyxı, azatlıq gúresleri hám sovet basqını (1920–1924)',
     period: '1920 — 1924-jıllar',
     excerpt: 'Xiywa xanlıǵı hám Buxara ámirshiliginiń qulawı, XXSR hám BXSR dúziliwi, Junayd xan háreketi, Buxaranıń 20 kúnlik órteniwi hám qızıl armiya basqını.',
-    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-khiva-bukhara.jpg',
     readTime: '8 minut',
     badges: ['XXSR hám BXSR', 'Xiywa qamalı', 'Kishi qıyamat', 'Junayd xan'],
     summary:
@@ -845,7 +845,7 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
     title: '1924-jılǵı Milliy-aymaqlıq shegaralanıw hám Qaraqalpaqstan milliy mámleketshiligi negizleri',
     period: '1924 — 1936-jıllar',
     excerpt: 'Tariyxıy úsh mámlekettiń tamamlanıwı, Ózbekstan SSR, Túrkmenstan SSR hám Qaraqalpaqstan avtonomiyasınıń dúziliwi (Tórtkúl siezdi).',
-    coverImage: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/delimitation-1924-original.png',
     readTime: '9 minut',
     badges: ['1924 shegaralanıw', 'ÓzSSR hám Tájikstan', 'Qaraqalpaqstan AW', 'Samarqand & Tórtkúl'],
     summary:
@@ -935,7 +935,7 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
     title: '20–30-jıllardaǵı sovet ekonomikalıq siyasatı, paxta yakkahákimligi hám májbúriy kollektivlestiriw',
     period: '1921 — 1939-jıllar',
     excerpt: 'NEP, jer-suw reforması, paxta yakkahákimligi, "Ullı burılıs" (1929), 5 550 xojalıqtıń súrgini hám Úlken Ferǵana kanalı qurılısı.',
-    coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-turtkol-karakalpak.jpg',
     readTime: '10 minut',
     badges: ['NEP & Chervonets', 'Paxta monopoliyası', 'Qulaqlastırıw', 'Úlken Ferǵana kanalı'],
     summary:
@@ -1016,7 +1016,7 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
     title: 'Mádeniy revalyuciya, aǵartıwshılıq gúresi, jazıw reforması hám "Hújim" háreketi',
     period: '1918 — 1943-jıllar',
     excerpt: 'Musılman Xalıq Dorilfununı, arab jazıwınan latın hám kirillge ótiw tragizimi, "Hújim" háreketi hám Pánler Akademiyası dúziliwi.',
-    coverImage: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-delimitation-congress.jpg',
     readTime: '9 minut',
     badges: ['Musılman Dorilfununı', 'Jazıw reforması (1929/1940)', 'Hújim (1927)', 'Pánler Akademiyası (1943)'],
     summary:
@@ -1100,7 +1100,7 @@ export const INTERACTIVE_CHAPTERS_KAA: InteractiveChapter[] = [
     title: 'Jadid ádebiyatı shıńları, milliy oppoziciya hám 1937–1938-jıllardaǵı siyasiy repressiya',
     period: '1920 — 1939-jıllar',
     excerpt: 'Fitrat, Qodiriy, Sholpan shıǵarmaları, "18 ler toparı" (1925), Nazir Tóraqulov, Qayǵısız Otaboyev hám 1937–1938-jılǵı qataǵanlıq.',
-    coverImage: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200&auto=format&fit=crop',
+    coverImage: '/images/covers/cover-jadid-printing.jpg',
     readTime: '10 minut',
     badges: ['Fitrat & Qodiriy & Sholpan', '18 ler toparı (1925)', 'Nazir Tóraqulov', '1937–1938 Qataǵanlıǵı'],
     summary:

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <polygon points="16,3 29,16 16,29 3,16" fill="none" stroke="#8c2f1b" stroke-width="2" stroke-linejoin="round" />
-  <text x="16" y="21" font-family="Literata, Georgia, serif" font-weight="700" font-size="14" text-anchor="middle" fill="#8c2f1b">H</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#8c2f1b"/>
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#fbf6ea" stroke-width="3.2"/>
+  <path d="M21 18h8v10.5h6V18h8v5h-3v18h3v5h-8v-5h3v-6.5h-6V41h3v5h-8v-5h3V23h-3v-5z" fill="#fbf6ea"/>
 </svg>

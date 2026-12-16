@@ -24,7 +24,21 @@ import { Tilt } from '@/components/fx/Tilt'
 import { HistoricalMarqueeStrip } from '@/components/fx/HistoricalMarqueeStrip'
 import { PresentationDeckTrigger } from '@/components/presentation/PresentationDeck'
 import { ArchivalDossierSection } from '@/components/home/ArchivalDossierSection'
-import { getSafePosts, getSafePeriods, getSafePayload } from '@/lib/safe-data'
+import { sanitizeExcerpt, formatNumericDate } from '@/lib/format-date'
+import { getSafePosts, getSafePeriods, getSafePayload, getSafeSiteConfig } from '@/lib/safe-data'
+
+function getAdaptiveSpan(idx: number, total: number, desktopCols: 3 | 4): string {
+  const remainder = total % desktopCols
+  const lastRowStart = total - remainder
+  const tabletSingle = total % 2 === 1 && idx === total - 1 ? 'sm:col-span-2' : ''
+
+  if (remainder === 0 || idx < lastRowStart) {
+    return `${tabletSingle} ${desktopCols === 4 ? 'lg:col-span-3' : 'lg:col-span-4'}`
+  }
+  if (remainder === 1) return `${tabletSingle} lg:col-span-12`
+  if (remainder === 2) return `${tabletSingle} lg:col-span-6`
+  return `${tabletSingle} lg:col-span-4`
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -53,9 +67,10 @@ export default async function HomePage({
 
   const isKaa = locale === 'kaa'
 
-  const [allPosts, periods] = await Promise.all([
+  const [allPosts, periods, siteConfig] = await Promise.all([
     getSafePosts(locale, '-stars'),
     getSafePeriods(locale),
+    getSafeSiteConfig(locale),
   ])
 
   const posts = [...allPosts]
@@ -144,28 +159,15 @@ export default async function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Narrative Column */}
           <div className="lg:col-span-6 space-y-6 animate-hf-up">
-            <Kicker>
-              {isKaa
-                ? 'I · 1924–1925 Milliy-Aymaqlıq Shegaralanıw'
-                : 'I · 1924–1925 Milliy-Hududiy Chegaralanish'}
-            </Kicker>
+            <Kicker>{siteConfig.heroKicker}</Kicker>
 
             <h1 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.025em] leading-[1.02] text-fg">
-              {isKaa ? (
-                <>
-                  Milliy mámleketshilik <em className="italic text-primary">poydevorı</em> — 1924
-                </>
-              ) : (
-                <>
-                  Milliy davlatchilik <em className="italic text-primary">poydevori</em> — 1924
-                </>
-              )}
+              {siteConfig.heroTitleA}{' '}
+              <em className="italic text-primary">{siteConfig.heroTitleB}</em>
             </h1>
 
             <p className="font-serif text-lg sm:text-xl text-muted max-w-xl leading-relaxed">
-              {isKaa
-                ? 'Ózbekstan SSR hám Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi, birinshi paytaxtlar Samarqand hám Tórtkúl qalaları, tariyxıy tulǵalar hám asıl arxiv kartası.'
-                : 'Oʻzbekiston SSR va Qoraqalpogʻiston Muxtor Viloyatining tashkil topishi, ilk poytaxtlar Samarqand va Toʻrtkoʻl shaharlari, tarixiy shaxslar hamda asl arxiv xaritasi.'}
+              {siteConfig.heroSubtitle}
             </p>
 
             {/* Primary Actions */}
@@ -257,13 +259,11 @@ export default async function HomePage({
             {/* Floating Offset Card */}
             <div className="sm:absolute sm:left-0 sm:bottom-0 w-full sm:w-80 mt-4 sm:mt-0 bg-card border border-line shadow-offset p-5 space-y-2 z-10">
               <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-teal font-semibold">
-                <span>{isKaa ? 'Tariyxıy sáne' : 'Bugun tarixda'}</span>
-                <span>27 · X · 1924</span>
+                <span>{siteConfig.todayCardLabel}</span>
+                <span>{siteConfig.todayCardDate}</span>
               </div>
               <p className="font-serif font-medium text-lg leading-snug text-fg">
-                {isKaa
-                  ? 'Ózbekstan SSR hám Qaraqalpaqstan avtonomiyasınıń huqıqıy tiykarı qabıllandı'
-                  : 'Oʻzbekiston SSR va Qoraqalpogʻiston muxtoriyatining huquqiy asosi tasdiqlandi'}
+                {siteConfig.todayCardText}
               </p>
               <Link
                 href="/xarita"
@@ -446,15 +446,23 @@ export default async function HomePage({
             <p>{t('noPosts')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              posts.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-12'
+            }`}
+          >
             {posts.map((post, index) => {
               const coverUrl = post.coverImageUrl || '/placeholder.jpg'
               const postStars = (post.stars as number) || 0
+              const formattedDate = formatNumericDate(post.publishedAt)
+              const cleanDesc = sanitizeExcerpt(post.excerpt || post.content, 155)
+              const colSpanCls =
+                posts.length === 4 ? '' : getAdaptiveSpan(index, posts.length, 3)
 
               return (
                 <article
                   key={post.id}
-                  className={`scroll-reveal flex flex-col bg-card border transition-all hover:shadow-offset-sm overflow-hidden group relative curl ${
+                  className={`${colSpanCls} scroll-reveal flex flex-col bg-card border transition-all hover:shadow-offset-sm overflow-hidden group relative curl ${
                     index === 0 && postStars > 0
                       ? 'border-line ring-1 ring-primary/30'
                       : 'border-border hover:border-line'
@@ -490,11 +498,7 @@ export default async function HomePage({
                         <div className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                           <span>
-                            {post.publishedAt
-                              ? new Date(post.publishedAt).toLocaleDateString()
-                              : isKaa
-                              ? 'Jańa'
-                              : 'Yangi'}
+                            {formattedDate || (isKaa ? 'Jańa' : 'Yangi')}
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
@@ -514,7 +518,7 @@ export default async function HomePage({
                       </Link>
 
                       <p className="mt-2 text-xs text-muted line-clamp-3 leading-relaxed">
-                        {post.excerpt || post.content?.slice(0, 160) || ''}
+                        {cleanDesc}
                       </p>
                     </div>
 
@@ -562,15 +566,16 @@ export default async function HomePage({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 border-t border-l border-line">
             {periods.map((period, idx) => {
               const dotColors = ['var(--p-brick)', 'var(--p-teal)', 'var(--p-ochre)', 'var(--p-olive)']
               const dotColor = dotColors[idx % dotColors.length]
+              const spanClass = getAdaptiveSpan(idx, periods.length, 4)
               return (
                 <Link
                   key={period.id}
                   href="/xronologiya"
-                  className="p-6 border-r border-b border-line bg-bg hover:bg-card transition-colors flex flex-col justify-between min-h-[190px] group"
+                  className={`${spanClass} p-6 border-r border-b border-line bg-bg hover:bg-card transition-colors flex flex-col justify-between min-h-[190px] group`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-muted">0{idx + 1}</span>

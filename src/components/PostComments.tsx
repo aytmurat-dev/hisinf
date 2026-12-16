@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { MessageSquare, Send, LogIn, UserCheck } from 'lucide-react'
+import { formatNumericDate } from '@/lib/format-date'
 
 interface CommentItem {
   id: number
@@ -153,8 +154,8 @@ export function PostComments({
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[var(--foreground)]">{comment.authorName}</span>
-                <span className="text-[11px] text-[var(--muted-foreground)]">
-                  {new Date(comment.createdAt).toLocaleDateString()}
+                <span className="text-[11px] font-mono text-muted">
+                  {formatNumericDate(comment.createdAt)}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-wrap">

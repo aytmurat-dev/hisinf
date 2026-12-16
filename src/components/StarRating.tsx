@@ -145,7 +145,12 @@ export function StarRating({
       {showCount && (
         <div className="flex items-center gap-1.5 font-mono text-xs text-muted">
           <span className="font-semibold text-gold flex items-center gap-0.5">
-            ★ {stars}
+            ★{' '}
+            {count > 0
+              ? (average > 0 ? average : stars / count).toFixed(1)
+              : stars > 0
+              ? stars.toFixed(1)
+              : '0.0'}
           </span>
           {count > 0 ? (
             <span className="text-[11px] opacity-80">

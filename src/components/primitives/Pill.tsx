@@ -9,7 +9,7 @@ const pillVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-primary text-primary-fg shadow-btn hover:translate-y-0.5 hover:shadow-[0_2px_0_var(--fg)] active:translate-y-1 active:shadow-none hover:text-primary-fg',
+          'bg-primary text-primary-fg shadow-btn hover:translate-y-0.5 hover:shadow-[0_2px_0_var(--shadow-hard)] active:translate-y-1 active:shadow-none hover:text-primary-fg',
         outline:
           'border border-line text-fg bg-transparent hover:bg-fg hover:text-bg',
         dark:

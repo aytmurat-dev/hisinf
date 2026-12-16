@@ -1,15 +1,19 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useTranslations, useLocale } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './layout/ThemeToggle'
 import { HeaderSearch } from './HeaderSearch'
 import { Menu, X, Shield, LogOut } from 'lucide-react'
+import type { SafeSiteConfig } from '@/lib/site-config-types'
 
-export function Header() {
+export function Header({ siteConfig }: { siteConfig?: SafeSiteConfig }) {
   const t = useTranslations('nav')
+  const locale = useLocale()
+  const isKaa = locale === 'kaa'
   const pathname = usePathname()
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -48,24 +52,34 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo & Portal Name */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link href="/" prefetch={true} className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 border border-line bg-card flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-fg transition-colors shadow-xs">
-                <span className="font-display font-bold text-xl leading-none">H</span>
+              <div className="w-9 h-9 rounded-full overflow-hidden border border-line/40 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                <Image
+                  src="/images/hisinf-icon.png"
+                  alt={siteConfig?.siteName || 'HISINF'}
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-xl tracking-[0.06em] text-fg group-hover:text-primary transition-colors leading-none">
-                  HISINF
+                  {siteConfig?.siteName || 'HISINF'}
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-gold font-medium mt-0.5">
-                  {t('portalTagline')}
+                  {siteConfig?.portalTagline || t('portalTagline')}
                 </span>
               </div>
             </Link>
           </div>
 
           {/* Desktop Nav Links */}
-          <nav aria-label="Asosiy navigatsiya" className="hidden md:flex items-center gap-6">
+          <nav
+            aria-label={isKaa ? 'Tiykarǵı navigaciya' : 'Asosiy navigatsiya'}
+            className="hidden md:flex items-center gap-6"
+          >
             <Link href="/" prefetch={true} className={navLinkClass(pathname === '/')}>
               {t('home')}
             </Link>
@@ -151,7 +165,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-1.5 rounded-lg text-fg hover:bg-surface-2 transition-colors cursor-pointer"
-              aria-label="Menyu"
+              aria-label={isKaa ? 'Menyu' : 'Menyu'}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -163,7 +177,10 @@ export function Header() {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-card px-4 py-4 space-y-3 animate-fade-in">
-          <nav aria-label="Mobil navigatsiya" className="flex flex-col space-y-1.5">
+          <nav
+            aria-label={isKaa ? 'Mobil navigaciya' : 'Mobil navigatsiya'}
+            className="flex flex-col space-y-1.5"
+          >
             <Link
               href="/"
               prefetch={true}

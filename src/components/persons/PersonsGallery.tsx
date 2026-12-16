@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from '@/i18n/navigation'
 import { User, X, ArrowRight, ArrowLeft, Award, BookOpen, MapPin } from 'lucide-react'
 
@@ -441,116 +442,121 @@ export function PersonsGallery({ locale = 'uz' }: { locale: string }) {
         })}
       </div>
 
-      {/* Accessible Modal for Person Details */}
-      {selectedPerson && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="person-modal-title"
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
-          onClick={() => setSelectedPerson(null)}
-        >
+      {/* Accessible Modal for Person Details via Portal (always above sticky Header z-40) */}
+      {selectedPerson &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full max-w-2xl bg-card border border-line shadow-offset p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto animate-scale-up"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="person-modal-title"
+            className="fixed inset-0 z-[100] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+            onClick={() => setSelectedPerson(null)}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
-              <div className="flex items-center gap-4">
-                <div
-                  className="w-16 h-16 border border-line text-primary-fg flex items-center justify-center shrink-0 font-display font-bold text-3xl"
-                  style={{ backgroundColor: selectedPerson.accentToken }}
-                >
-                  {(isKaa ? selectedPerson.nameKaa : selectedPerson.nameUz).charAt(0)}
-                </div>
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-primary font-bold">
-                    {isKaa ? selectedPerson.badgeKaa : selectedPerson.badgeUz}
-                  </span>
-                  <h2
-                    id="person-modal-title"
-                    className="text-2xl sm:text-3xl font-display font-semibold text-fg"
+            <div
+              className="w-full max-w-2xl my-auto bg-card border border-line shadow-offset p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto animate-scale-up"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-16 h-16 border border-line text-primary-fg flex items-center justify-center shrink-0 font-display font-bold text-3xl"
+                    style={{ backgroundColor: selectedPerson.accentToken }}
                   >
-                    {isKaa ? selectedPerson.nameKaa : selectedPerson.nameUz}
-                  </h2>
-                  <p className="font-mono text-xs text-muted">
-                    {selectedPerson.lifespan} ·{' '}
-                    {isKaa ? selectedPerson.birthPlaceKaa : selectedPerson.birthPlaceUz}
-                  </p>
+                    {(isKaa ? selectedPerson.nameKaa : selectedPerson.nameUz).charAt(0)}
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-primary font-bold">
+                      {isKaa ? selectedPerson.badgeKaa : selectedPerson.badgeUz}
+                    </span>
+                    <h2
+                      id="person-modal-title"
+                      className="text-2xl sm:text-3xl font-display font-semibold text-fg"
+                    >
+                      {isKaa ? selectedPerson.nameKaa : selectedPerson.nameUz}
+                    </h2>
+                    <p className="font-mono text-xs text-muted">
+                      {selectedPerson.lifespan} ·{' '}
+                      {isKaa ? selectedPerson.birthPlaceKaa : selectedPerson.birthPlaceUz}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedPerson(null)}
-                aria-label={isKaa ? 'Jabıw' : 'Yopish'}
-                className="p-2 border border-border hover:border-line hover:bg-surface-2 text-muted hover:text-fg transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="text-sm font-mono font-semibold text-primary">
-                {isKaa ? selectedPerson.roleKaa : selectedPerson.roleUz}
-              </h4>
-              <p className="text-base font-serif text-fg leading-relaxed">
-                {isKaa ? selectedPerson.shortBioKaa : selectedPerson.shortBioUz}
-              </p>
-            </div>
-
-            <div className="p-4 bg-surface-2/70 border-l-4 border-primary space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-primary">
-                <Award className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {isKaa
-                    ? '1924-jılǵı shegaralanıwdaǵı ornı hám xızmeti'
-                    : '1924-yilgi chegaralanishdagi oʻrni va xizmati'}
-                </span>
-              </div>
-              <p className="text-sm font-serif text-fg leading-relaxed">
-                {isKaa ? selectedPerson.role1924Kaa : selectedPerson.role1924Uz}
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => stepPersonModal(-1)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
+                  onClick={() => setSelectedPerson(null)}
+                  aria-label={isKaa ? 'Jabıw' : 'Yopish'}
+                  className="p-2 border border-border hover:border-line hover:bg-surface-2 text-muted hover:text-fg transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isKaa ? 'Aldınǵı' : 'Oldingi'}</span>
-                </button>
-                <span className="text-[11px] font-mono text-muted px-1.5">
-                  {(activeModalIndex === -1 ? 0 : activeModalIndex) + 1} / {filteredPersons.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => stepPersonModal(1)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
-                >
-                  <span>{isKaa ? 'Keyingi' : 'Keyingi'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {selectedPerson.articleSlug && (
-                <Link
-                  href={`/maqolalar/${selectedPerson.articleSlug}`}
-                  className="px-5 py-2 rounded-full bg-primary text-primary-fg border border-line text-xs font-mono font-semibold hover:bg-teal transition-colors inline-flex items-center gap-2 shadow-btn"
-                >
-                  <BookOpen className="w-4 h-4" aria-hidden="true" />
+              <div className="space-y-3">
+                <h4 className="text-sm font-mono font-semibold text-primary">
+                  {isKaa ? selectedPerson.roleKaa : selectedPerson.roleUz}
+                </h4>
+                <p className="text-base font-serif text-fg leading-relaxed">
+                  {isKaa ? selectedPerson.shortBioKaa : selectedPerson.shortBioUz}
+                </p>
+              </div>
+
+              <div className="p-4 bg-surface-2/70 border-l-4 border-primary space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-primary">
+                  <Award className="w-4 h-4" aria-hidden="true" />
                   <span>
-                    {isKaa ? 'Temaǵa baylanıslı maqalanı oqıw' : 'Mavzuga oid maqolani oʻqish'}
+                    {isKaa
+                      ? '1924-jılǵı shegaralanıwdaǵı ornı hám xızmeti'
+                      : '1924-yilgi chegaralanishdagi oʻrni va xizmati'}
                   </span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              )}
+                </div>
+                <p className="text-sm font-serif text-fg leading-relaxed">
+                  {isKaa ? selectedPerson.role1924Kaa : selectedPerson.role1924Uz}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => stepPersonModal(-1)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{isKaa ? 'Aldınǵı' : 'Oldingi'}</span>
+                  </button>
+                  <span className="text-[11px] font-mono text-muted px-1.5">
+                    {(activeModalIndex === -1 ? 0 : activeModalIndex) + 1} /{' '}
+                    {filteredPersons.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepPersonModal(1)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 border border-line bg-surface-2 hover:bg-card text-xs font-mono text-fg transition-colors cursor-pointer"
+                  >
+                    <span>{isKaa ? 'Keyingi' : 'Keyingi'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {selectedPerson.articleSlug && (
+                  <Link
+                    href={`/maqolalar/${selectedPerson.articleSlug}`}
+                    onClick={() => setSelectedPerson(null)}
+                    className="px-5 py-2 rounded-full bg-primary text-primary-fg border border-line text-xs font-mono font-semibold hover:bg-teal transition-colors inline-flex items-center gap-2 shadow-btn"
+                  >
+                    <BookOpen className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {isKaa ? 'Temaǵa baylanıslı maqalanı oqıw' : 'Mavzuga oid maqolani oʻqish'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   )
 }

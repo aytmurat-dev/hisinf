@@ -69,7 +69,7 @@ export const POSTS_DATA: PostSeedItem[] = [
     excerptKaa: 'Xiywa xanlıǵı hám Buxara ámirshiliginiń qulawı, XXSR hám BXSR dúziliwi, Junayd xan háreketi, Buxaranıń 20 kúnlik órteniwi hám qızıl armiya basqını.',
     periodSlug: 'sovet-davri',
     categorySlug: 'siyosiy-tarix',
-    coverImageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1200&auto=format&fit=crop',
+    coverImageUrl: '/images/covers/cover-khiva-bukhara.jpg',
     featured: true,
     paragraphsUz: [
       '1920-yilda Rossiya qizil armiyasi bosqini natijasida Xiva xonligi va Buxoro amirligi qulatilib, Xorazm Xalq Sovet Respublikasi (XXSR) hamda Buxoro Xalq Sovet Respublikasi (BXSR) eʼlon qilindi. Ammo milliy mustaqillikka intilgan hukumatlar qizil armiyaning tazyiqi ostida qoldi va 1924-yilga kelib bu respublikalar sovetlashtirildi.',
@@ -92,7 +92,7 @@ export const POSTS_DATA: PostSeedItem[] = [
     excerptKaa: 'Tariyxıy úsh mámlekettiń tamamlanıwı, Ózbekstan SSR, Túrkmenstan SSR hám Qaraqalpaqstan avtonomiyasınıń dúziliwi (Tórtkúl siezdi).',
     periodSlug: 'sovet-davri',
     categorySlug: 'siyosiy-tarix',
-    coverImageUrl: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop',
+    coverImageUrl: '/images/delimitation-1924-original.png',
     featured: true,
     paragraphsUz: [
       '1924-yilda Turkiston ASSR, Buxoro va Xorazm respublikalari tugatilib, milliy-hududiy chegaralanish oʻtkazildi. Oʻzbekiston SSR, Turkmaniston SSR, Tojikiston ASSR va Qoraqalpogʻiston muxtor viloyati tashkil topdi.',
@@ -115,7 +115,7 @@ export const POSTS_DATA: PostSeedItem[] = [
     excerptKaa: 'NEP, jer-suw reforması, paxta yakkahákimligi, "Ullı burılıs" (1929), 5 550 xojalıqtıń súrgini hám Úlken Ferǵana kanalı qurılısı.',
     periodSlug: 'sovet-davri',
     categorySlug: 'iqtisodiyot',
-    coverImageUrl: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200&auto=format&fit=crop',
+    coverImageUrl: '/images/covers/cover-turtkol-karakalpak.jpg',
     featured: true,
     paragraphsUz: [
       'Sovet hukumati Oʻzbekistonni SSSRning toʻqimachilik sanoati uchun arzon paxta xom-ashyo bazasiga aylantirdi. 1922-yilda 2724 vagon paxta joʻnatilgan boʻlsa, 1940-yilga kelib SSSR paxtasining 63 foizini Oʻzbekiston yetkazib berdi.',
@@ -138,7 +138,7 @@ export const POSTS_DATA: PostSeedItem[] = [
     excerptKaa: 'Musılman Xalıq Dorilfununı, arab jazıwınan latın hám kirillge ótiw tragizimi, "Hújim" háreketi hám Pánler Akademiyası dúziliwi.',
     periodSlug: 'sovet-davri',
     categorySlug: 'madaniyat',
-    coverImageUrl: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1200&auto=format&fit=crop',
+    coverImageUrl: '/images/covers/cover-delimitation-congress.jpg',
     featured: true,
     paragraphsUz: [
       '1918-yil 12-mayda Munavvar Qori tashabbusi bilan Oʻrta Osiyodagi birinchi milliy oliy dargoh — Musulmon Xalq Dorilfununi ochildi. Unda Fitrat va Rahimboyev kabi 300 ga yaqin oʻqituvchi dars berdi, ammo shoʻrolar uni 100 kundan soʻng yopib qoʻydi.',
@@ -161,7 +161,7 @@ export const POSTS_DATA: PostSeedItem[] = [
     excerptKaa: 'Fitrat, Qodiriy, Sholpan shıǵarmaları, "18 ler toparı" (1925), Nazir Tóraqulov, Qayǵısız Otaboyev hám 1937–1938-jılǵı qataǵanlıq.',
     periodSlug: 'sovet-davri',
     categorySlug: 'siyosiy-tarix',
-    coverImageUrl: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200&auto=format&fit=crop',
+    coverImageUrl: '/images/covers/cover-jadid-printing.jpg',
     featured: true,
     paragraphsUz: [
       'Abdurauf Fitrat, Abdulla Qodiriy va Abdulhamid Choʻlpon milliy oʻzlik, istiqlol va adolat gʻoyalarini oʻzbek adabiyotining choʻqqisiga koʻtardilar.',

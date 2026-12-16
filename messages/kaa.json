@@ -51,7 +51,7 @@
   },
   "post": {
     "details": "Maqala tolıq maǵlıwmatı",
-    "publishedAt": "Baspalangan waqtı",
+    "publishedAt": "Járiyalanǵan waqtı",
     "period": "Dáwir",
     "comments": "Paydalanıwshılar pikirleri",
     "noComments": "Házirshe pikirler joq. Birinshi bolıp pikir qaldırıń!",
@@ -61,7 +61,7 @@
     "commentPlaceholder": "Pikir hám usınıslarıńızdı jazıń...",
     "submitComment": "Pikirdi jiberiw",
     "readMore": "Tolıq oqıw",
-    "openFullPost": "Posttı tolıq ashıw",
+    "openFullPost": "Maqalanı tolıq ashıw",
     "youAs": "Siz:",
     "postingAs": "sıpatında pikir qaldırmaqtasız"
   },
@@ -72,7 +72,7 @@
     "noResults": "Hesh qanday maǵlıwmat tabılmadı",
     "matchingContext": "Tabılǵan qatar:",
     "resultsFound": "nátiyje tabıldı",
-    "openFullPost": "Posttı tolıq ashıw"
+    "openFullPost": "Maqalanı tolıq ashıw"
   },
   "auth": {
     "loginTitle": "Dizimge kiriw",
@@ -189,14 +189,14 @@
     "adminModalDesc": "Usı login hám parol menen kirgen paydalanıwshı sistemada administrator boladı.",
     "onlySuperAdminCanManage": "Adminlerdi tek bas administrator basqara aladı",
     "languageLabel": "Post tili",
-    "langBoth": "🌐 Hár eki til (Ózbekshe hám Qaraqalpaqsha)",
-    "langUz": "🇺🇿 Tek Ózbek tili",
-    "langKaa": "🇬🇪 Tek Qaraqalpaq tili",
+    "langBoth": "Hár eki til (Ózbekshe hám Qaraqalpaqsha)",
+    "langUz": "Tek Ózbek tili",
+    "langKaa": "Tek Qaraqalpaq tili",
     "filterAll": "Barlıǵı",
     "filterUz": "Ózbekshe",
     "filterKaa": "Qaraqalpaqsha",
     "filterBoth": "Hár eki til",
-    "separateTranslation": "Hár bir til ushın bólek awdarma kiritıw",
+    "separateTranslation": "Hár bir til ushın bólek awdarma kirgiziw",
     "titleUz": "Tema (Ózbekshe)",
     "titleKaa": "Tema (Qaraqalpaqsha)",
     "contentUz": "Tekst (Ózbekshe) *",

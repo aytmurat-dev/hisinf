@@ -31,6 +31,7 @@
   --p-olive: #566328;
   --p-indigo: #364572;
   --p-sand: #94764c;
+  --shadow-hard: var(--fg);
 
   /* Umumiy komponentlar uchun moslashtirilgan alias tokenlar */
   --background: var(--bg);
@@ -53,16 +54,17 @@
   --muted: #ab9c86;
   --primary: #d97a5b;
   --primary-fg: #18100a;
-  --teal: #6fb2b6;
+  --teal: #3f787e;
   --border: #3d3126;
   --line: #e4d8c3;
   --gold: #cfa968;
   --ornament: #7d6546;
-  --ring: #6fb2b6;
+  --ring: #3f787e;
   --ph: rgba(237, 228, 211, 0.06);
-  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --shadow-hard: rgba(0, 0, 0, 0.62);
   --p-ochre: #e0a54a;
-  --p-teal: #6fb2b6;
+  --p-teal: #3f787e;
   --p-brick: #d97a5b;
   --p-olive: #a5b36a;
   --p-indigo: #8d9be0;
@@ -264,13 +266,13 @@
   background-image: var(--paper);
 }
 @utility shadow-offset {
-  box-shadow: 8px 8px 0 var(--fg);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 @utility shadow-offset-sm {
-  box-shadow: 5px 5px 0 var(--fg);
+  box-shadow: 5px 5px 0 var(--shadow-hard);
 }
 @utility shadow-btn {
-  box-shadow: 0 4px 0 var(--fg);
+  box-shadow: 0 4px 0 var(--shadow-hard);
 }
 
 .font-display {

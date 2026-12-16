@@ -2,6 +2,37 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { resolveCoverUrl } from '@/lib/resolve-cover-image'
 import { extractPlainText } from '@/lib/lexical-text'
+import { sanitizeExcerpt } from '@/lib/format-date'
+import type { SafeSiteConfig } from '@/lib/site-config-types'
+
+function ensureTopicCover(rawUrl: string, slug: string): string {
+  const lower = (rawUrl || '').toLowerCase()
+  const isOffTopic =
+    !lower ||
+    lower.includes('placeholder.') ||
+    lower.includes('леопард') ||
+    lower.includes('leopard') ||
+    lower.includes('бабочка') ||
+    lower.includes('babochka') ||
+    lower.includes('history-background') ||
+    lower.includes('unsplash.com')
+
+  if (!isOffTopic) return rawUrl
+
+  if (slug.includes('xorazm') || slug.includes('buxoro')) {
+    return '/images/covers/cover-khiva-bukhara.jpg'
+  }
+  if (slug.includes('qoraqalpog') || slug.includes('chegaralanish')) {
+    return '/images/delimitation-1924-original.png'
+  }
+  if (slug.includes('iqtisodiyot') || slug.includes('kollektiv')) {
+    return '/images/covers/cover-turtkol-karakalpak.jpg'
+  }
+  if (slug.includes('jadid') || slug.includes('adabiyot') || slug.includes('matbuot') || slug.includes('talim')) {
+    return '/images/covers/cover-jadid-printing.jpg'
+  }
+  return '/images/covers/cover-delimitation-congress.jpg'
+}
 
 export interface FallbackPost {
   id: number
@@ -193,12 +224,24 @@ const FALLBACK_PERIODS_KAA: FallbackPeriod[] = [
   },
 ]
 
-// Safe Payload accessor
+let lastDbFailAt = 0
+const DB_FAIL_COOLDOWN_MS = 15_000
+
+// Safe Payload accessor with fast-fail timeout so offline DB never stalls SSR/SSG
 export async function getSafePayload() {
+  if (Date.now() - lastDbFailAt < DB_FAIL_COOLDOWN_MS) {
+    return null
+  }
   try {
-    return await getPayload({ config })
+    const payload = await Promise.race([
+      getPayload({ config }),
+      new Promise<null>((_, reject) =>
+        setTimeout(() => reject(new Error('DB connection timeout')), 1800),
+      ),
+    ])
+    return payload
   } catch (_err) {
-    // Expected when Postgres is not running locally
+    lastDbFailAt = Date.now()
     return null
   }
 }
@@ -247,14 +290,17 @@ export async function getSafePosts(locale: string = 'uz', sortField: string = '-
             const starsVal = (doc.stars as number) || 0
             const countVal = (doc.ratingsCount as number) || 0
             const avgVal = (doc.ratingAverage as number) || 0
-            const coverImg = resolveCoverUrl(doc.coverImage, doc.coverImageUrl)
+            const slugStr = doc.slug ?? ''
+            const coverImg = ensureTopicCover(resolveCoverUrl(doc.coverImage, doc.coverImageUrl), slugStr)
+            const plainBody = doc.content || extractPlainText(doc.body) || ''
+            const cleanExcerpt = sanitizeExcerpt(doc.excerpt || plainBody, 160)
 
             return {
               id: doc.id,
               title: doc.title ?? '',
-              slug: doc.slug ?? '',
-              excerpt: doc.excerpt || '',
-              content: doc.content || extractPlainText(doc.body) || '',
+              slug: slugStr,
+              excerpt: cleanExcerpt,
+              content: plainBody,
               publishedAt: doc.publishedAt || new Date().toISOString(),
               stars: starsVal,
               ratingsCount: countVal,
@@ -331,13 +377,15 @@ export async function getSafePostBySlug(slug: string, locale: string = 'uz'): Pr
 
       if (docs && docs[0]) {
         const doc = docs[0]
-        const coverImg = resolveCoverUrl(doc.coverImage, doc.coverImageUrl)
+        const slugStr = doc.slug ?? ''
+        const coverImg = ensureTopicCover(resolveCoverUrl(doc.coverImage, doc.coverImageUrl), slugStr)
+        const plainBody = doc.content || extractPlainText(doc.body) || ''
         return {
           id: doc.id,
           title: doc.title ?? '',
-          slug: doc.slug ?? '',
-          excerpt: doc.excerpt || '',
-          content: doc.content || extractPlainText(doc.body) || '',
+          slug: slugStr,
+          excerpt: sanitizeExcerpt(doc.excerpt || plainBody, 180),
+          content: plainBody,
           publishedAt: doc.publishedAt || new Date().toISOString(),
           stars: (doc.stars as number) || 0,
           ratingsCount: (doc.ratingsCount as number) || 0,
@@ -410,6 +458,135 @@ export async function getSafePeriods(locale: string = 'uz'): Promise<FallbackPer
   }
 
   return fallbackList
+}
+
+export function getDefaultSiteConfig(locale: string = 'uz'): SafeSiteConfig {
+  const isKaa = locale === 'kaa'
+  return {
+    siteName: 'HISINF',
+    tagline: isKaa
+      ? 'Milliy-aymaqlıq shegaralanıw (1924-jıl) hám onıń áhmiyeti portalı'
+      : 'Milliy-hududiy chegaralanish (1924-yil) va uning ahamiyati portali',
+    portalTagline: isKaa ? '1924 Tariyx Portalı' : '1924 Tarix Portali',
+    footerAbout: isKaa
+      ? 'Ózbekstan hám Qaraqalpaqstannıń kóp ásirlik tariyxı, mádeniyatı, kem ushırasatuǵın arxitekturalıq estelikleri hám ullı tulǵaları haqqında isenimli maǵlıwmatlar portalı.'
+      : 'Oʻzbekiston va Qoraqalpogʻistonning koʻp asrlik tarixi, madaniyati, nodir meʼmoriy yodgorliklari va buyuk allomalari haqida ishonchli maʼlumotlar portali.',
+    telegramUrl: 'https://t.me/sifaddinov',
+    telegramHandle: '@sifaddinov',
+    phone: '+998 88 172 54 55',
+    contactEmail: 'info@hisinf.uz',
+    heroKicker: isKaa
+      ? 'I · 1924–1925 Milliy-Aymaqlıq Shegaralanıw'
+      : 'I · 1924–1925 Milliy-Hududiy Chegaralanish',
+    heroTitleA: isKaa ? 'Milliy mámleketshilik' : 'Milliy davlatchilik',
+    heroTitleB: isKaa ? 'poydevorı — 1924' : 'poydevori — 1924',
+    heroSubtitle: isKaa
+      ? 'Ózbekstan SSR hám Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi, birinshi paytaxtlar Samarqand hám Tórtkúl qalaları, tariyxıy tulǵalar hám asıl arxiv kartası.'
+      : 'Oʻzbekiston SSR va Qoraqalpogʻiston Muxtor Viloyatining tashkil topishi, ilk poytaxtlar Samarqand va Toʻrtkoʻl shaharlari, tarixiy shaxslar hamda asl arxiv xaritasi.',
+    todayCardLabel: isKaa ? 'Tariyxıy sáne' : 'Bugun tarixda',
+    todayCardDate: '27 · X · 1924',
+    todayCardText: isKaa
+      ? 'Ózbekstan SSR hám Qaraqalpaqstan avtonomiyasınıń huqıqıy tiykarı qabıllandı'
+      : 'Oʻzbekiston SSR va Qoraqalpogʻiston muxtoriyatining huquqiy asosi tasdiqlandi',
+  }
+}
+
+export async function getSafeSiteConfig(locale: string = 'uz'): Promise<SafeSiteConfig> {
+  const defaults = getDefaultSiteConfig(locale)
+  const targetLocale = locale === 'kaa' ? 'kaa' : 'uz'
+
+  try {
+    const payload = await getSafePayload()
+    if (!payload) return defaults
+
+    const [settingsDoc, homeDoc] = await Promise.all([
+      payload
+        .findGlobal({
+          slug: 'site-settings',
+          locale: targetLocale,
+          fallbackLocale: 'uz',
+          overrideAccess: true,
+        })
+        .catch(() => null),
+      payload
+        .findGlobal({
+          slug: 'home-page',
+          locale: targetLocale,
+          fallbackLocale: 'uz',
+          overrideAccess: true,
+        })
+        .catch(() => null),
+    ])
+
+    const hero = (homeDoc?.hero as Record<string, unknown> | undefined) || {}
+    const about = (homeDoc?.aboutSection as Record<string, unknown> | undefined) || {}
+    const picksSec = (homeDoc?.picksSection as Record<string, unknown> | undefined) || {}
+
+    return {
+      siteName:
+        typeof settingsDoc?.siteName === 'string' && settingsDoc.siteName.trim()
+          ? settingsDoc.siteName.trim()
+          : defaults.siteName,
+      tagline:
+        typeof settingsDoc?.tagline === 'string' && settingsDoc.tagline.trim()
+          ? settingsDoc.tagline.trim()
+          : defaults.tagline,
+      portalTagline:
+        typeof settingsDoc?.editionLabel === 'string' && settingsDoc.editionLabel.trim()
+          ? settingsDoc.editionLabel.trim()
+          : defaults.portalTagline,
+      footerAbout:
+        typeof about?.text === 'string' && about.text.trim()
+          ? about.text.trim()
+          : defaults.footerAbout,
+      telegramUrl:
+        typeof settingsDoc?.telegramUrl === 'string' && settingsDoc.telegramUrl.trim()
+          ? settingsDoc.telegramUrl.trim()
+          : defaults.telegramUrl,
+      telegramHandle:
+        typeof settingsDoc?.telegramHandle === 'string' && settingsDoc.telegramHandle.trim()
+          ? settingsDoc.telegramHandle.trim()
+          : defaults.telegramHandle,
+      phone:
+        typeof picksSec?.kicker === 'string' && /^\+?[\d\s()-]{7,}$/.test(picksSec.kicker.trim())
+          ? picksSec.kicker.trim()
+          : defaults.phone,
+      contactEmail:
+        typeof settingsDoc?.contactEmail === 'string' && settingsDoc.contactEmail.trim()
+          ? settingsDoc.contactEmail.trim()
+          : defaults.contactEmail,
+      heroKicker:
+        typeof hero?.kicker === 'string' && hero.kicker.trim()
+          ? hero.kicker.trim()
+          : defaults.heroKicker,
+      heroTitleA:
+        typeof hero?.titleA === 'string' && hero.titleA.trim()
+          ? hero.titleA.trim()
+          : defaults.heroTitleA,
+      heroTitleB:
+        typeof hero?.titleB === 'string' && hero.titleB.trim()
+          ? hero.titleB.trim()
+          : defaults.heroTitleB,
+      heroSubtitle:
+        typeof hero?.subtitle === 'string' && hero.subtitle.trim()
+          ? hero.subtitle.trim()
+          : defaults.heroSubtitle,
+      todayCardLabel:
+        typeof hero?.cta1Label === 'string' && hero.cta1Label.trim()
+          ? hero.cta1Label.trim()
+          : defaults.todayCardLabel,
+      todayCardDate:
+        typeof hero?.cta2Label === 'string' && hero.cta2Label.trim()
+          ? hero.cta2Label.trim()
+          : defaults.todayCardDate,
+      todayCardText:
+        typeof hero?.imageLabel === 'string' && hero.imageLabel.trim()
+          ? hero.imageLabel.trim()
+          : defaults.todayCardText,
+    }
+  } catch {
+    return defaults
+  }
 }
 
 export { FALLBACK_POSTS_UZ as SAFE_POSTS_UZ, FALLBACK_PERIODS_UZ as SAFE_PERIODS_UZ }

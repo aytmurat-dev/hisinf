@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { Search, X, ArrowRight, BookOpen } from 'lucide-react'
@@ -16,6 +17,7 @@ interface SearchResult {
 export function HeaderSearch() {
   const t = useTranslations('search')
   const locale = useLocale()
+  const isKaa = locale === 'kaa'
   const router = useRouter()
 
   const [isOpen, setIsOpen] = useState(false)
@@ -24,29 +26,24 @@ export function HeaderSearch() {
   const [loading, setLoading] = useState(false)
   const [selectedPost, setSelectedPost] = useState<SearchResult | null>(null)
 
-  const containerRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Focus when opened
   useEffect(() => {
-    if (isOpen) {
-      inputRef.current?.focus()
-    }
-  }, [isOpen])
-
-  // Close on outside click
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+    if (!isOpen) return
+    const timer = setTimeout(() => inputRef.current?.focus(), 40)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
         setIsOpen(false)
         setSelectedPost(null)
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen])
 
-  // Live search debounced
   useEffect(() => {
     if (!query.trim() || query.length < 2) {
       setResults([])
@@ -65,7 +62,7 @@ export function HeaderSearch() {
       } finally {
         setLoading(false)
       }
-    }, 250)
+    }, 240)
 
     return () => clearTimeout(timer)
   }, [query, locale])
@@ -75,7 +72,10 @@ export function HeaderSearch() {
     const parts = text.split(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
     return parts.map((part, i) =>
       part.toLowerCase() === term.toLowerCase() ? (
-        <mark key={i} className="bg-[var(--gold)]/30 text-[var(--foreground)] font-semibold rounded-xs px-0.5">
+        <mark
+          key={i}
+          className="bg-gold/30 text-fg font-semibold rounded-xs px-0.5"
+        >
           {part}
         </mark>
       ) : (
@@ -92,130 +92,158 @@ export function HeaderSearch() {
   }
 
   return (
-    <div ref={containerRef} className="relative flex items-center">
-      {/* Search Input Bar */}
-      <div
-        className={`flex items-center transition-all duration-300 overflow-hidden ${
-          isOpen
-            ? 'w-48 sm:w-64 md:w-80 bg-[var(--card)] border border-[var(--gold)] shadow-md rounded-full px-3 py-1.5'
-            : 'w-8 h-8 rounded-full border border-transparent'
-        }`}
+    <>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="w-8 h-8 rounded-full border border-border bg-card hover:border-line flex items-center justify-center text-fg hover:text-primary transition-colors cursor-pointer shrink-0"
+        title={t('title')}
+        aria-label={t('title')}
       >
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-[var(--foreground)] hover:text-[var(--gold)] transition-colors p-1 cursor-pointer shrink-0"
-          title={t('title')}
-          aria-label="Qidiruv"
-        >
-          <Search className="w-4 h-4 text-[var(--gold)]" />
-        </button>
+        <Search className="w-4 h-4 text-primary" aria-hidden="true" />
+      </button>
 
-        {isOpen && (
-          <>
-            <input
-              ref={inputRef}
-              type="text"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setSelectedPost(null)
-              }}
-              placeholder={t('placeholder')}
-              className="w-full bg-transparent border-none outline-none text-xs px-2 text-[var(--foreground)] placeholder-[var(--muted-foreground)]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('')
-                  setResults([])
-                  setSelectedPost(null)
-                }}
-                className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] p-0.5 shrink-0"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* Dropdown Results Box */}
-      {isOpen && (query.length >= 2 || selectedPost) && (
-        <div className="absolute right-0 top-11 w-80 sm:w-96 md:w-[420px] bg-[var(--card)] border border-[var(--border)] rounded-xl shadow-2xl p-3 z-50 animate-fade-in max-h-[480px] overflow-y-auto">
-          {loading && (
-            <div className="py-6 text-center text-xs text-[var(--muted-foreground)]">
-              {t('searching')}
-            </div>
-          )}
-
-          {!loading && results.length === 0 && (
-            <div className="py-6 text-center text-xs text-[var(--muted-foreground)]">
-              {t('noResults')}
-            </div>
-          )}
-
-          {!loading && results.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-[11px] font-medium text-[var(--muted-foreground)] px-2 pb-1 border-b border-[var(--border)]">
-                {results.length} {t('resultsFound')}
+      {isOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('title')}
+            className="fixed inset-0 z-[100] bg-black/65 backdrop-blur-xs flex items-start justify-center p-4 pt-16 sm:pt-24 overflow-y-auto animate-fade-in"
+            onClick={() => {
+              setIsOpen(false)
+              setSelectedPost(null)
+            }}
+          >
+            <div
+              className="w-full max-w-2xl bg-card border border-line shadow-offset overflow-hidden animate-scale-up"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Search Bar Header */}
+              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line bg-surface-2/60">
+                <Search className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value)
+                    setSelectedPost(null)
+                  }}
+                  placeholder={t('placeholder')}
+                  className="w-full bg-transparent border-none outline-none text-sm font-serif text-fg placeholder:text-muted"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('')
+                      setResults([])
+                      setSelectedPost(null)
+                      inputRef.current?.focus()
+                    }}
+                    className="p-1 text-muted hover:text-fg cursor-pointer shrink-0"
+                    aria-label={isKaa ? 'Tazalaw' : 'Tozalash'}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false)
+                    setSelectedPost(null)
+                  }}
+                  className="px-2.5 py-1 border border-border hover:border-line bg-card text-[11px] font-mono text-muted hover:text-fg cursor-pointer shrink-0"
+                >
+                  ESC
+                </button>
               </div>
 
-              {results.map((post) => {
-                const isSelected = selectedPost?.id === post.id
-
-                return (
-                  <div
-                    key={post.id}
-                    onMouseEnter={() => router.prefetch(`/maqolalar/${post.slug}`)}
-                    onClick={() => setSelectedPost(post)}
-                    className={`p-2.5 rounded-lg border transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-[var(--gold)] bg-[var(--gold)]/10 shadow-xs'
-                        : 'border-transparent hover:border-[var(--border)] hover:bg-[var(--secondary)]/40'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <BookOpen className="w-4 h-4 text-[var(--gold)] shrink-0 mt-0.5" />
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-sm font-semibold text-[var(--foreground)] font-serif line-clamp-1">
-                          {post.title}
-                        </h4>
-
-                        {/* Topilgan qator/matn */}
-                        <div className="mt-1 text-xs text-[var(--muted-foreground)] line-clamp-2 bg-[var(--secondary)]/40 p-1.5 rounded-md border border-[var(--border)]/50">
-                          <span className="font-medium text-[var(--gold)] block text-[10px] mb-0.5">
-                            {t('matchingContext')}
-                          </span>
-                          <span>{highlightMatch(post.snippet, query)}</span>
-                        </div>
-                      </div>
+              {/* Search Results */}
+              <div className="max-h-[60vh] overflow-y-auto p-3 sm:p-4 space-y-2.5">
+                {!query.trim() || query.length < 2 ? (
+                  <p className="py-6 text-center text-xs font-mono text-muted">
+                    {isKaa
+                      ? 'Izlew ushın keminde 2 hárip kirgiziń...'
+                      : 'Qidirish uchun kamida 2 ta harf kiriting...'}
+                  </p>
+                ) : loading ? (
+                  <div className="py-8 text-center text-xs font-mono text-muted">
+                    {t('searching')}
+                  </div>
+                ) : results.length === 0 ? (
+                  <div className="py-8 text-center text-xs font-mono text-muted">
+                    {t('noResults')}
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    <div className="text-[11px] font-mono text-muted px-1 pb-1.5 border-b border-border">
+                      {results.length} {t('resultsFound')}
                     </div>
 
-                    {/* Tanlanganda postni to'liq ochish tugmasi chiqadi */}
-                    {isSelected && (
-                      <div className="mt-3 pt-2 border-t border-[var(--border)] flex justify-end">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            handleOpenPost(post.slug)
-                          }}
-                          className="flex items-center gap-2 px-3 py-1.5 bg-[var(--gold)] text-black font-semibold text-xs rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-sm cursor-pointer"
+                    {results.map((post) => {
+                      const isSelected = selectedPost?.id === post.id
+
+                      return (
+                        <div
+                          key={post.id}
+                          onMouseEnter={() => router.prefetch(`/maqolalar/${post.slug}`)}
+                          onClick={() => setSelectedPost(post)}
+                          className={`p-3.5 border transition-all cursor-pointer ${
+                            isSelected
+                              ? 'border-line bg-surface-2 shadow-xs'
+                              : 'border-border hover:border-line bg-bg/40 hover:bg-surface-2/50'
+                          }`}
                         >
-                          <span>{t('openFullPost')}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
+                          <div className="flex items-start gap-2.5">
+                            <BookOpen
+                              className="w-4 h-4 text-primary shrink-0 mt-1"
+                              aria-hidden="true"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <h4 className="text-base font-semibold text-fg font-serif leading-snug line-clamp-1">
+                                {post.title}
+                              </h4>
+
+                              {/* Clean non-clipped Matching Context Snippet */}
+                              <div className="mt-2 bg-surface-2/80 p-2.5 border border-border/70">
+                                <span className="font-mono font-semibold text-gold block text-[10px] uppercase tracking-wider mb-1">
+                                  {t('matchingContext')}
+                                </span>
+                                <p className="text-xs font-serif text-fg/85 line-clamp-2 leading-relaxed pb-0.5">
+                                  {highlightMatch(post.snippet, query)}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          {isSelected && (
+                            <div className="mt-3 pt-2.5 border-t border-border flex justify-end">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handleOpenPost(post.slug)
+                                }}
+                                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-primary-fg border border-line font-mono font-semibold text-xs hover:bg-teal transition-colors cursor-pointer"
+                              >
+                                <span>{t('openFullPost')}</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
-                )
-              })}
+                )}
+              </div>
             </div>
-          )}
-        </div>
-      )}
-    </div>
+          </div>,
+          document.body,
+        )}
+    </>
   )
 }

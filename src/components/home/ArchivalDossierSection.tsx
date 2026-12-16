@@ -208,10 +208,10 @@ const SCRIPT_EVOLUTION = [
     noteKaa:
       'Jadid aǵartıwshıları dawıslı seslerdi jetilistirgen «Jańa imla» negizinde dáslepki sabaqlıq hám gazetalar shıǵarıldı.',
     samples: [
-      { word: 'Oʻzbekiston', glyph: 'اوزبیکستان' },
-      { word: 'Samarqand', glyph: 'سمرقند' },
-      { word: 'Qoraqalpogʻiston', glyph: 'قاراقالپاغستان' },
-      { word: 'Toʻrtkoʻl', glyph: 'تورتکول' },
+      { word: 'Oʻzbekiston', wordKaa: 'Ózbekstan', glyph: 'اوزبیکستان' },
+      { word: 'Samarqand', wordKaa: 'Samarqand', glyph: 'سمرقند' },
+      { word: 'Qoraqalpogʻiston', wordKaa: 'Qaraqalpaqstan', glyph: 'قاراقالپاغستان' },
+      { word: 'Toʻrtkoʻl', wordKaa: 'Tórtkúl', glyph: 'تورتکول' },
     ],
     press: ['«Taraqqiy»', '«Hurriyat»', '«Qizil Oʻzbekiston» (1924)', '«Erkin Qaraqalpaq» (1924)'],
   },
@@ -225,10 +225,10 @@ const SCRIPT_EVOLUTION = [
     noteKaa:
       '1929-jılı latın jazıwına ótiw tastıyıqlandı; 1930-jıllardaǵı baspa sóz hám mektep sabaqlıqları usı imlada basıldı.',
     samples: [
-      { word: 'Oʻzbekiston', glyph: 'Ozʙekiston' },
-      { word: 'Samarqand', glyph: 'Samarqand' },
-      { word: 'Qoraqalpogʻiston', glyph: 'Qaraqalpaqstan' },
-      { word: 'Toʻrtkoʻl', glyph: 'Tortkol' },
+      { word: 'Oʻzbekiston', wordKaa: 'Ózbekstan', glyph: 'Ozʙekiston' },
+      { word: 'Samarqand', wordKaa: 'Samarqand', glyph: 'Samarqand' },
+      { word: 'Qoraqalpogʻiston', wordKaa: 'Qaraqalpaqstan', glyph: 'Qaraqalpaqstan' },
+      { word: 'Toʻrtkoʻl', wordKaa: 'Tórtkúl', glyph: 'Tortkol' },
     ],
     press: ['«Maorif va Oʻqituvchi»', '«Alanga»', '«Qızıl Qaraqalpaqstan»', '«Yer yuzi»'],
   },
@@ -242,10 +242,10 @@ const SCRIPT_EVOLUTION = [
     noteKaa:
       '1940-jıl may ayında rásmiy túrde kirill grafikası engizildi. XX ásirdiń ekinshi yarımındaǵı ilimiy miynetler usı jazıwda saqlanǵan.',
     samples: [
-      { word: 'Oʻzbekiston', glyph: 'Ўзбекистон' },
-      { word: 'Samarqand', glyph: 'Самарқанд' },
-      { word: 'Qoraqalpogʻiston', glyph: 'Қорақалпоғистон' },
-      { word: 'Toʻrtkoʻl', glyph: 'Тўрткўл' },
+      { word: 'Oʻzbekiston', wordKaa: 'Ózbekstan', glyph: 'Ўзбекистон' },
+      { word: 'Samarqand', wordKaa: 'Samarqand', glyph: 'Самарқанд' },
+      { word: 'Qoraqalpogʻiston', wordKaa: 'Qaraqalpaqstan', glyph: 'Қорақалпоғистон' },
+      { word: 'Toʻrtkoʻl', wordKaa: 'Tórtkúl', glyph: 'Тўрткўл' },
     ],
     press: ['«Sovet Oʻzbekistoni»', '«Fan va Turmush»', '«Sovet Qaraqalpaqstanı»', '«Sharq Yulduzi»'],
   },
@@ -342,7 +342,7 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
                 </h3>
               </div>
               <span className="px-2.5 py-1 gold-badge text-[10.5px] font-mono font-semibold">
-                1926 Roʻyxat
+                {isKaa ? '1926-jıl esabı' : '1926 Roʻyxat'}
               </span>
             </div>
 
@@ -390,9 +390,9 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
             </div>
           </div>
 
-          {/* Right: Selected Unit Archival Passport Dossier */}
-          <div className="lg:col-span-5 p-6 bg-card border border-line shadow-offset-sm archival-corners flex flex-col justify-between space-y-5">
-            <div className="space-y-4">
+          {/* Right: Selected Unit Archival Passport Dossier (compact, aligned height) */}
+          <div className="lg:col-span-5 p-5 sm:p-6 bg-card border border-line shadow-offset-sm archival-corners flex flex-col justify-between space-y-4 self-start lg:self-stretch">
+            <div className="space-y-3.5">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-primary font-bold">
                   {isKaa ? 'MILLIY PASPORT' : 'MILLIY PASPORT'}
@@ -568,7 +568,7 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
                     {s.glyph}
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-muted block">
-                    {s.word}
+                    {isKaa ? s.wordKaa : s.word}
                   </span>
                 </div>
               ))}

@@ -31,10 +31,12 @@ import {
   MessageSquare,
   Send,
   Clock,
+  Settings,
 } from 'lucide-react'
 import { resolveCoverUrl } from '@/lib/resolve-cover-image'
 import { SmartImage } from '@/components/SmartImage'
 import { extractPlainText } from '@/lib/lexical-text'
+import type { SafeSiteConfig } from '@/lib/site-config-types'
 
 interface AdminUser {
   id: number
@@ -111,7 +113,18 @@ export default function CustomAdminPage() {
   const [loggingIn, setLoggingIn] = useState(false)
 
   // Active section tab
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'posts' | 'admins' | 'readers' | 'periods' | 'inquiries'>('dashboard')
+  const [activeTab, setActiveTab] = useState<
+    'dashboard' | 'posts' | 'admins' | 'readers' | 'periods' | 'inquiries' | 'settings'
+  >('dashboard')
+
+  // Site settings state (uz & kaa)
+  const [settingsLocale, setSettingsLocale] = useState<'uz' | 'kaa'>('uz')
+  const [siteSettingsMap, setSiteSettingsMap] = useState<{
+    uz: SafeSiteConfig | null
+    kaa: SafeSiteConfig | null
+  }>({ uz: null, kaa: null })
+  const [settingsLoading, setSettingsLoading] = useState(false)
+  const [savingSettings, setSavingSettings] = useState(false)
 
   // Stats
   const [stats, setStats] = useState({
@@ -313,6 +326,22 @@ export default function CustomAdminPage() {
     }
   }, [])
 
+  // 8. Fetch editable site settings
+  const fetchSiteSettings = useCallback(async () => {
+    try {
+      setSettingsLoading(true)
+      const res = await fetch('/api/admin/site-settings')
+      if (res.ok) {
+        const data = await res.json()
+        setSiteSettingsMap({ uz: data.uz || null, kaa: data.kaa || null })
+      }
+    } catch {
+      // ignore
+    } finally {
+      setSettingsLoading(false)
+    }
+  }, [])
+
   useEffect(() => {
     checkAuth()
   }, [checkAuth])
@@ -325,8 +354,18 @@ export default function CustomAdminPage() {
       fetchReaders()
       fetchPeriods()
       fetchInquiries()
+      fetchSiteSettings()
     }
-  }, [currentUser, fetchStats, fetchPosts, fetchStaff, fetchReaders, fetchPeriods, fetchInquiries])
+  }, [
+    currentUser,
+    fetchStats,
+    fetchPosts,
+    fetchStaff,
+    fetchReaders,
+    fetchPeriods,
+    fetchInquiries,
+    fetchSiteSettings,
+  ])
 
   // Search debounces
   useEffect(() => {
@@ -366,6 +405,7 @@ export default function CustomAdminPage() {
         fetchReaders()
         fetchPeriods()
         fetchInquiries()
+        fetchSiteSettings()
       } else {
         setLoginError(data.error || 'Kirishda xatolik yuz berdi')
       }
@@ -993,8 +1033,15 @@ export default function CustomAdminPage() {
       <div className="min-h-screen bg-bg text-fg flex items-center justify-center p-4 font-sans">
         <div className="w-full max-w-md bg-card border border-border rounded-2xl shadow-offset-sm p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-primary text-primary-fg flex items-center justify-center mx-auto shadow-md">
-              <Shield className="w-7 h-7" />
+            <div className="w-14 h-14 rounded-full overflow-hidden border border-line/40 flex items-center justify-center mx-auto shadow-md">
+              <Image
+                src="/images/hisinf-icon.png"
+                alt="HISINF"
+                width={56}
+                height={56}
+                unoptimized
+                className="w-full h-full object-cover"
+              />
             </div>
             <h1 className="text-2xl font-bold font-serif text-fg">HISINF.UZ</h1>
             <p className="text-xs uppercase tracking-widest text-muted font-mono">Boshqaruv Paneli</p>
@@ -1100,8 +1147,15 @@ export default function CustomAdminPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-primary text-primary-fg flex items-center justify-center shadow-md">
-              <Shield className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-full overflow-hidden border border-line/40 flex items-center justify-center shadow-md shrink-0">
+              <Image
+                src="/images/hisinf-icon.png"
+                alt="HISINF"
+                width={44}
+                height={44}
+                unoptimized
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <div className="text-lg font-bold font-serif leading-none tracking-tight text-fg">
@@ -1185,6 +1239,17 @@ export default function CustomAdminPage() {
             >
               <Users className="w-3.5 h-3.5" />
               <span>Foydalanuvchilar</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('settings')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'settings'
+                  ? 'bg-card text-primary font-bold shadow-xs border border-border'
+                  : 'text-muted hover:text-fg'
+              }`}
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>Sayt sozlamalari</span>
             </button>
           </nav>
 
@@ -1288,6 +1353,12 @@ export default function CustomAdminPage() {
             className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${activeTab === 'readers' ? 'bg-card text-primary font-bold' : 'text-muted'}`}
           >
             Foydalanuvchilar
+          </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${activeTab === 'settings' ? 'bg-card text-primary font-bold' : 'text-muted'}`}
+          >
+            Sayt sozlamalari
           </button>
         </div>
       </header>
@@ -2398,6 +2469,207 @@ export default function CustomAdminPage() {
                   )
                 })}
               </div>
+            )}
+          </div>
+        )}
+
+        {/* SECTION: SAYT MA'LUMOTLARI VA BOSH SAHIFA SOZLAMALARI */}
+        {activeTab === 'settings' && (
+          <div className="bg-card border border-border rounded-2xl p-6 sm:p-7 shadow-offset-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-border">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                  <Settings className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold font-serif text-fg">
+                    Web-sayt maʼlumotlarini boshqarish
+                  </h3>
+                  <p className="text-xs text-muted">
+                    Sarlavhalar, Bosh sahifa matnlari va aloqa maʼlumotlarini tahrirlang
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex bg-surface-2 rounded-full p-1 border border-border text-xs font-mono">
+                <button
+                  type="button"
+                  onClick={() => setSettingsLocale('uz')}
+                  className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                    settingsLocale === 'uz'
+                      ? 'bg-primary text-primary-fg font-bold'
+                      : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  Oʻzbekcha (UZ)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSettingsLocale('kaa')}
+                  className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                    settingsLocale === 'kaa'
+                      ? 'bg-primary text-primary-fg font-bold'
+                      : 'text-muted hover:text-fg'
+                  }`}
+                >
+                  Qaraqalpaqsha (KAA)
+                </button>
+              </div>
+            </div>
+
+            {settingsLoading || !siteSettingsMap[settingsLocale] ? (
+              <div className="py-10 text-center text-xs font-mono text-muted">
+                Sozlamalar yuklanmoqda...
+              </div>
+            ) : (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault()
+                  const currentCfg = siteSettingsMap[settingsLocale]
+                  if (!currentCfg) return
+                  setSavingSettings(true)
+                  try {
+                    const res = await fetch('/api/admin/site-settings', {
+                      method: 'PUT',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ locale: settingsLocale, data: currentCfg }),
+                    })
+                    const json = await res.json()
+                    if (res.ok) {
+                      setSiteSettingsMap((prev) => ({
+                        ...prev,
+                        [settingsLocale]: json.config || currentCfg,
+                      }))
+                      showToast('Sayt maʼlumotlari muvaffaqiyatli yangilandi!')
+                    } else {
+                      showToast(json.error || 'Saqlashda xatolik yuz berdi', 'error')
+                    }
+                  } catch {
+                    showToast('Server bilan aloqa xatosi', 'error')
+                  } finally {
+                    setSavingSettings(false)
+                  }
+                }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              >
+                {(
+                  [
+                    { key: 'siteName', label: 'Portal nomi' },
+                    { key: 'portalTagline', label: 'Sarlavha yorligʻi (Tagline)' },
+                    { key: 'heroKicker', label: 'Hero ustki yozuvi (Kicker)' },
+                    { key: 'heroTitleA', label: 'Hero bosh sarlavha (1-qism)' },
+                    { key: 'heroTitleB', label: 'Hero urgʻu sarlavha (2-qism)' },
+                    { key: 'todayCardLabel', label: 'Tarixiy sana kartasi sarlavhasi' },
+                    { key: 'todayCardDate', label: 'Tarixiy sana (masalan: 27 · X · 1924)' },
+                    { key: 'telegramHandle', label: 'Telegram username (@sifaddinov)' },
+                    { key: 'telegramUrl', label: 'Telegram havolasi' },
+                    { key: 'phone', label: 'Aloqa telefoni' },
+                    { key: 'contactEmail', label: 'Aloqa emaili' },
+                  ] as const
+                ).map((field) => (
+                  <div key={field.key} className="space-y-1">
+                    <label className="text-xs font-semibold text-muted block">{field.label}</label>
+                    <input
+                      type="text"
+                      value={siteSettingsMap[settingsLocale]?.[field.key] || ''}
+                      onChange={(e) =>
+                        setSiteSettingsMap((prev) => {
+                          const base = prev[settingsLocale]
+                          if (!base) return prev
+                          return {
+                            ...prev,
+                            [settingsLocale]: { ...base, [field.key]: e.target.value },
+                          }
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-primary rounded-xl text-xs text-fg outline-none"
+                    />
+                  </div>
+                ))}
+
+                <div className="md:col-span-2 space-y-1">
+                  <label className="text-xs font-semibold text-muted block">
+                    Hero tavsif matni
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={siteSettingsMap[settingsLocale]?.heroSubtitle || ''}
+                    onChange={(e) =>
+                      setSiteSettingsMap((prev) => {
+                        const base = prev[settingsLocale]
+                        if (!base) return prev
+                        return {
+                          ...prev,
+                          [settingsLocale]: { ...base, heroSubtitle: e.target.value },
+                        }
+                      })
+                    }
+                    className="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-primary rounded-xl text-xs text-fg outline-none"
+                  />
+                </div>
+
+                <div className="md:col-span-2 space-y-1">
+                  <label className="text-xs font-semibold text-muted block">
+                    Tarixiy sana kartasi izohi
+                  </label>
+                  <input
+                    type="text"
+                    value={siteSettingsMap[settingsLocale]?.todayCardText || ''}
+                    onChange={(e) =>
+                      setSiteSettingsMap((prev) => {
+                        const base = prev[settingsLocale]
+                        if (!base) return prev
+                        return {
+                          ...prev,
+                          [settingsLocale]: { ...base, todayCardText: e.target.value },
+                        }
+                      })
+                    }
+                    className="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-primary rounded-xl text-xs text-fg outline-none"
+                  />
+                </div>
+
+                <div className="md:col-span-2 space-y-1">
+                  <label className="text-xs font-semibold text-muted block">
+                    Footer portal haqida matn
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={siteSettingsMap[settingsLocale]?.footerAbout || ''}
+                    onChange={(e) =>
+                      setSiteSettingsMap((prev) => {
+                        const base = prev[settingsLocale]
+                        if (!base) return prev
+                        return {
+                          ...prev,
+                          [settingsLocale]: { ...base, footerAbout: e.target.value },
+                        }
+                      })
+                    }
+                    className="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-primary rounded-xl text-xs text-fg outline-none"
+                  />
+                </div>
+
+                <div className="md:col-span-2 flex justify-end pt-2">
+                  <button
+                    type="submit"
+                    disabled={savingSettings}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary text-primary-fg font-semibold text-xs rounded-xl shadow-btn hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    {savingSettings ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Saqlanmoqda...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Check className="w-4 h-4" />
+                        <span>Saqlash va Saytda Yangilash</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
             )}
           </div>
         )}

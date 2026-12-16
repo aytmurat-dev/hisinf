@@ -73,7 +73,7 @@ export async function seedDelimitationData() {
       titleKaa: 'Orta Aziyada milliy-aymaqlıq shegaralanıw (1924-jıl): Tariyxıy sebepler hám negizler',
       slug: 'orta-osiyoda-milliy-hududiy-chegaralanish-sabablari',
       periodSlug: 'tarixiy-sharoit-1917-1923',
-      coverImageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/delimitation-1924-original.png',
       excerptUz: '1924-yilgacha boʻlgan Turkiston, Buxoro va Xorazm respublikalarining maʼmuriy tuzilishi, milliy tarkibi hamda chegaralanish zaruriyatining vujudga kelishi.',
       excerptKaa: '1924-jılǵa shekemgi Túrkstan, Buxara hám Xorezm respublikalarınıń dúzilisi, milliy quramı hám shegaralanıw zárúrliginiń payda bolıwı.',
       contentUz: `1924-yildagi milliy-hududiy chegaralanish — Oʻrta Osiyo xalqlari tarixidagi eng muhim va bahsli burilish nuqtalaridan biridir. Ushbu jarayongacha mintaqada uchta yirik davlat tuzilmasi mavjud edi: Turkiston Avtonom Sovet Sotsialistik Respublikasi (ASSR), Buxoro Xalq Sovet Respublikasi (BXSR) va Xorazm Xalq Sovet Respublikasi (XXSR).
@@ -96,7 +96,7 @@ Bul mámleketlerdiń shegaraları milliy tiykarda emes, bálki áyyemgi xanlıql
       titleKaa: 'Ózbekstan SSRnıń dúziliwi (1924-jıl 27-oktyabr) hám milliy mámleketshilik',
       slug: 'ozbekiston-ssr-tashkil-topishi-1924',
       periodSlug: 'chegaralanish-jarayoni-1924',
-      coverImageUrl: 'https://images.unsplash.com/photo-1599818815525-4c07c6f017ad?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-khiva-bukhara.jpg',
       excerptUz: '1924-yil 27-oktyabrdagi tarixiy qaror, Oʻzbekiston SSR chegaralarining belgilanishi, poytaxt Samarqand hamda Fayzulla Xoʻjayev rahbarligi.',
       excerptKaa: '1924-jıl 27-oktyabrdegi tariyxıy sheshim, Ózbekstan SSR shegaralarınıń belgilenisi, birinshi paytaxt Samarqand hám Fayzulla Xojayev basshılıǵı.',
       contentUz: `1924-yil 27-oktyabr kuni Butunittifoq Markaziy Ijroiya Qoʻmitasi (SSSR MIQ) "Oʻrta Osiyo sovet respublikalarida milliy-davlat chegaralanishi toʻgʻrisida"gi tarixiy qarorni qabul qildi. Ushbu qaror bilan Oʻzbekiston Sovet Sotsialistik Respublikasi (OʻzSSR) rasman tashkil etildi.
@@ -119,7 +119,7 @@ Bul tariyxıy waqıya Orta Aziya xalıqlarınıń házirgi zaman shegaralarını
       titleKaa: 'Qaraqalpaqstan Avtonomiyalı Wálayatınıń dúziliwi (1924–1925) hám onıń tariyxıy jolı',
       slug: 'qoraqalpogiston-muxtor-viloyatining-tashkil-topishi',
       periodSlug: 'chegaralanish-jarayoni-1924',
-      coverImageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-turtkol-karakalpak.jpg',
       excerptUz: 'Qoraqalpoq xalqining yagona muxtor tuzilmada birlashishi, Toʻrtkoʻl poytaxti, Allayar Doʻstnazarovning faoliyati va 1936-yilda Oʻzbekiston tarkibiga oʻtish.',
       excerptKaa: 'Qaraqalpaq xalqınıń bir pútin avtonomiyalı dúziliske birlesiwi, Tórtkúl paytaxtı, Allayar Dosnazarovtıń miynetleri hám 1936-jılda Ózbekstan quramına ótiw.',
       contentUz: `1924-yilgi milliy-hududiy chegaralanish qoraqalpoq xalqi taqdirida ham tub burilish yasadi. Bungacha qoraqalpoq aholisi ikki xil maʼmuriy hududga: Turkiston ASSRning Amudaryo boʻlimi (Toʻrtkoʻl, Shabboz, Chimboy) va Xorazm XSRning Xoʻjayli, Qoʻngʻirot, Taxtakoʻpir tumanlariga boʻlinib qolgan edi.
@@ -142,7 +142,7 @@ Bul birlesiw eki tuwısqan xalıqtıń ekonomika, awıl xojalıǵı hám mádeni
       titleKaa: '1924-jılǵı shegaralanıwdıń sotsial-ekonomikalıq hám mádeniy áhmiyeti',
       slug: 'chegaralanishning-iqtisodiy-va-madaniy-ahamiyati',
       periodSlug: 'davlatchilik-1925-1936',
-      coverImageUrl: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-delimitation-congress.jpg',
       excerptUz: 'Yagona milliy iqtisodiy maydon, paxtachilik va irrigatsiya tarmoqlarining shakllanishi, milliy matbuot, teatr va taʼlim sohasidagi yuksalish.',
       excerptKaa: 'Birden-bir milliy ekonomikalıq aymaq, paxtashılıq hám irrigaciya sistemalarınıń qáliplesiwi, milliy baspasóz hám bilimlendiriwdiń rawajlanıwı.',
       contentUz: `Milliy-hududiy chegaralanish faqatgina siyosiy-xarita oʻzgarishi emas, balki keng koʻlamli ijtimoiy-iqtisodiy va madaniy oʻzgarishlarni boshlab berdi. Ungacha har bir xonlik va viloyatda oʻziga xos soliq, pul birligi, savdo toʻsiqlari va qonunchilik hukm surgan edi.
@@ -169,7 +169,7 @@ Bul basqısh xalqımızdıń XX ásirdegi jańalanıwı hám milliy mádeniyatı
       titleKaa: 'Milliy-aymaqlıq shegaralanıwdaǵı quramalılıqlar, qarama-qarsılıqlar hám tariyxıy baha',
       slug: 'chegaralanishdagi-ziddiyatlar-va-tarixiy-baho',
       periodSlug: 'tarixiy-saboqlar-va-ahamiyat',
-      coverImageUrl: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-jadid-printing.jpg',
       excerptUz: 'Chegaralarni belgilashdagi ziddiyatli masalalar, aralash aholi punktlari taqdiri hamda 1924-yil voqealariga zamonaviy mustaqillik nuqtai nazaridan xolis ilmiy baho.',
       excerptKaa: 'Shegaralardı belgilewdegi quramalı máseleler, aralas xalıq jasaytuǵın orınlar hám 1924-jılǵı waqıyalarǵa búgingi kún kózqarasınan baha beriw.',
       contentUz: `1924-yilgi milliy-hududiy chegaralanish jarayoni nihoyatda murakkab, ziddiyatli va ogʻir bahslar ostida kechganini taʼkidlash joizdir. Mintaqadagi koʻp asrlik tarixiy, iqtisodiy va madaniy uygʻunlik bir necha oy ichida chizilgan sunʼiy maʼmuriy chiziqlar bilan ajratib tashlangan edi.

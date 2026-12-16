@@ -72,7 +72,7 @@ async function seedData() {
       titleKaa: 'Ámir Temur mámleketi hám Sohibqıran dóretiwshiligi',
       slug: 'amir-temur-saltanati',
       periodSlug: 'orta-asrlar',
-      coverImageUrl: 'https://images.unsplash.com/photo-1599818815525-4c07c6f017ad?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-khiva-bukhara.jpg',
       excerptUz: 'Amir Temur davlat boshqaruvi, "Temur tuzuklari" qonuniyatlari hamda Samarqand va Shahrisabzdagi meʼmoriy moʻjizalar haqida.',
       excerptKaa: 'Ámir Temur mámleket basqarıwı, "Temur duzimleri" nızamları hám Samarqand hám Shaxrisabzdagı arxitekturalıq ájayıbatlar haqqında.',
       contentUz: `Amir Temur (1336–1405) — oʻrta asrlarning buyuk sarkardasi, davlat arbobi va ilm-fan homiysi. U Taragʻay bahodir xonadonida tavallud topgan boʻlib, tarqoq yurtlarni yagona qudratli markazlashgan davlatga birlashtirdi.
@@ -91,7 +91,7 @@ Temur dáwirinde Samarqand dúnyanıń eń kórkem paytaxtlarınıń birine ayla
       titleKaa: 'Qaraqalpaqstannıń áyyemgi qalaları: Topıraqala hám Ayazqala sırları',
       slug: 'qoraqalpogiston-qadimgi-qalalari',
       periodSlug: 'qadimgi-davr',
-      coverImageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/delimitation-1924-original.png',
       excerptUz: 'Qoraqalpogʻiston hududidagi "Ellikqalʼa" moʻjizalari, Tuproqqalʼa saroyi devoriy suratlari va Qadimgi Xorazm tamadduni.',
       excerptKaa: 'Qaraqalpaqstan aymaǵındaǵı "Ellikqala" ájayıbatları, Topıraqala sarayı diywal súwretleri hám Áyyemgi Xorezm mádeniyatı.',
       contentUz: `Qoraqalpogʻiston zamini jahon sivilizatsiyasining eng koʻhna oʻchoqlaridan biri hisoblanadi. Bu yerda joylashgan oʻnlab qadimiy qalʼalar majmuasi tarixchilar tomonidan "Ochiq osmon ostidagi muzey" deb eʼtirof etilgan.
@@ -110,7 +110,7 @@ Ayazqala bolsa Qızılqum shóliniń qaptalında, bálent tábiyiy tóbede qurı
       titleKaa: 'Ál-Xorezmiy hám algoritm iliminiń dúnyaǵa keliwi',
       slug: 'al-xorazmiy-algoritm',
       periodSlug: 'orta-asrlar',
-      coverImageUrl: 'https://images.unsplash.com/photo-1532012164546-f432f2e3dd78?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-delimitation-congress.jpg',
       excerptUz: 'Muhammad ibn Muso al-Xorazmiy — zamonaviy dasturlash va hisoblash texnologiyalari poydevorini qoʻygan daho olim.',
       excerptKaa: 'Muxammed ibn Musa ál-Xorezmiy — zamanagóy programmalastırıw hám esaplaw texnologiyalarınıń tiykarın salǵan dánıshpan alım.',
       contentUz: `Muhammad ibn Muso al-Xorazmiy (783–850) Xorazm zaminida tugʻilib, butun insoniyat ilm-fan taraqqiyotiga beqiyos hissa qoʻshgan buyuk qomusiy olimdir. U Bagʻdoddagi mashhur "Bayt ul-hikma" (Donishmandlar uyi) ilmiy akademiyasiga rahbarlik qilgan.
@@ -129,7 +129,7 @@ Búgingi kúnde barlıq informaciyalıq texnologiyalar, kompyuter baǵdarlamalar
       titleKaa: 'Berdax — qaraqalpaq ádebiyatı hám tariyxınıń ullı tulǵası',
       slug: 'berdaq-qoraqalpoq-adabiyoti',
       periodSlug: 'jadidchilik-davri',
-      coverImageUrl: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-jadid-printing.jpg',
       excerptUz: 'Berdaq Gʻargʻaboy oʻgʻlining tarixiy falsafiy merosi, "Shejire" dostonidagi xalq tarixi va adolat kurashi.',
       excerptKaa: 'Berdax Ǵarǵabay ulınıń tariyxıy filosofiyalıq miyrası, "Shejire" dástanındaǵı xalıq tariyxı hám ádillik gúresi.',
       contentUz: `Berdaq Gʻargʻaboy oʻgʻli (1827–1900) — qoraqalpoq xalqining buyuk shoiri, mutafakkiri va maʼrifatparvari. U oʻz xalqining koʻp asrlik mashaqqatli tarixi, orzu-umidlari va erk yoʻlidagi kurashini yuksak mahorat bilan qalamga olgan.
@@ -148,7 +148,7 @@ Shayırdıń miyrası tek ǵana qaraqalpaq emes, bálki barlıq túrkiy xalıqla
       titleKaa: 'Ullı Jipek jolı hám Samarqand, Buxara, Xiywa kárwansarayları',
       slug: 'buyuk-ipak-yoli-karvonsaroylar',
       periodSlug: 'orta-asrlar',
-      coverImageUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop',
+      coverImageUrl: '/images/covers/cover-turtkol-karakalpak.jpg',
       excerptUz: 'Sharq va Gʻarbni tutashtirgan xalqaro savdo arteriyasi va Markaziy Osiyo shaharlarining savdo madaniyati.',
       excerptKaa: 'Shıǵıs penen Batıstı baylanıstırǵan xalıqaralıq sawda jolı hám Oraylıq Aziya qalalarınıń sawda mádeniyatı.',
       contentUz: `Buyuk Ipak yoʻli — qadimgi dunyoning eng yirik xalqaro savdo va madaniy muloqot yoʻlagi hisoblangan. Xitoydan boshlanib Oʻrta Osiyo orqali Oʻrtayer dengizi boʻylarigacha choʻzilgan bu yoʻl jahon sivilizatsiyasining rivojlanishida tub burilish yasagan.

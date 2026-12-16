@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Viewport } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -12,6 +12,7 @@ import { cormorantGaramond, ebGaramond, plexSans, plexMono } from '../fonts'
 import { cn } from '@/lib/cn'
 
 import { SiteShell } from '@/components/layout/SiteShell'
+import { getSafeSiteConfig } from '@/lib/safe-data'
 
 export function generateStaticParams() {
   return []
@@ -21,9 +22,29 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
 }
 
-export const metadata = {
-  title: 'HISINF — 1924 Milliy-Hududiy Chegaralanish va Tarixiy Meros Portali',
-  description: 'Oʻzbekiston va Qoraqalpogʻiston tarixi, 1924–1925-yillardagi milliy-davlat chegaralanishi, arxiv xaritasi va tarixiy manbalar portali',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const isKaa = locale === 'kaa'
+
+  return {
+    title: isKaa
+      ? 'HISINF — 1924 Milliy-Aymaqlıq Shegaralanıw hám Tariyxıy Miyras Portalı'
+      : 'HISINF — 1924 Milliy-Hududiy Chegaralanish va Tarixiy Meros Portali',
+    description: isKaa
+      ? 'Ózbekstan hám Qaraqalpaqstan tariyxı, 1924–1925-jıllardaǵı milliy-mámleketlik shegaralanıw, arxiv kartası hám tariyxıy derekler portalı'
+      : 'Oʻzbekiston va Qoraqalpogʻiston tarixi, 1924–1925-yillardagi milliy-davlat chegaralanishi, arxiv xaritasi va tarixiy manbalar portali',
+    icons: {
+      icon: [
+        { url: '/images/hisinf-icon.png', type: 'image/png' },
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+      ],
+      apple: '/apple-icon.png',
+    },
+  }
 }
 
 export default async function LocaleLayout({
@@ -40,7 +61,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale)
-  const messages = await getMessages()
+  const [messages, siteConfig] = await Promise.all([
+    getMessages(),
+    getSafeSiteConfig(locale),
+  ])
 
   return (
     <html
@@ -60,7 +84,7 @@ export default async function LocaleLayout({
         <ThemeProvider>
           <InkCursor />
           <NextIntlClientProvider messages={messages} locale={locale}>
-            <SiteShell>{children}</SiteShell>
+            <SiteShell siteConfig={siteConfig}>{children}</SiteShell>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
