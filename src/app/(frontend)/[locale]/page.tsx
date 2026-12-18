@@ -155,7 +155,7 @@ export default async function HomePage({
   return (
     <div className="space-y-16 pb-16">
       {/* ================= I. HERO EXHIBITION ================= */}
-      <section className="relative overflow-hidden py-12 sm:py-20 border-b border-line/20">
+      <section className="relative overflow-hidden py-12 sm:py-20 border-b border-line/50 archival-spotlight">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Narrative Column */}
           <div className="lg:col-span-6 space-y-6 animate-hf-up">
@@ -180,7 +180,7 @@ export default async function HomePage({
               <Link
                 href="/xarita"
                 prefetch={true}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-line text-fg hover:bg-fg hover:text-bg font-semibold text-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-line text-fg hover:bg-surface-2 hover:border-gold hover:text-primary font-semibold text-sm shadow-xs transition-all cursor-pointer"
               >
                 <Compass className="w-4 h-4 text-primary" aria-hidden="true" />
                 <span>{isKaa ? 'Arxiv Kartası' : 'Arxiv Xaritasi'}</span>
@@ -189,22 +189,51 @@ export default async function HomePage({
               <Link
                 href="/xronologiya"
                 prefetch={true}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface-2/80 border border-border text-fg hover:border-line font-medium text-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface-2/85 border border-border text-fg hover:border-line hover:bg-card font-medium text-sm transition-all cursor-pointer"
               >
                 <Clock className="w-4 h-4 text-teal" aria-hidden="true" />
                 <span>{isKaa ? '1924 Xronologiyası' : '1924 Xronologiyasi'}</span>
               </Link>
             </div>
+
+            {/* Quick Archival Era Index */}
+            <div className="pt-4 border-t border-border/70 flex flex-wrap items-center gap-2 text-[11px] font-mono">
+              <span className="uppercase tracking-[0.14em] text-muted mr-1">
+                {isKaa ? 'Tiykarǵı basqıshlar:' : 'Asosiy bosqichlar:'}
+              </span>
+              {[
+                { year: '1920', text: isKaa ? 'Xiywa · Buxara' : 'Xiva · Buxoro', href: '/xronologiya' },
+                { year: '1924', text: isKaa ? 'ÓzSSR dúziliwi' : 'OʻzSSR tuzilishi', href: '/xarita' },
+                { year: '1925', text: isKaa ? 'Qaraqalpaqstan AW' : 'Qoraqalpogʻiston MV', href: '/xarita' },
+                { year: '1929', text: isKaa ? 'Álipbe reforması' : 'Yozuv islohoti', href: '/maqolalar' },
+              ].map((chip) => (
+                <Link
+                  key={chip.year}
+                  href={chip.href}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-card/85 border border-border hover:border-gold hover:text-primary text-fg/90 transition-colors"
+                >
+                  <span className="font-bold text-primary">{chip.year}</span>
+                  <span className="text-muted">·</span>
+                  <span>{chip.text}</span>
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Right Archival Plate + Rotating Seal + Offset Card */}
           <div className="lg:col-span-6 relative pb-12 sm:pb-16 lg:pb-10 animate-hf-up">
-            <div className="relative lg:ml-8 p-3 bg-card border border-line shadow-offset-sm archival-corners">
+            <div className="relative lg:ml-8 p-3.5 bg-card border border-line shadow-offset archival-corners">
+              <div className="pb-2 px-1 sm:pr-24 flex flex-wrap items-center gap-2.5 text-[10px] font-mono uppercase tracking-[0.14em] text-muted">
+                <span>FONDS № R-1924 · SAMARQAND / TOʻRTKOʻL</span>
+                <span className="px-2 py-0.5 gold-badge font-semibold">
+                  {isKaa ? 'ORIGINAL NUSQA' : 'ASL NUSXA'}
+                </span>
+              </div>
               <Link
                 href="/xarita"
-                className="border border-line bg-hatch p-2 relative overflow-hidden block group"
+                className="border border-line/80 bg-hatch p-2 relative overflow-hidden block group"
               >
-                <div className="relative">
+                <div className="relative overflow-hidden">
                   <Image
                     src="/images/delimitation-1924-original.png"
                     alt={
@@ -216,7 +245,7 @@ export default async function HomePage({
                     height={407}
                     priority
                     unoptimized
-                    className="w-full h-auto block border border-border group-hover:sepia-[.06] transition-all duration-300"
+                    className="w-full h-auto block border border-border archival-plate-img group-hover:scale-[1.015] transition-all duration-500"
                   />
                   {/* Live Hero Pulse Beacons on Samarqand & To'rtko'l */}
                   <span
@@ -257,7 +286,7 @@ export default async function HomePage({
             />
 
             {/* Floating Offset Card */}
-            <div className="sm:absolute sm:left-0 sm:bottom-0 w-full sm:w-80 mt-4 sm:mt-0 bg-card border border-line shadow-offset p-5 space-y-2 z-10">
+            <div className="sm:absolute sm:left-0 sm:bottom-0 w-full sm:w-80 mt-4 sm:mt-0 bg-card/95 backdrop-blur-sm border border-line border-t-2 border-t-gold shadow-offset p-5 space-y-2 z-10">
               <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-teal font-semibold">
                 <span>{siteConfig.todayCardLabel}</span>
                 <span>{siteConfig.todayCardDate}</span>
@@ -283,15 +312,21 @@ export default async function HomePage({
       {/* ================= II. ARXIV RAQAMLARI ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line bg-card">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t-2 border-t-gold border-l border-line bg-card shadow-offset-sm">
             {archivalMetrics.map((m, idx) => (
               <div
                 key={idx}
-                className="p-6 border-r border-b border-line space-y-2 hover:bg-surface-2/60 transition-colors"
+                className="p-6 border-r border-b border-line space-y-2 hover:bg-surface-2/75 transition-colors group"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted block">
-                  0{idx + 1} · ARXIV
-                </span>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                    0{idx + 1} · ARXIV
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rotate-45 bg-gold/60 group-hover:bg-primary transition-colors"
+                  />
+                </div>
                 <span className="font-display font-bold text-3xl sm:text-4xl text-primary block">
                   {m.num}
                 </span>
@@ -312,8 +347,8 @@ export default async function HomePage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
-            <div className="flex items-baseline gap-5">
-              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+            <div className="flex items-center gap-4">
+              <span className="archival-numeral font-display text-3xl sm:text-4xl text-primary leading-none shrink-0">
                 III
               </span>
               <div>
@@ -333,7 +368,7 @@ export default async function HomePage({
             <Tilt className="h-full">
               <Link
                 href="/xarita"
-                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+                className="h-full p-6 bg-card border border-line hover:border-gold/80 hover:-translate-y-0.5 hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
               >
                 <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-fg transition-colors">
                   <Compass className="w-5 h-5" aria-hidden="true" />
@@ -360,7 +395,7 @@ export default async function HomePage({
             <Tilt className="h-full">
               <Link
                 href="/xronologiya"
-                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+                className="h-full p-6 bg-card border border-line hover:border-gold/80 hover:-translate-y-0.5 hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
               >
                 <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-teal group-hover:bg-teal group-hover:text-primary-fg transition-colors">
                   <Clock className="w-5 h-5" aria-hidden="true" />
@@ -387,7 +422,7 @@ export default async function HomePage({
             <Tilt className="h-full">
               <Link
                 href="/shaxslar"
-                className="h-full p-6 bg-card border border-line hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
+                className="h-full p-6 bg-card border border-line hover:border-gold/80 hover:-translate-y-0.5 hover:shadow-offset-sm transition-all group flex flex-col justify-between space-y-5 curl"
               >
                 <div className="w-11 h-11 bg-surface-2 border border-line flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-primary-fg transition-colors">
                   <User className="w-5 h-5" aria-hidden="true" />
@@ -416,8 +451,8 @@ export default async function HomePage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b border-line gap-4">
-            <div className="flex items-baseline gap-5">
-              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+            <div className="flex items-center gap-4">
+              <span className="archival-numeral font-display text-3xl sm:text-4xl text-primary leading-none shrink-0">
                 IV
               </span>
               <div>
@@ -462,7 +497,7 @@ export default async function HomePage({
               return (
                 <article
                   key={post.id}
-                  className={`${colSpanCls} scroll-reveal flex flex-col bg-card border transition-all hover:shadow-offset-sm overflow-hidden group relative curl ${
+                  className={`${colSpanCls} scroll-reveal flex flex-col bg-card border transition-all hover:-translate-y-0.5 hover:shadow-offset-sm overflow-hidden group relative curl ${
                     index === 0 && postStars > 0
                       ? 'border-line ring-1 ring-primary/30'
                       : 'border-border hover:border-line'
@@ -487,7 +522,7 @@ export default async function HomePage({
                       alt={post.title || 'HISINF'}
                       fill
                       unoptimized
-                      className="object-cover sepia-[.22] group-hover:scale-105 group-hover:sepia-0 transition-all duration-500"
+                      className="object-cover sepia-[.18] archival-plate-img group-hover:scale-105 group-hover:sepia-0 transition-all duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   </Link>
@@ -553,8 +588,8 @@ export default async function HomePage({
       {periods.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Reveal>
-            <div className="flex items-baseline gap-5 pb-4 border-b border-line">
-              <span className="font-display text-4xl sm:text-5xl text-primary leading-none">
+            <div className="flex items-center gap-4 pb-4 border-b border-line">
+              <span className="archival-numeral font-display text-3xl sm:text-4xl text-primary leading-none shrink-0">
                 V
               </span>
               <div>
@@ -575,7 +610,7 @@ export default async function HomePage({
                 <Link
                   key={period.id}
                   href="/xronologiya"
-                  className={`${spanClass} p-6 border-r border-b border-line bg-bg hover:bg-card transition-colors flex flex-col justify-between min-h-[190px] group`}
+                  className={`${spanClass} p-6 border-r border-b border-line bg-card/65 hover:bg-surface-2/85 transition-colors flex flex-col justify-between min-h-[190px] group`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-muted">0{idx + 1}</span>

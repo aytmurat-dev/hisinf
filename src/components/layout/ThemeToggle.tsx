@@ -30,7 +30,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={t('toggle')}
       title={t('toggle')}
-      className="grid size-10 place-items-center rounded-full border border-border bg-transparent cursor-pointer transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] hover:rotate-180 hover:border-line"
+      className="grid size-10 place-items-center rounded-full border border-line/60 bg-card/80 cursor-pointer transition-all duration-500 ease-[cubic-bezier(.2,.7,.2,1)] hover:rotate-180 hover:border-gold hover:bg-surface-2 shadow-xs"
     >
       <span className="size-4 rounded-full border-[1.5px] border-fg [background:linear-gradient(90deg,var(--fg)_50%,transparent_50%)]" />
     </button>

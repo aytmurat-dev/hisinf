@@ -21,7 +21,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        'inline-grid place-items-center rounded-full text-bg font-serif font-semibold shrink-0 select-none overflow-hidden leading-none',
+        'inline-grid place-items-center rounded-full text-[#fff7ea] font-serif font-semibold shrink-0 select-none overflow-hidden leading-none',
         className,
       )}
       style={{

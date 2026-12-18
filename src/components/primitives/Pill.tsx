@@ -11,11 +11,11 @@ const pillVariants = cva(
         primary:
           'bg-primary text-primary-fg shadow-btn hover:translate-y-0.5 hover:shadow-[0_2px_0_var(--shadow-hard)] active:translate-y-1 active:shadow-none hover:text-primary-fg',
         outline:
-          'border border-line text-fg bg-transparent hover:bg-fg hover:text-bg',
+          'border border-line text-fg bg-transparent hover:bg-surface-2 hover:border-gold hover:text-primary',
         dark:
-          'bg-fg text-bg hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--primary)] hover:text-bg',
+          'bg-ribbon text-ribbon-fg border border-gold/40 hover:-translate-y-0.5 hover:shadow-[0_4px_0_var(--primary)] hover:text-ribbon-fg',
         filter:
-          'border text-[13px] data-[on=true]:border-fg data-[on=true]:bg-fg data-[on=true]:text-bg data-[on=false]:border-border data-[on=false]:bg-card data-[on=false]:text-fg hover:border-line',
+          'border text-[13px] data-[on=true]:border-chip-active-border data-[on=true]:bg-chip-active data-[on=true]:text-chip-active-fg data-[on=false]:border-border data-[on=false]:bg-card data-[on=false]:text-fg hover:border-line',
         light:
           'bg-primary-fg text-primary hover:translate-x-1',
         ghost:

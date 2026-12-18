@@ -48,7 +48,7 @@ export function Header({ siteConfig }: { siteConfig?: SafeSiteConfig }) {
     }`
 
   return (
-    <header className="sticky top-0 z-40 bg-bg/92 backdrop-blur-md border-b border-line/20 transition-colors">
+    <header className="sticky top-0 z-40 bg-bg/92 backdrop-blur-md border-t-2 border-t-primary/80 border-b border-line/45 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo & Portal Name */}

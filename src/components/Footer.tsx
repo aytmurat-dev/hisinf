@@ -19,8 +19,15 @@ export function Footer({ siteConfig }: { siteConfig?: SafeSiteConfig }) {
   const phoneHref = `tel:${phoneDisplay.replace(/\s+/g, '')}`
 
   return (
-    <footer className="bg-surface-2/80 border-t border-line/20 pt-12 pb-8 mt-16 transition-colors">
+    <footer className="bg-surface-2/75 border-t border-line/50 pt-10 pb-8 mt-16 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-4 pb-8">
+          <span className="h-px flex-1 bg-border" />
+          <span className="px-3 py-1 gold-badge text-[10px] font-mono uppercase tracking-[0.18em]">
+            HISINF · 1924–{new Date().getFullYear()} · {isKaa ? 'TARIYXIY ARXIV' : 'TARIXIY ARXIV'}
+          </span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-border">
           {/* Col 1: About Portal */}
           <div className="space-y-3">

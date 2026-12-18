@@ -311,7 +311,7 @@ export function PresentationDeckTrigger({
                         width={700}
                         height={407}
                         unoptimized
-                        className="w-full h-auto block"
+                        className="w-full h-auto block archival-plate-img"
                       />
                       <svg
                         viewBox="0 0 100 100"

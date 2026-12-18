@@ -30,7 +30,7 @@ export function CountTabs({
             className={cn(
               'inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-[13px] font-medium transition-colors cursor-pointer select-none leading-none',
               isActive
-                ? 'border-fg bg-fg text-bg'
+                ? 'border-chip-active-border bg-chip-active text-chip-active-fg'
                 : 'border-border bg-card text-fg hover:border-line hover:bg-surface-2',
             )}
           >
@@ -39,7 +39,7 @@ export function CountTabs({
               <span
                 className={cn(
                   'font-mono text-[11px]',
-                  isActive ? 'text-bg opacity-75' : 'text-muted opacity-60',
+                  isActive ? 'text-chip-active-fg opacity-80' : 'text-muted opacity-75',
                 )}
               >
                 {tab.count}

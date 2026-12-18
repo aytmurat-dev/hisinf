@@ -1878,7 +1878,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                 priority
                 unoptimized
                 draggable={false}
-                className="w-full h-full object-fill block select-none pointer-events-none"
+                className="w-full h-full object-fill block select-none pointer-events-none archival-plate-img"
               />
 
               {/* COORDINATE-ALIGNED INTERACTIVE HOTSPOT & PIN OVERLAY (700x407 exact match) */}
@@ -2315,7 +2315,7 @@ export function HistoricalMap({ locale = 'uz' }: { locale: string }) {
                   onClick={handleTogglePlay}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-line transition-colors cursor-pointer ${
                     isPlaying
-                      ? 'bg-fg text-bg'
+                      ? 'bg-teal text-primary-fg hover:bg-primary'
                       : 'bg-primary text-primary-fg hover:bg-teal'
                   }`}
                 >

@@ -76,7 +76,7 @@ export function Pagination({
     const buttonClasses = cn(
       'grid size-[42px] place-items-center rounded-full font-mono text-[13px] font-medium border transition-colors cursor-pointer select-none leading-none',
       isActive
-        ? 'bg-fg text-bg border-fg'
+        ? 'bg-chip-active text-chip-active-fg border-chip-active-border'
         : 'bg-card border-border text-fg hover:border-line hover:bg-surface-2',
     )
 

@@ -261,8 +261,10 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Editorial Section Heading */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-line">
-        <div className="flex items-baseline gap-5">
-          <span className="font-display text-4xl sm:text-5xl text-primary leading-none">II</span>
+        <div className="flex items-center gap-4">
+          <span className="archival-numeral font-display text-3xl sm:text-4xl text-primary leading-none shrink-0">
+            II
+          </span>
           <div>
             <Kicker>
               {isKaa
@@ -281,7 +283,7 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
         <div
           role="tablist"
           aria-label={isKaa ? 'Arxiv bólimleri' : 'Arxiv boʻlimlari'}
-          className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-surface-2 border border-line self-start lg:self-auto"
+          className="inline-flex flex-wrap lg:flex-nowrap items-center gap-1 p-1 bg-surface-2 border border-line self-start lg:self-auto shrink-0"
         >
           {(
             [
@@ -311,7 +313,7 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-primary text-primary-fg font-semibold shadow-xs'
                     : 'text-fg/80 hover:bg-card hover:text-primary'
@@ -356,8 +358,8 @@ export function ArchivalDossierSection({ locale }: { locale: string }) {
                     onClick={() => setSelectedUnit(unit)}
                     className={`w-full text-left p-3 border transition-all cursor-pointer ${
                       isActive
-                        ? 'border-line bg-surface-2 shadow-xs'
-                        : 'border-border hover:border-line bg-bg/50'
+                        ? 'border-primary/80 bg-surface-2 shadow-xs ring-1 ring-primary/20'
+                        : 'border-border hover:border-line bg-bg/60 hover:bg-surface-2/50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
